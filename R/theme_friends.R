@@ -1,4 +1,4 @@
-## Alexis van STRAATEN
+## Alexis van Straaten
 ## theme_friends
 ## 2023-07-30
 

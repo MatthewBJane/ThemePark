@@ -6,6 +6,8 @@
 \alias{ThemePark-package}
 \title{ThemePark: Themes for 'ggplot2' from Popular Culture}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 Provides 'ggplot2' themes that mirror works from popular culture, such as Barbie, Star Wars, Game of Thrones, and others. Each theme function, such as theme_barbie(), applies colors and a font that match the look of the movie, TV show, video game, or album it is named after. Matching color palettes and color and fill scales are also included. Fonts are downloaded from Google Fonts \url{https://fonts.google.com/} when a theme is first used, except for two that are bundled with the package.
 }
 \seealso{
@@ -29,6 +31,17 @@ Authors:
 
 Other contributors:
 \itemize{
+  \item Brennan Antone (theme_gameofthrones()) [contributor]
+  \item Francisco Garre-Frutos (theme_godfather()) [contributor]
+  \item Tylor J. Harlow (theme_futurama() and theme_simpsons()) [contributor]
+  \item Velu P.K. Immonen (theme_spiderman() and theme_avatar()) [contributor]
+  \item Ekaterina Kustova (Wes Anderson themes) [contributor]
+  \item Toki Liam (theme_oppenheimer()) [contributor]
+  \item Ethan Milne (theme_lordoftherings()) [contributor]
+  \item Ashley E. Mullan (theme_ttpd()) [contributor]
+  \item Begum Ozemek (Hogwarts house themes) [contributor]
+  \item Alex Slavenko (theme_zelda() and theme_terminator()) [contributor]
+  \item Alexis van Straaten (theme_friends()) [contributor]
   \item Fontswan (Dune Rise font in inst/fonts, SIL Open Font License 1.1) [copyright holder]
   \item Julieta Ulanovsky (Montserrat Subrayada font in inst/fonts, SIL Open Font License 1.1) [copyright holder]
 }
