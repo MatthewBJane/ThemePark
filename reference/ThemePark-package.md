@@ -35,6 +35,30 @@ Authors:
 
 Other contributors:
 
+- Brennan Antone (theme_gameofthrones()) \[contributor\]
+
+- Francisco Garre-Frutos (theme_godfather()) \[contributor\]
+
+- Tylor J. Harlow (theme_futurama() and theme_simpsons())
+  \[contributor\]
+
+- Velu P.K. Immonen (theme_spiderman() and theme_avatar())
+  \[contributor\]
+
+- Ekaterina Kustova (Wes Anderson themes) \[contributor\]
+
+- Toki Liam (theme_oppenheimer()) \[contributor\]
+
+- Ethan Milne (theme_lordoftherings()) \[contributor\]
+
+- Ashley E. Mullan (theme_ttpd()) \[contributor\]
+
+- Begum Ozemek (Hogwarts house themes) \[contributor\]
+
+- Alex Slavenko (theme_zelda() and theme_terminator()) \[contributor\]
+
+- Alexis van Straaten (theme_friends()) \[contributor\]
+
 - Fontswan (Dune Rise font in inst/fonts, SIL Open Font License 1.1)
   \[copyright holder\]
 

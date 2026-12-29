@@ -42,12 +42,12 @@ themepark_themes
 #> 15    gameofthrones              Brennan Antone
 #> 16        godfather      Francisco Garre-Frutos
 #> 17             nemo        Christopher T. Kenny
-#> 18          friends         Alexis van STRAATEN
+#> 18          friends         Alexis van Straaten
 #> 19            alien                Luke Pilling
-#> 20   grand_budapest               Katya Kustova
-#> 21    asteroid_city               Katya Kustova
-#> 22  french_dispatch               Katya Kustova
-#> 23 moonrise_kingdom               Katya Kustova
+#> 20   grand_budapest           Ekaterina Kustova
+#> 21    asteroid_city           Ekaterina Kustova
+#> 22  french_dispatch           Ekaterina Kustova
+#> 23 moonrise_kingdom           Ekaterina Kustova
 #> 24              elf        Christopher T. Kenny
 #> 25             snes        Christopher T. Kenny
 #> 26             dune                Luke Pilling

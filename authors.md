@@ -9,6 +9,39 @@
 - **Christopher T. Kenny**. Author.
   [](https://orcid.org/0000-0002-9386-6860)
 
+- **Brennan Antone**. Contributor.  
+  theme_gameofthrones()
+
+- **Francisco Garre-Frutos**. Contributor.  
+  theme_godfather()
+
+- **Tylor J. Harlow**. Contributor.  
+  theme_futurama() and theme_simpsons()
+
+- **Velu P.K. Immonen**. Contributor.  
+  theme_spiderman() and theme_avatar()
+
+- **Ekaterina Kustova**. Contributor.  
+  Wes Anderson themes
+
+- **Toki Liam**. Contributor.  
+  theme_oppenheimer()
+
+- **Ethan Milne**. Contributor.  
+  theme_lordoftherings()
+
+- **Ashley E. Mullan**. Contributor.  
+  theme_ttpd()
+
+- **Begum Ozemek**. Contributor.  
+  Hogwarts house themes
+
+- **Alex Slavenko**. Contributor.  
+  theme_zelda() and theme_terminator()
+
+- **Alexis van Straaten**. Contributor.  
+  theme_friends()
+
 - **Fontswan**. Copyright holder.  
   Dune Rise font in inst/fonts, SIL Open Font License 1.1
 

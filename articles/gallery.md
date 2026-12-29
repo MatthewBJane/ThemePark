@@ -525,7 +525,7 @@ dark
 ### Asteroid City
 
 [`theme_asteroid_city()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
-by Katya Kustova
+by Ekaterina Kustova
 
 ![Example plot with the Asteroid City
 theme](gallery_files/figure-html/previews-17.png)
@@ -554,7 +554,7 @@ dark
 ### The French Dispatch
 
 [`theme_french_dispatch()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
-by Katya Kustova
+by Ekaterina Kustova
 
 ![Example plot with the The French Dispatch
 theme](gallery_files/figure-html/previews-18.png)
@@ -583,7 +583,7 @@ dark
 ### The Grand Budapest Hotel
 
 [`theme_grand_budapest()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
-by Katya Kustova
+by Ekaterina Kustova
 
 ![Example plot with the The Grand Budapest Hotel
 theme](gallery_files/figure-html/previews-19.png)
@@ -612,7 +612,7 @@ dark
 ### Moonrise Kingdom
 
 [`theme_moonrise_kingdom()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
-by Katya Kustova
+by Ekaterina Kustova
 
 ![Example plot with the Moonrise Kingdom
 theme](gallery_files/figure-html/previews-20.png)
