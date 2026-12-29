@@ -51,3 +51,20 @@ test_that("the look of every theme is stable", {
     vdiffr::expect_doppelganger(paste0("theme_", name), example_plot() + theme_fun(name)(FALSE))
   }
 })
+
+test_that("legend text is readable on the dark Avatar and Oppenheimer legends", {
+  luminance <- function(color) {
+    x <- grDevices::col2rgb(color)[, 1] / 255
+    x <- ifelse(x <= 0.03928, x / 12.92, ((x + 0.055) / 1.055)^2.4)
+    sum(x * c(0.2126, 0.7152, 0.0722))
+  }
+  for (name in c("avatar", "oppenheimer")) {
+    full <- ggplot2::theme_gray() + theme_fun(name)(FALSE)
+    fill <- ggplot2::calc_element("legend.background", full)$fill
+    for (element in c("legend.text", "legend.title")) {
+      text <- ggplot2::calc_element(element, full)$colour
+      # 4.5 is the minimum contrast that WCAG asks for
+      expect_gt((luminance(text) + 0.05) / (luminance(fill) + 0.05), 4.5)
+    }
+  }
+})
