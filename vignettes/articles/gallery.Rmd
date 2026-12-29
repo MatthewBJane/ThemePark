@@ -6,34 +6,53 @@ description: "Every ThemePark theme, with its colors."
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   echo = FALSE,
-  fig.width = 6, fig.height = 4, dpi = 150,
+  fig.width = 6, fig.height = 4, dpi = 200, fig.retina = 1,
+  dev.args = list(bg = "transparent"),
   out.width = "100%"
 )
 library(ThemePark)
-showtext::showtext_opts(dpi = 150)
+showtext::showtext_opts(dpi = 200)
 source("../../data-raw/theme_gallery.R")
+# Themes that don't set a plot background show the page behind them
+ggplot2::theme_update(
+  plot.background = ggplot2::element_rect(fill = NA, color = NA),
+  plot.margin = ggplot2::margin(12, 14, 10, 10)
+)
 ```
 
-Every plot below shows the same data, `barbie_box_office`, so you can compare the themes side by side. The swatches show the named colors in each theme.
+Every plot shows the same data, `barbie_box_office`, so you can compare the themes. The strip under each plot shows the theme's named colors.
 
 ```{r previews, results = "asis", fig.alt = paste("Example plot with the", gallery$title, "theme")}
-swatches <- function(theme) {
+palette_html <- function(theme) {
   colors <- unlist(from_themepark(theme, "_theme_colors"))
-  hex <- apply(grDevices::col2rgb(colors), 2, function(x) do.call(sprintf, c("#%02x%02x%02x", as.list(x))))
-  cat('<div class="d-flex flex-wrap gap-3 mb-5">\n', sprintf(
-    '<div class="text-center small"><div style="width:4rem;height:2rem;margin:auto;border:1px solid #888;background:%s"></div>%s<br><code>%s</code></div>\n',
-    hex, names(colors), hex
-  ), "</div>\n\n", sep = "")
+  hex <- apply(grDevices::col2rgb(colors), 2, function(x) {
+    grDevices::rgb(x[1], x[2], x[3], maxColorValue = 255)
+  })
+  paste0(
+    '<div class="palette">',
+    paste0('<span style="background:', hex, '"></span>', collapse = ""),
+    "</div>\n<details><summary>Color names</summary><ul>",
+    paste0(
+      '<li><span class="dot" style="background:', hex, '"></span>',
+      names(colors), "</li>",
+      collapse = ""
+    ),
+    "</ul></details>"
+  )
 }
 
 for (group in unique(gallery$group)) {
-  cat("\n\n## ", group, "\n\n", sep = "")
+  cat("\n\n## ", group, '\n\n<div class="theme-grid">\n\n', sep = "")
   for (i in which(gallery$group == group)) {
-    cat("\n\n### ", gallery$title[i], "\n\n", sep = "")
-    cat("`theme_", gallery$theme[i], "()` by ", gallery$creator[i], "\n\n", sep = "")
+    cat('<div class="theme-card">\n\n')
     print(preview_theme(gallery$theme[i], gallery$title[i]))
-    cat("\n\n")
-    swatches(gallery$theme[i])
+    cat(
+      '\n\n<div class="theme-info">\n\n`theme_', gallery$theme[i], "()`\n\n",
+      "by ", gallery$creator[i], "\n\n", palette_html(gallery$theme[i]),
+      "\n\n</div>\n\n</div>\n\n",
+      sep = ""
+    )
   }
+  cat("</div>\n\n")
 }
 ```
