@@ -305,7 +305,7 @@ walks through the steps. You can open a [pull
 request](https://github.com/MatthewBJane/ThemePark/pulls), or edit the
 [theme
 template](https://github.com/MatthewBJane/ThemePark/blob/main/inst/theme_template.R)
-and send it to <matthew.jane@uconn.edu>. I will review it and add it or
+and send it to <matthewbjane@gmail.com>. I will review it and add it or
 respond with suggested edits. Have fun with it!
 
 ## Citation

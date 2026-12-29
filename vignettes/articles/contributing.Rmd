@@ -2,7 +2,7 @@
 title: "Add your own theme"
 ---
 
-New themes are welcome, whether they come from a movie, a show, a video game or anything else in popular culture. This guide shows how to add one with a pull request. If you don't use Git, edit the [theme template](https://github.com/MatthewBJane/ThemePark/blob/main/inst/theme_template.R) and send it to matthew.jane@uconn.edu.
+New themes are welcome, whether they come from a movie, a show, a video game or anything else in popular culture. This guide shows how to add one with a pull request. If you don't use Git, edit the [theme template](https://github.com/MatthewBJane/ThemePark/blob/main/inst/theme_template.R) and send it to matthewbjane@gmail.com.
 
 ## 1. Get the code
 

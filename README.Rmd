@@ -98,7 +98,7 @@ cat(
 
 ## Submit a theme
 
-Please help grow this package by submitting a theme for a movie, show, video game or anything else in popular culture. The [guide to adding a theme](https://matthewbjane.com/ThemePark/articles/contributing.html) walks through the steps. You can open a [pull request](https://github.com/MatthewBJane/ThemePark/pulls), or edit the [theme template](https://github.com/MatthewBJane/ThemePark/blob/main/inst/theme_template.R) and send it to matthew.jane@uconn.edu. I will review it and add it or respond with suggested edits. Have fun with it!
+Please help grow this package by submitting a theme for a movie, show, video game or anything else in popular culture. The [guide to adding a theme](https://matthewbjane.com/ThemePark/articles/contributing.html) walks through the steps. You can open a [pull request](https://github.com/MatthewBJane/ThemePark/pulls), or edit the [theme template](https://github.com/MatthewBJane/ThemePark/blob/main/inst/theme_template.R) and send it to matthewbjane@gmail.com. I will review it and add it or respond with suggested edits. Have fun with it!
 
 ## Citation
 
