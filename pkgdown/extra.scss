@@ -15,7 +15,17 @@ $tint: #faf7fc;
   font-family: $headings-font-family;
   font-size: 1.35rem;
   color: $primary !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  &::before {
+    content: "";
+    width: 2.1rem;
+    height: 2.4rem;
+    background: url("../../logo.png") center / contain no-repeat;
+  }
 }
+.navbar > .container { align-items: center; }
 .navbar .nav-link { color: $body-color; border-radius: 0.5rem; }
 .navbar .nav-link:hover { color: $primary; }
 .navbar .active > .nav-link, .navbar .nav-link.active {
