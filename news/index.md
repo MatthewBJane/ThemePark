@@ -53,8 +53,8 @@
 ### Documentation
 
 - The README and website now show a preview of every theme.
-- The website has a getting started guide, a theme gallery and a guide
-  to adding a theme.
+- The website has a new design, a getting started guide, a theme gallery
+  and a guide to adding a theme.
 
 ## ThemePark 0.0.1
 

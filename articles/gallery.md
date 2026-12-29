@@ -1,881 +1,502 @@
 # Theme gallery
 
-Every plot below shows the same data, `barbie_box_office`, so you can
-compare the themes side by side. The swatches show the named colors in
-each theme.
+Every plot shows the same data, `barbie_box_office`, so you can compare
+the themes. The strip under each plot shows the theme’s named colors.
 
 ## Movies
-
-### Alien
-
-[`theme_alien()`](https://matthewbjane.com/ThemePark/reference/theme_alien.md)
-by Luke Pilling
 
 ![Example plot with the Alien
 theme](gallery_files/figure-html/previews-1.png)
 
-background  
-`#000000`
+[`theme_alien()`](https://matthewbjane.com/ThemePark/reference/theme_alien.md)
 
-text  
-`#f0f0f0`
+by Luke Pilling
 
-panel  
-`#0b0c07`
+Color names
 
-border  
-`#81cf47`
-
-lighter  
-`#caf6a7`
-
-light  
-`#acf570`
-
-medium  
-`#76d52f`
-
-dark  
-`#1d6001`
-
-### Avatar
-
-[`theme_avatar()`](https://matthewbjane.com/ThemePark/reference/theme_avatar.md)
-by Velu P.K. Immonen
+- background
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Avatar
 theme](gallery_files/figure-html/previews-2.png)
 
-border  
-`#0f2347`
+[`theme_avatar()`](https://matthewbjane.com/ThemePark/reference/theme_avatar.md)
 
-dark  
-`#1c3f6e`
+by Velu P.K. Immonen
 
-medium  
-`#2e67a0`
+Color names
 
-light  
-`#5aaccf`
-
-point  
-`#effc93`
-
-### Barbie
-
-[`theme_barbie()`](https://matthewbjane.com/ThemePark/reference/theme_barbie.md)
-by Matthew B. Jané
+- border
+- dark
+- medium
+- light
+- point
 
 ![Example plot with the Barbie
 theme](gallery_files/figure-html/previews-3.png)
 
-text  
-`#a62675`
+[`theme_barbie()`](https://matthewbjane.com/ThemePark/reference/theme_barbie.md)
 
-panel  
-`#fdf6fa`
+by Matthew B. Jané
 
-border  
-`#d74ea2`
+Color names
 
-lighter  
-`#f5d1e6`
-
-light  
-`#eeb4d7`
-
-medium  
-`#d74ea2`
-
-dark  
-`#bf2986`
-
-### Dune
-
-[`theme_dune()`](https://matthewbjane.com/ThemePark/reference/theme_dune.md)
-by Luke Pilling
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Dune
 theme](gallery_files/figure-html/previews-4.png)
 
-background  
-`#faedab`
+[`theme_dune()`](https://matthewbjane.com/ThemePark/reference/theme_dune.md)
 
-text  
-`#433012`
+by Luke Pilling
 
-panel  
-`#ffeb82`
+Color names
 
-border  
-`#a44e11`
-
-lighter  
-`#f7eee1`
-
-light  
-`#db9128`
-
-medium  
-`#b67523`
-
-dark  
-`#433012`
-
-### Elf
-
-[`theme_elf()`](https://matthewbjane.com/ThemePark/reference/theme_elf.md)
-by Christopher T. Kenny
+- background
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Elf
 theme](gallery_files/figure-html/previews-5.png)
 
-background  
-`#f9cc14`
+[`theme_elf()`](https://matthewbjane.com/ThemePark/reference/theme_elf.md)
 
-fill  
-`#1b8b24`
-
-text  
-`#df1f2b`
-
-panel  
-`#caebf2`
-
-strip_text  
-`#df1f2b`
-
-leg_text  
-`#4e829e`
-
-border  
-`#0d101b`
-
-lighter  
-`#caf6a7`
-
-light  
-`#9eb64f`
-
-medium  
-`#335c1a`
-
-dark  
-`#2a4f1e`
-
-### Finding Nemo
-
-[`theme_nemo()`](https://matthewbjane.com/ThemePark/reference/theme_nemo.md)
 by Christopher T. Kenny
+
+Color names
+
+- background
+- fill
+- text
+- panel
+- strip_text
+- leg_text
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Finding Nemo
 theme](gallery_files/figure-html/previews-6.png)
 
-background  
-`#0739b9`
+[`theme_nemo()`](https://matthewbjane.com/ThemePark/reference/theme_nemo.md)
 
-text  
-`#fefffe`
+by Christopher T. Kenny
 
-fill  
-`#00b4ef`
+Color names
 
-panel  
-`#fdf122`
-
-strip_text  
-`#010203`
-
-border  
-`#000000`
-
-lighter  
-`#fdf122`
-
-light  
-`#ffffff`
-
-medium  
-`#fe691d`
-
-dark  
-`#fa3c2e`
-
-### The Godfather
-
-[`theme_godfather()`](https://matthewbjane.com/ThemePark/reference/theme_godfather.md)
-by Francisco Garre-Frutos
+- background
+- text
+- fill
+- panel
+- strip_text
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the The Godfather
 theme](gallery_files/figure-html/previews-7.png)
 
-text  
-`#d3cfc3`
+[`theme_godfather()`](https://matthewbjane.com/ThemePark/reference/theme_godfather.md)
 
-panel  
-`#030303`
+by Francisco Garre-Frutos
 
-border  
-`#d3cfc3`
+Color names
 
-lighter  
-`#d3cfc3`
-
-light  
-`#912411`
-
-medium  
-`#d3cfc3`
-
-dark  
-`#912411`
-
-### The Lord of the Rings
-
-[`theme_lordoftherings()`](https://matthewbjane.com/ThemePark/reference/theme_lordoftherings.md)
-by Ethan Milne
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the The Lord of the Rings
 theme](gallery_files/figure-html/previews-8.png)
 
-text  
-`#020203`
+[`theme_lordoftherings()`](https://matthewbjane.com/ThemePark/reference/theme_lordoftherings.md)
 
-panel  
-`#e0dcce`
+by Ethan Milne
 
-border  
-`#ab8d59`
+Color names
 
-lighter  
-`#6bb49e`
-
-light  
-`#89b498`
-
-medium  
-`#559468`
-
-dark  
-`#34684f`
-
-### Oppenheimer
-
-[`theme_oppenheimer()`](https://matthewbjane.com/ThemePark/reference/theme_oppenheimer.md)
-by Matthew B. Jané & Toki Liam
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Oppenheimer
 theme](gallery_files/figure-html/previews-9.png)
 
-coolflame  
-`#fdc232`
+[`theme_oppenheimer()`](https://matthewbjane.com/ThemePark/reference/theme_oppenheimer.md)
 
-flame  
-`#fd8532`
+by Matthew B. Jané & Toki Liam
 
-hotflame  
-`#fd4b32`
+Color names
 
-panel  
-`#222222`
-
-border  
-`#000000`
-
-lightmain  
-`#eeb4d7`
-
-text  
-`#393939`
-
-light  
-`#6b6b6b`
-
-medium  
-`#323232`
-
-dark  
-`#000000`
-
-### Spider-Man
-
-[`theme_spiderman()`](https://matthewbjane.com/ThemePark/reference/theme_spiderman.md)
-by Velu P.K. Immonen
+- coolflame
+- flame
+- hotflame
+- panel
+- border
+- lightmain
+- text
+- light
+- medium
+- dark
 
 ![Example plot with the Spider-Man
 theme](gallery_files/figure-html/previews-10.png)
 
-text  
-`#101010`
+[`theme_spiderman()`](https://matthewbjane.com/ThemePark/reference/theme_spiderman.md)
 
-panel  
-`#de0619`
+by Velu P.K. Immonen
 
-border  
-`#101010`
+Color names
 
-light  
-`#e27b78`
-
-medium  
-`#e55751`
-
-dark  
-`#601a18`
-
-white  
-`#fefefe`
-
-blue  
-`#333399`
-
-### Star Wars
-
-[`theme_starwars()`](https://matthewbjane.com/ThemePark/reference/theme_starwars.md)
-by Matthew B. Jané
+- text
+- panel
+- border
+- light
+- medium
+- dark
+- white
+- blue
 
 ![Example plot with the Star Wars
 theme](gallery_files/figure-html/previews-11.png)
 
-panel  
-`#000000`
+[`theme_starwars()`](https://matthewbjane.com/ThemePark/reference/theme_starwars.md)
 
-border  
-`#ffffff`
+by Matthew B. Jané
 
-lightmain  
-`#eeb4d7`
+Color names
 
-text  
-`#f1e81f`
-
-goldtext  
-`#f1e81f`
-
-darktext  
-`#111111`
-
-star  
-`#ffffff`
-
-light  
-`#faf7b5`
-
-medium  
-`#f1e81f`
-
-dark  
-`#989209`
-
-### Terminator
-
-[`theme_terminator()`](https://matthewbjane.com/ThemePark/reference/theme_terminator.md)
-by Alex Slavenko
+- panel
+- border
+- lightmain
+- text
+- goldtext
+- darktext
+- star
+- light
+- medium
+- dark
 
 ![Example plot with the Terminator
 theme](gallery_files/figure-html/previews-12.png)
 
-panel  
-`#000000`
+[`theme_terminator()`](https://matthewbjane.com/ThemePark/reference/theme_terminator.md)
 
-border  
-`#5a5a5a`
+by Alex Slavenko
 
-strip  
-`#242526`
+Color names
 
-text  
-`#ffffff`
-
-point  
-`#ff0000`
-
-lighter  
-`#f69697`
-
-light  
-`#d31a38`
-
-medium  
-`#b11226`
-
-dark  
-`#800808`
+- panel
+- border
+- strip
+- text
+- point
+- lighter
+- light
+- medium
+- dark
 
 ## Harry Potter
-
-### Gryffindor
-
-[`theme_gryffindor()`](https://matthewbjane.com/ThemePark/reference/theme_hogwarts.md)
-by Begum Ozemek
 
 ![Example plot with the Gryffindor
 theme](gallery_files/figure-html/previews-13.png)
 
-text  
-`#000000`
+[`theme_gryffindor()`](https://matthewbjane.com/ThemePark/reference/theme_hogwarts.md)
 
-panel  
-`#ffb832`
-
-border  
-`#5c0000`
-
-lighter  
-`#ffa700`
-
-light  
-`#fb7e00`
-
-medium  
-`#c50000`
-
-dark  
-`#890000`
-
-### Hufflepuff
-
-[`theme_hufflepuff()`](https://matthewbjane.com/ThemePark/reference/theme_hogwarts.md)
 by Begum Ozemek
+
+Color names
+
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Hufflepuff
 theme](gallery_files/figure-html/previews-14.png)
 
-text  
-`#38302c`
+[`theme_hufflepuff()`](https://matthewbjane.com/ThemePark/reference/theme_hogwarts.md)
 
-panel  
-`#f8e7be`
-
-border  
-`#38302c`
-
-lighter  
-`#eec55d`
-
-light  
-`#eeb527`
-
-medium  
-`#6d6158`
-
-dark  
-`#38302c`
-
-### Ravenclaw
-
-[`theme_ravenclaw()`](https://matthewbjane.com/ThemePark/reference/theme_hogwarts.md)
 by Begum Ozemek
+
+Color names
+
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Ravenclaw
 theme](gallery_files/figure-html/previews-15.png)
 
-text  
-`#999999`
+[`theme_ravenclaw()`](https://matthewbjane.com/ThemePark/reference/theme_hogwarts.md)
 
-panel  
-`#0e1a40`
-
-border  
-`#cccccc`
-
-lighter  
-`#4d4d4d`
-
-light  
-`#5d5d5d`
-
-medium  
-`#999999`
-
-dark  
-`#f2f2f2`
-
-### Slytherin
-
-[`theme_slytherin()`](https://matthewbjane.com/ThemePark/reference/theme_hogwarts.md)
 by Begum Ozemek
+
+Color names
+
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Slytherin
 theme](gallery_files/figure-html/previews-16.png)
 
-text  
-`#1a472a`
+[`theme_slytherin()`](https://matthewbjane.com/ThemePark/reference/theme_hogwarts.md)
 
-panel  
-`#aaaaaa`
+by Begum Ozemek
 
-border  
-`#2a623d`
+Color names
 
-lighter  
-`#aaaaaa`
-
-light  
-`#5d5d5d`
-
-medium  
-`#2a623d`
-
-dark  
-`#1a472a`
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ## Wes Anderson
-
-### Asteroid City
-
-[`theme_asteroid_city()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
-by Ekaterina Kustova
 
 ![Example plot with the Asteroid City
 theme](gallery_files/figure-html/previews-17.png)
 
-text  
-`#f28a2e`
+[`theme_asteroid_city()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
 
-panel  
-`#ffe9c7`
-
-border  
-`#a60303`
-
-lighter  
-`#90d3b2`
-
-light  
-`#d9b471`
-
-medium  
-`#03a696`
-
-dark  
-`#3a403e`
-
-### The French Dispatch
-
-[`theme_french_dispatch()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
 by Ekaterina Kustova
+
+Color names
+
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the The French Dispatch
 theme](gallery_files/figure-html/previews-18.png)
 
-text  
-`#1f1f1d`
+[`theme_french_dispatch()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
 
-panel  
-`#f7eedf`
-
-border  
-`#f24535`
-
-lighter  
-`#8fbfbf`
-
-light  
-`#9a9a9a`
-
-medium  
-`#a68f4b`
-
-dark  
-`#f28d35`
-
-### The Grand Budapest Hotel
-
-[`theme_grand_budapest()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
 by Ekaterina Kustova
+
+Color names
+
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the The Grand Budapest Hotel
 theme](gallery_files/figure-html/previews-19.png)
 
-text  
-`#42292f`
+[`theme_grand_budapest()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
 
-panel  
-`#fff5f1`
-
-border  
-`#b6665a`
-
-lighter  
-`#f5e4d0`
-
-light  
-`#efb4bc`
-
-medium  
-`#638ba6`
-
-dark  
-`#a46b71`
-
-### Moonrise Kingdom
-
-[`theme_moonrise_kingdom()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
 by Ekaterina Kustova
+
+Color names
+
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Moonrise Kingdom
 theme](gallery_files/figure-html/previews-20.png)
 
-text  
-`#c76734`
+[`theme_moonrise_kingdom()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
 
-panel  
-`#f3edd2`
+by Ekaterina Kustova
 
-border  
-`#f2d649`
+Color names
 
-lighter  
-`#b8dee2`
-
-light  
-`#c9cd9b`
-
-medium  
-`#f25d27`
-
-dark  
-`#6c6548`
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ## TV
-
-### Friends
-
-[`theme_friends()`](https://matthewbjane.com/ThemePark/reference/theme_friends.md)
-by Alexis van Straaten
 
 ![Example plot with the Friends
 theme](gallery_files/figure-html/previews-21.png)
 
-background  
-`#ffffff`
+[`theme_friends()`](https://matthewbjane.com/ThemePark/reference/theme_friends.md)
 
-text1  
-`#29afc8`
+by Alexis van Straaten
 
-text2  
-`#e05e2d`
+Color names
 
-text3  
-`#304f23`
-
-text4  
-`#8174ce`
-
-text5  
-`#83694e`
-
-text6  
-`#fbec8b`
-
-fill  
-`#ece4df`
-
-panel  
-`#651a18`
-
-strip_text  
-`#010203`
-
-border  
-`#000000`
-
-lighter  
-`#b09169`
-
-light  
-`#901a18`
-
-medium  
-`#651a18`
-
-dark  
-`#401a18`
-
-### Futurama
-
-[`theme_futurama()`](https://matthewbjane.com/ThemePark/reference/theme_futurama.md)
-by Tylor J. Harlow
+- background
+- text1
+- text2
+- text3
+- text4
+- text5
+- text6
+- fill
+- panel
+- strip_text
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Futurama
 theme](gallery_files/figure-html/previews-22.png)
 
-text  
-`#e74c3c`
+[`theme_futurama()`](https://matthewbjane.com/ThemePark/reference/theme_futurama.md)
 
-panel  
-`#abebc6`
+by Tylor J. Harlow
 
-border  
-`#abb2b9`
+Color names
 
-lighter  
-`#f4d03f`
-
-light  
-`#1e8449`
-
-medium  
-`#ec7063`
-
-dark  
-`#e74c3c`
-
-### Game of Thrones
-
-[`theme_gameofthrones()`](https://matthewbjane.com/ThemePark/reference/theme_gameofthrones.md)
-by Brennan Antone
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the Game of Thrones
 theme](gallery_files/figure-html/previews-23.png)
 
-background  
-`#1f0700`
+[`theme_gameofthrones()`](https://matthewbjane.com/ThemePark/reference/theme_gameofthrones.md)
 
-text  
-`#d7b257`
+by Brennan Antone
 
-panel  
-`#f2f3b8`
+Color names
 
-border  
-`#bd6d33`
-
-lighter  
-`#f2f3b8`
-
-light  
-`#dfcb69`
-
-medium  
-`#bd6d33`
-
-dark  
-`#8c4522`
-
-### The Simpsons
-
-[`theme_simpsons()`](https://matthewbjane.com/ThemePark/reference/theme_simpsons.md)
-by Tylor J. Harlow
+- background
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the The Simpsons
 theme](gallery_files/figure-html/previews-24.png)
 
-text  
-`#3498db`
+[`theme_simpsons()`](https://matthewbjane.com/ThemePark/reference/theme_simpsons.md)
 
-panel  
-`#f7dc6f`
+by Tylor J. Harlow
 
-border  
-`#3498db`
+Color names
 
-lighter  
-`#fdfefe`
-
-light  
-`#1e8449`
-
-medium  
-`#9c5b01`
-
-dark  
-`#1c2833`
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ## Video games
-
-### Super Nintendo
-
-[`theme_snes()`](https://matthewbjane.com/ThemePark/reference/theme_snes.md)
-by Christopher T. Kenny
 
 ![Example plot with the Super Nintendo
 theme](gallery_files/figure-html/previews-25.png)
 
-background  
-`#b7b7b7`
+[`theme_snes()`](https://matthewbjane.com/ThemePark/reference/theme_snes.md)
 
-text  
-`#515051`
+by Christopher T. Kenny
 
-panel  
-`#e5e5e5`
+Color names
 
-border  
-`#000000`
-
-strip_text  
-`#000000`
-
-lighter  
-`#ffffff`
-
-light  
-`#cccceb`
-
-medium  
-`#7f7f7f`
-
-dark  
-`#8c78c7`
-
-### The Legend of Zelda
-
-[`theme_zelda()`](https://matthewbjane.com/ThemePark/reference/theme_zelda.md)
-by Alex Slavenko
+- background
+- text
+- panel
+- border
+- strip_text
+- lighter
+- light
+- medium
+- dark
 
 ![Example plot with the The Legend of Zelda
 theme](gallery_files/figure-html/previews-26.png)
 
-text  
-`#1f4c73`
+[`theme_zelda()`](https://matthewbjane.com/ThemePark/reference/theme_zelda.md)
 
-panel  
-`#f2eed8`
+by Alex Slavenko
 
-border  
-`#fbf6e2`
+Color names
 
-lighter  
-`#c4f9f3`
-
-light  
-`#65d6b8`
-
-medium  
-`#3c92a6`
-
-dark  
-`#1f4c73`
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
 
 ## Music
-
-### The Tortured Poets Department
-
-[`theme_ttpd()`](https://matthewbjane.com/ThemePark/reference/theme_ttpd.md)
-by Ashley E. Mullan
 
 ![Example plot with the The Tortured Poets Department
 theme](gallery_files/figure-html/previews-27.png)
 
-text  
-`#302721`
+[`theme_ttpd()`](https://matthewbjane.com/ThemePark/reference/theme_ttpd.md)
 
-panel  
-`#ece8e3`
+by Ashley E. Mullan
 
-border  
-`#484139`
+Color names
 
-lighter  
-`#eee2d2`
-
-light  
-`#776e65`
-
-medium  
-`#484139`
-
-dark  
-`#3a342c`
+- text
+- panel
+- border
+- lighter
+- light
+- medium
+- dark
