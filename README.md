@@ -70,9 +70,9 @@ ggplot(mpg, aes(x = cty, fill = factor(cyl))) +
 <img src="man/figures/README-nemo-1.png" alt="Overlapping density plots of city fuel economy, filled by number of cylinders with the Finding Nemo theme and scale." width="80%" />
 
 Most fonts are downloaded from Google Fonts the first time you use a
-theme in an R session, so you need to be online. To use a standard font
-instead, turn the custom font off, for example with
-`theme_barbie(barbie_font = FALSE)`.
+theme in an R session. If you are offline, the theme gives a warning and
+uses a standard font. To always use a standard font, turn the custom
+font off, for example with `theme_barbie(barbie_font = FALSE)`.
 
 The [getting started
 guide](https://matthewbjane.com/ThemePark/articles/ThemePark.html)

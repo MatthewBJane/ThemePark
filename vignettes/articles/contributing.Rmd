@@ -31,7 +31,7 @@ In the new file:
 1. Delete the first line, which describes the template.
 2. Change the colors. Keep the names `light`, `medium` and `dark`, because people use them for their data. Check that all three show up against `panel`.
 3. Replace `GOOGLE FONT NAME` with the name of a font from [Google Fonts](https://fonts.google.com).
-4. Adjust the `theme()` settings until it looks right.
+4. Adjust the settings in the theme function until it looks right.
 
 Run `devtools::load_all()` after each change, and try the theme on a plot.
 
@@ -42,7 +42,7 @@ Run `devtools::load_all()` after each change, and try the theme on a plot.
 - In `_pkgdown.yml`, add a section for the theme, using the same `has_concept()` name as in your theme file.
 - In `NEWS.md`, add a line about the new theme.
 
-Copy one of the test files in `tests/testthat/`, such as `test-theme_barbie.R`, and change it to use your theme.
+You don't need to write tests, because the existing ones cover every exported theme and scale.
 
 ## 5. Check it and open a pull request
 

@@ -106,7 +106,7 @@ Dune also has a scale for categories, `scale_fill_dune_discrete()`.
 
 ## Adjust a theme
 
-Add `theme()` after a ThemePark theme to change any part of it.
+Add `theme()` after a ThemePark theme to change any part of it. You can also pass the same settings to the theme function, such as `theme_alien(legend.position = "bottom")`.
 
 ```{r adjust, fig.alt = "Scatter plot with the Alien theme and the legend moved to the bottom."}
 ggplot(mpg, aes(x = displ, y = hwy, color = cyl)) +
@@ -122,9 +122,9 @@ ggplot(mpg, aes(x = displ, y = hwy, color = cyl)) +
 
 ## Fonts
 
-Most themes use a font from [Google Fonts](https://fonts.google.com). It is downloaded the first time you use the theme in an R session, so you need an internet connection. The Dune font is included in the package.
+Most themes use a font from [Google Fonts](https://fonts.google.com). It is downloaded the first time you use the theme in an R session, so you need an internet connection. If the download fails, the theme gives a warning and uses a standard font. The fonts for Dune and The French Dispatch are included in the package.
 
-To use a standard font instead, set the theme's `_font` argument to `FALSE`. This also works offline.
+To always use a standard font, set the theme's `_font` argument to `FALSE`.
 
 ```{r nofont, fig.alt = "Scatter plot with the Barbie theme and a standard font."}
 ggplot(mpg, aes(x = displ, y = hwy)) +
