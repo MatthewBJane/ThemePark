@@ -6,7 +6,7 @@
 \alias{ThemePark-package}
 \title{ThemePark: Themes for 'ggplot2' from Popular Culture}
 \description{
-Provides 'ggplot2' themes that mirror works from popular culture, such as Barbie, Star Wars, Game of Thrones, and others. Each theme function, such as theme_barbie(), applies colors and a font that match the look of the movie, TV show, video game, or album it is named after. Matching color palettes and color and fill scales are also included. Fonts are downloaded from Google Fonts \url{https://fonts.google.com/} when a theme is first used, except for one font that is bundled with the package.
+Provides 'ggplot2' themes that mirror works from popular culture, such as Barbie, Star Wars, Game of Thrones, and others. Each theme function, such as theme_barbie(), applies colors and a font that match the look of the movie, TV show, video game, or album it is named after. Matching color palettes and color and fill scales are also included. Fonts are downloaded from Google Fonts \url{https://fonts.google.com/} when a theme is first used, except for two that are bundled with the package.
 }
 \seealso{
 Useful links:
@@ -30,6 +30,7 @@ Authors:
 Other contributors:
 \itemize{
   \item Fontswan (Dune Rise font in inst/fonts, SIL Open Font License 1.1) [copyright holder]
+  \item Julieta Ulanovsky (Montserrat Subrayada font in inst/fonts, SIL Open Font License 1.1) [copyright holder]
 }
 
 }
