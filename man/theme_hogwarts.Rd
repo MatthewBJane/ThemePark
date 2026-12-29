@@ -16,18 +16,23 @@ theme_hufflepuff(hufflepuff_font = TRUE, ...)
 theme_slytherin(slytherin_font = TRUE, ...)
 }
 \arguments{
-\item{gryffindor_font}{should \code{theme_gryffindor} use Google Font's Henny Penny? Default is \code{TRUE}.}
+\item{gryffindor_font}{should \code{theme_gryffindor} use the Google Font "Henny Penny"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{...}{additional parameters to pass to \code{ggplot2::theme()}}
+\item{...}{additional arguments to pass to \code{ggplot2::theme()}. These take
+priority over the settings of the theme.}
 
-\item{ravenclaw_font}{should \code{theme_gryffindor} use Google Font's Henny Penny? Default is \code{TRUE}.}
+\item{ravenclaw_font}{should \code{theme_ravenclaw} use the Google Font "Henny Penny"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{hufflepuff_font}{should \code{theme_gryffindor} use Google Font's Henny Penny? Default is \code{TRUE}.}
+\item{hufflepuff_font}{should \code{theme_hufflepuff} use the Google Font "Henny Penny"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{slytherin_font}{should \code{theme_gryffindor} use Google Font's Henny Penny? Default is \code{TRUE}.}
+\item{slytherin_font}{should \code{theme_slytherin} use the Google Font "Henny Penny"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 }
 \value{
-a \code{ggplot2} \code{theme} element
+a \code{ggplot2} theme object, to add to a plot with \code{+}
 }
 \description{
 Harry Potter Inspired Themes

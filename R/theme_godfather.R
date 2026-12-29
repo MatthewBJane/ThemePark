@@ -23,10 +23,12 @@ godfather_theme_colors <- c(
 
 #' Godfather Inspired Theme
 #'
-#' @param godfather_font should `theme_godfather` use Google Font's Philosopher? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param godfather_font should `theme_godfather` use the Google Font "Philosopher"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept godfather
 #'
@@ -48,38 +50,26 @@ godfather_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_godfather()
 #'
-theme_godfather <- function(godfather_font = TRUE, ...){
+theme_godfather <- function(godfather_font = TRUE, ...) {
+  font_family <- park_font(godfather_font, "Philosopher", family = "godfather")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(godfather_font,"godfather","sans") # use this line if you have a custom font
-  if (godfather_font) {
-    initialize_font(name = "Philosopher", family = "godfather")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = godfather_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = godfather_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = godfather_theme_colors["border"],linewidth=1.2),
-    plot.background = element_rect(fill = godfather_theme_colors["panel"]),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = godfather_theme_colors["text"]),
-    axis.ticks = element_line(color = godfather_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = godfather_theme_colors["panel"], color = NA),
-    strip.background = element_rect(fill = godfather_theme_colors["lighter"], colour = godfather_theme_colors["border"]),
-    strip.text = element_text(colour = godfather_theme_colors["text"]),
-    ...
-  )
+  park_theme(
+    text = godfather_theme_colors["text"],
+    panel = godfather_theme_colors["panel"],
+    border = godfather_theme_colors["border"],
+    family = font_family,
+    background = godfather_theme_colors["panel"],
+    strip.background = element_rect(fill = godfather_theme_colors["lighter"], color = godfather_theme_colors["border"]),
+    # the strip is the same beige as the text color, so its labels use the black panel color
+    strip.text = element_text(color = godfather_theme_colors["panel"])
+  ) + ggplot2::theme(...)
 }
 
 #' Godfather Inspired Color Scales
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_godfather
 #' @export
@@ -92,12 +82,12 @@ theme_godfather <- function(godfather_font = TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_godfather() +
 #'   theme_godfather(godfather_font = TRUE)
 #'
-scale_fill_godfather <- scale_fill_godfather <- function(...) {
+scale_fill_godfather <- function(...) {
   ggplot2::scale_fill_gradient(low = godfather_theme_colors["lighter"], high = godfather_theme_colors["dark"], ...)
 }
 
@@ -107,3 +97,7 @@ scale_fill_godfather <- scale_fill_godfather <- function(...) {
 scale_color_godfather <- function(...) {
   ggplot2::scale_color_gradient(low = godfather_theme_colors["lighter"], high = godfather_theme_colors["dark"], ...)
 }
+
+#' @rdname scale_godfather
+#' @export
+scale_colour_godfather <- scale_color_godfather

@@ -7,12 +7,14 @@
 theme_gameofthrones(gameofthrones_font = TRUE, ...)
 }
 \arguments{
-\item{gameofthrones_font}{should \code{theme_gameofthrones} use Google Font's Cinzel? Default is \code{TRUE}.}
+\item{gameofthrones_font}{should \code{theme_gameofthrones} use the Google Font "Cinzel"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{...}{additional parameters to pass to \code{ggplot2::theme()}}
+\item{...}{additional arguments to pass to \code{ggplot2::theme()}. These take
+priority over the settings of the theme.}
 }
 \value{
-a \code{ggplot2} \code{theme} element
+a \code{ggplot2} theme object, to add to a plot with \code{+}
 }
 \description{
 Game of Thrones Inspired Theme

@@ -2,7 +2,6 @@
 ## theme_futurama
 ## 06/25/2023
 
-# COLOR: add, remove, or edit the colors to fit your scheme. Names should be
 #' Futurama Theme Color Palette
 #'
 #' @format character vector of hex code strings
@@ -22,13 +21,14 @@ futurama_theme_colors <- c(
   dark    = '#e74c3cff'
 )
 
-# THEME: rename function and theme() arguments according to your theme design, feel free to edit this how you would like
 #' Futurama Inspired Theme
 #'
-#' @param futurama_font should `theme_futurama` use Google Font's Dongle? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param futurama_font should `theme_futurama` use the Google Font "Dongle"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept futurama
 #'
@@ -50,34 +50,22 @@ futurama_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_futurama()
 #'
-theme_futurama <- function(futurama_font = TRUE, ...){
+theme_futurama <- function(futurama_font = TRUE, ...) {
+  font_family <- park_font(futurama_font, "Dongle", family = "futurama")
+  text_size_increase <- if (font_family == "futurama") 6 else 0 # Dongle draws small
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(futurama_font,"futurama","sans") # use this line if you have a custom font
-  if (futurama_font) {
-    initialize_font(name = "Dongle", family = "futurama")
-  }
-  text_size_increase = ifelse(futurama_font,6,0) # add text size for custom text
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = futurama_theme_colors["text"], family = font_family, size = 10),
-    title = element_text(size=20+text_size_increase),
-    panel.background = element_rect(fill = futurama_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = futurama_theme_colors["border"],linewidth=2),
-    axis.title = element_text(size=17+text_size_increase),
-    axis.text = element_text(size=13+text_size_increase,color = futurama_theme_colors["text"]),
-    axis.ticks = element_line(color = futurama_theme_colors["border"],linewidth=1.7),
-    legend.background = element_rect(fill = futurama_theme_colors["panel"], color = NA),
-    strip.background = element_rect(fill = futurama_theme_colors["lighter"], colour = futurama_theme_colors["border"]),
-    strip.text = element_text(colour = futurama_theme_colors["text"]),
-    ...
-  )
+  park_theme(
+    text = futurama_theme_colors["text"],
+    panel = futurama_theme_colors["panel"],
+    border = futurama_theme_colors["border"],
+    family = font_family,
+    title_size = 20 + text_size_increase,
+    axis_title_size = 17 + text_size_increase,
+    axis_text_size = 13 + text_size_increase,
+    text_size = 10,
+    border_width = 2,
+    tick_width = 1.7,
+    strip.background = element_rect(fill = futurama_theme_colors["lighter"], color = futurama_theme_colors["border"]),
+    strip.text = element_text(color = futurama_theme_colors["text"])
+  ) + ggplot2::theme(...)
 }
-
-# COLOR SCALES: Make pretty color scales
-# CTK: these are identical to barbie's
-#scale_fill_futurama <- ggplot2::scale_fill_gradient(low = '#eeb4d7ff', high = '#bf2986ff')
-#scale_color_futurama <- ggplot2::scale_color_gradient(low = '#eeb4d7ff', high = '#bf2986ff')
