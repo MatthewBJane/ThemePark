@@ -1,0 +1,39 @@
+---
+title: "Theme gallery"
+description: "Every ThemePark theme, with its colors."
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  fig.width = 6, fig.height = 4, dpi = 150,
+  out.width = "100%"
+)
+library(ThemePark)
+showtext::showtext_opts(dpi = 150)
+source("../../data-raw/theme_gallery.R")
+```
+
+Every plot below shows the same data, `barbie_box_office`, so you can compare the themes side by side. The swatches show the named colors in each theme.
+
+```{r previews, results = "asis", fig.alt = paste("Example plot with the", gallery$title, "theme")}
+swatches <- function(theme) {
+  colors <- unlist(from_themepark(theme, "_theme_colors"))
+  hex <- apply(grDevices::col2rgb(colors), 2, function(x) do.call(sprintf, c("#%02x%02x%02x", as.list(x))))
+  cat('<div class="d-flex flex-wrap gap-3 mb-5">\n', sprintf(
+    '<div class="text-center small"><div style="width:4rem;height:2rem;margin:auto;border:1px solid #888;background:%s"></div>%s<br><code>%s</code></div>\n',
+    hex, names(colors), hex
+  ), "</div>\n\n", sep = "")
+}
+
+for (group in unique(gallery$group)) {
+  cat("\n\n## ", group, "\n\n", sep = "")
+  for (i in which(gallery$group == group)) {
+    cat("\n\n### ", gallery$title[i], "\n\n", sep = "")
+    cat("`theme_", gallery$theme[i], "()` by ", gallery$creator[i], "\n\n", sep = "")
+    print(preview_theme(gallery$theme[i], gallery$title[i]))
+    cat("\n\n")
+    swatches(gallery$theme[i])
+  }
+}
+```

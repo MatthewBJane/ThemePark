@@ -1,201 +1,327 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-<figure>
-<img
-src="https://github.com/MatthewBJane/ThemePark/assets/52077481/91916a23-e466-4dcb-b5c2-cb2c4fe55f04"
-alt="theme_park_banner" />
-<figcaption aria-hidden="true">theme_park_banner</figcaption>
-</figure>
-
-# ThemePark: popular culture ggplot themes
+# ThemePark <img src="man/figures/logo.png" align="right" height="139" alt="ThemePark hex logo" />
 
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/MatthewBJane/ThemePark/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MatthewBJane/ThemePark/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-# Welcome to the Theme Park
-
-Theme Park is a package for fun ggplot themes related to popular culture
-(movies, TV shows, video-games, etc.). I don’t have much time to expand
-this further so please consider submitting a theme!
-
-## Submit a Theme
-
-Please help grow this package by submitting your own custom ggplot theme
-for a movie, show, or videogame. To submit, edit the
-[`theme_template.R`](inst/theme_template.R) script file or run
-`ThemePark:::new_theme_park_theme()` and send the edited script to
-<matthew.jane@uconn.edu> or submit a pull request. I will review it and
-add it or respond with suggested edits. Have fun with it!
-
-## Themes contributed
-
-| Name                     | Theme                      | Creator(s)                  |
-|--------------------------|----------------------------|-----------------------------|
-| **Barbie**               | `theme_barbie()`           | Matthew B. Jané             |
-| **Oppenheimer**          | `theme_oppenheimer()`      | Matthew B. Jané & Toki Liam |
-| **Star Wars**            | `theme_starwars()`         | Matthew B. Jané             |
-| **Zelda**                | `theme_zelda()`            | Alex Slavenko               |
-| **Terminator**           | `theme_terminator()`       | Alex Slavenko               |
-| **Spiderman**            | `theme_spiderman()`        | Velu P.K. Immonen           |
-| **Avatar**               | `theme_avatar()`           | Velu P.K. Immonen           |
-| **Gryffindor**           | `theme_gryffindor()`       | Begum Ozemek                |
-| **Hufflepuff**           | `theme_hufflepuff()`       | Begum Ozemek                |
-| **Ravenclaw**            | `theme_ravenclaw()`        | Begum Ozemek                |
-| **Slytherin**            | `theme_slytherin()`        | Begum Ozemek                |
-| **Futurama**             | `theme_futurama()`         | Tylor J. Harlow             |
-| **Simpsons**             | `theme_simpsons()`         | Tylor J. Harlow             |
-| **Lord of the Rings**    | `theme_lordoftherings()`   | Ethan Milne                 |
-| **Game of Thrones**      | `theme_gameofthrones()`    | Brennan Antone              |
-| **Godfather**            | `theme_godfather()`        | Francisco Garre-Frutos      |
-| **Finding Nemo**         | `theme_nemo()`             | Christopher T. Kenny        |
-| **Friends**              | `theme_friends()`          | Alexis van STRAATEN         |
-| **Alien**                | `theme_alien()`            | Luke Pilling                |
-| **Grand Budapest Hotel** | `theme_grand_budapest()`   | Katya Kustova               |
-| **Asteroid City**        | `theme_asteroid_city()`    | Katya Kustova               |
-| **French Dispatch**      | `theme_french_dispatch()`  | Katya Kustova               |
-| **Moonrise Kingdom**     | `theme_moonrise_kingdom()` | Katya Kustova               |
-| **Elf**                  | `theme_elf()`              | Christopher T. Kenny        |
+Welcome to the Theme Park! ThemePark is an R package of fun
+[ggplot2](https://ggplot2.tidyverse.org) themes from popular culture. It
+has 27 themes from movies, TV shows, video games and music, each with
+its own colors and font.
 
 ## Installation
 
-You can install the development version of `ThemePark` from
-[GitHub](https://github.com/) with:
+You can install the development version of ThemePark from
+[GitHub](https://github.com/MatthewBJane/ThemePark) with:
 
 ``` r
 # install.packages("remotes")
 remotes::install_github("MatthewBJane/ThemePark")
 ```
 
-## Example
+## Usage
 
-There are many theme options, listed above. You can see the list within
-your R session using:
-
-``` r
-library(ThemePark)
-head(themepark_themes)
-#>         theme                     creator
-#> 1      barbie             Matthew B. Jané
-#> 2 oppenheimer Matthew B. Jané & Toki Liam
-#> 3    starwars             Matthew B. Jané
-#> 4       zelda               Alex Slavenko
-#> 5  terminator               Alex Slavenko
-#> 6   spiderman           Velu P.K. Immonen
-```
-
-The Barbie theme (`theme_barbie()`) has been one of the most popular
-themes from `ThemePark`. Use it with the included dataset
-`barbie_box_office` like below:
+Add a theme to any ggplot. Each theme comes with a set of named colors,
+such as `barbie_theme_colors`, that you can use for points, lines and
+fills. This example uses the `barbie_box_office` data that is included
+in the package.
 
 ``` r
 library(ggplot2)
+library(ThemePark)
 
-# see suggested colours in the palette
-barbie_theme_colors
-#>        text       panel      border     lighter       light      medium 
-#> "#a62675ff" "#fdf6faff" "#d74ea2ff" "#f5d1e6ff" "#eeb4d7ff" "#d74ea2ff" 
-#>        dark 
-#> "#bf2986ff"
-
-# plot Box Office Takings (in million USD) over Days Since Release
-ggplot(barbie_box_office |> dplyr::mutate(daily=daily/1000000), 
-       aes(x = day, y = daily)) +
-    geom_smooth(method = 'loess', 
-                color  = barbie_theme_colors["dark"],
-                fill   = barbie_theme_colors["light"]) +
-    geom_point(color = barbie_theme_colors["medium"]) +
-    labs(title = "Barbie Scatter Plot",
-         subtitle = "Daily box office takings",
-         caption  = "Source: www.boxofficemojo.com",
-         x = "Days since release",
-         y = "Box office takings (million USD)") +
-    theme_barbie()
-#> `geom_smooth()` using formula = 'y ~ x'
+ggplot(barbie_box_office, aes(x = day, y = daily / 1e6)) +
+  geom_smooth(
+    method = "loess", formula = y ~ x,
+    color = barbie_theme_colors["dark"],
+    fill = barbie_theme_colors["light"]
+  ) +
+  geom_point(color = barbie_theme_colors["medium"]) +
+  labs(
+    title = "Barbie at the box office",
+    x = "Days since release",
+    y = "Daily takings (million USD)",
+    caption = "Source: www.boxofficemojo.com"
+  ) +
+  theme_barbie()
 ```
 
-<img src="man/figures/README-unnamed-chunk-3-1.png" width="100%" />
+<img src="man/figures/README-barbie-1.png" alt="Scatter plot of Barbie's daily box office takings with a smoothed trend line, drawn in pinks with the Barbie theme." width="80%" />
 
-Below is an example of using the Game of Thrones theme.
+Most themes also have matching color and fill scales.
 
 ``` r
-# see suggested colours in the palette
-gameofthrones_theme_colors
-#> background       text      panel     border    lighter      light     medium 
-#>  "#1f0700"  "#D7B257"  "#F2F3B8"  "#BD6D33"  "#F2F3B8"  "#DFCB69"  "#BD6D33" 
-#>       dark 
-#>  "#8C4522"
-
-`X variable` <- rnorm(50, 0, 1)
-`Y variable` <- rnorm(50, 0, 1)
-
-ggplot(data = NULL, aes(x = `X variable`, y = `Y variable`)) +
-  theme_gameofthrones(gameofthrones_font = TRUE) +
-  geom_smooth(method = "lm",
-              color = gameofthrones_theme_colors["dark"],
-              fill = gameofthrones_theme_colors["light"]) +
-  geom_point(color = gameofthrones_theme_colors["medium"]) +
-  ggtitle("Game of Thrones Scatter Plot")
-#> `geom_smooth()` using formula = 'y ~ x'
+ggplot(mpg, aes(x = cty, fill = factor(cyl))) +
+  geom_density(alpha = 0.8) +
+  labs(
+    title = "Fuel economy under the sea",
+    x = "City miles per gallon",
+    y = "Density",
+    fill = "Cylinders"
+  ) +
+  scale_fill_nemo_d() +
+  theme_nemo()
 ```
 
-<img src="man/figures/README-example-1.png" width="100%" />
+<img src="man/figures/README-nemo-1.png" alt="Overlapping density plots of city fuel economy, filled by number of cylinders with the Finding Nemo theme and scale." width="80%" />
 
-We can mix this with colors from the Barbie theme.
+Most fonts are downloaded from Google Fonts the first time you use a
+theme in an R session. If you are offline, the theme gives a warning and
+uses a standard font. To always use a standard font, turn the custom
+font off, for example with `theme_barbie(barbie_font = FALSE)`.
 
-``` r
-g <- ggplot(mpg, aes(cty))
-g + geom_density(fill = barbie_theme_colors["medium"]) +
-    labs(
-        title = "Density plot",
-        subtitle = "City Mileage",
-        caption = "Source: mpg",
-        x = "City Mileage"
-    ) +
-    theme_gameofthrones()
-```
+The [getting started
+guide](https://matthewbjane.com/ThemePark/articles/ThemePark.html)
+covers scales, fonts and saving plots.
 
-<img src="man/figures/README-cars-1.png" width="100%" />
+## Themes
 
-``` r
-ggplot(data = NULL, aes(x = `X variable`, y = `Y variable`)) +
-  theme_avatar(avatar_font = TRUE) +
-  geom_smooth(method = "lm", color = avatar_theme_colors["dark"], fill = avatar_theme_colors["light"]) +
-  geom_point(color = avatar_theme_colors["medium"]) +
-  ggtitle("Avatar Scatter Plot")
-#> `geom_smooth()` using formula = 'y ~ x'
-```
+`themepark_themes` lists the themes from within R. The [theme
+gallery](https://matthewbjane.com/ThemePark/articles/gallery.html) shows
+larger previews and the colors in each theme.
 
-<img src="man/figures/README-unnamed-chunk-4-1.png" width="100%" />
+<table>
 
-``` r
-ggplot(data.frame(x = rnorm(100), y = rnorm(100)), aes(x, y)) +
-  geom_smooth(method = "lm", color = godfather_theme_colors["dark"], fill = godfather_theme_colors["light"]) +
-  geom_point(color = godfather_theme_colors["medium"]) +
-  labs(title = "The Godfather theme", x = "Variable x", y = "Variable y") +
-  theme_godfather(godfather_font = TRUE)
-#> `geom_smooth()` using formula = 'y ~ x'
-```
+<tr>
 
-<img src="man/figures/README-unnamed-chunk-5-1.png" width="100%" />
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/alien.png" alt="Example plot with the Alien theme" width="100%"><br><strong>Alien</strong><br><code>theme_alien()</code><br>by
+Luke Pilling
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/avatar.png" alt="Example plot with the Avatar theme" width="100%"><br><strong>Avatar</strong><br><code>theme_avatar()</code><br>by
+Velu P.K. Immonen
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/barbie.png" alt="Example plot with the Barbie theme" width="100%"><br><strong>Barbie</strong><br><code>theme_barbie()</code><br>by
+Matthew B. Jané
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/dune.png" alt="Example plot with the Dune theme" width="100%"><br><strong>Dune</strong><br><code>theme_dune()</code><br>by
+Luke Pilling
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/elf.png" alt="Example plot with the Elf theme" width="100%"><br><strong>Elf</strong><br><code>theme_elf()</code><br>by
+Christopher T. Kenny
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/nemo.png" alt="Example plot with the Finding Nemo theme" width="100%"><br><strong>Finding
+Nemo</strong><br><code>theme_nemo()</code><br>by Christopher T. Kenny
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/godfather.png" alt="Example plot with the The Godfather theme" width="100%"><br><strong>The
+Godfather</strong><br><code>theme_godfather()</code><br>by Francisco
+Garre-Frutos
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/lordoftherings.png" alt="Example plot with the The Lord of the Rings theme" width="100%"><br><strong>The
+Lord of the Rings</strong><br><code>theme_lordoftherings()</code><br>by
+Ethan Milne
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/oppenheimer.png" alt="Example plot with the Oppenheimer theme" width="100%"><br><strong>Oppenheimer</strong><br><code>theme_oppenheimer()</code><br>by
+Matthew B. Jané & Toki Liam
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/spiderman.png" alt="Example plot with the Spider-Man theme" width="100%"><br><strong>Spider-Man</strong><br><code>theme_spiderman()</code><br>by
+Velu P.K. Immonen
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/starwars.png" alt="Example plot with the Star Wars theme" width="100%"><br><strong>Star
+Wars</strong><br><code>theme_starwars()</code><br>by Matthew B. Jané
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/terminator.png" alt="Example plot with the Terminator theme" width="100%"><br><strong>Terminator</strong><br><code>theme_terminator()</code><br>by
+Alex Slavenko
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/gryffindor.png" alt="Example plot with the Gryffindor theme" width="100%"><br><strong>Gryffindor</strong><br><code>theme_gryffindor()</code><br>by
+Begum Ozemek
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/hufflepuff.png" alt="Example plot with the Hufflepuff theme" width="100%"><br><strong>Hufflepuff</strong><br><code>theme_hufflepuff()</code><br>by
+Begum Ozemek
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/ravenclaw.png" alt="Example plot with the Ravenclaw theme" width="100%"><br><strong>Ravenclaw</strong><br><code>theme_ravenclaw()</code><br>by
+Begum Ozemek
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/slytherin.png" alt="Example plot with the Slytherin theme" width="100%"><br><strong>Slytherin</strong><br><code>theme_slytherin()</code><br>by
+Begum Ozemek
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/asteroid_city.png" alt="Example plot with the Asteroid City theme" width="100%"><br><strong>Asteroid
+City</strong><br><code>theme_asteroid_city()</code><br>by Katya Kustova
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/french_dispatch.png" alt="Example plot with the The French Dispatch theme" width="100%"><br><strong>The
+French Dispatch</strong><br><code>theme_french_dispatch()</code><br>by
+Katya Kustova
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/grand_budapest.png" alt="Example plot with the The Grand Budapest Hotel theme" width="100%"><br><strong>The
+Grand Budapest
+Hotel</strong><br><code>theme_grand_budapest()</code><br>by Katya
+Kustova
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/moonrise_kingdom.png" alt="Example plot with the Moonrise Kingdom theme" width="100%"><br><strong>Moonrise
+Kingdom</strong><br><code>theme_moonrise_kingdom()</code><br>by Katya
+Kustova
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/friends.png" alt="Example plot with the Friends theme" width="100%"><br><strong>Friends</strong><br><code>theme_friends()</code><br>by
+Alexis van Straaten
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/futurama.png" alt="Example plot with the Futurama theme" width="100%"><br><strong>Futurama</strong><br><code>theme_futurama()</code><br>by
+Tylor J. Harlow
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/gameofthrones.png" alt="Example plot with the Game of Thrones theme" width="100%"><br><strong>Game
+of Thrones</strong><br><code>theme_gameofthrones()</code><br>by Brennan
+Antone
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/simpsons.png" alt="Example plot with the The Simpsons theme" width="100%"><br><strong>The
+Simpsons</strong><br><code>theme_simpsons()</code><br>by Tylor J. Harlow
+</td>
+
+</tr>
+
+<tr>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/snes.png" alt="Example plot with the Super Nintendo theme" width="100%"><br><strong>Super
+Nintendo</strong><br><code>theme_snes()</code><br>by Christopher T.
+Kenny
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/zelda.png" alt="Example plot with the The Legend of Zelda theme" width="100%"><br><strong>The
+Legend of Zelda</strong><br><code>theme_zelda()</code><br>by Alex
+Slavenko
+</td>
+
+<td align="center" width="33%">
+
+<img src="man/figures/gallery/ttpd.png" alt="Example plot with the The Tortured Poets Department theme" width="100%"><br><strong>The
+Tortured Poets Department</strong><br><code>theme_ttpd()</code><br>by
+Ashley E. Mullan
+</td>
+
+</tr>
+
+</table>
+
+## Submit a theme
+
+Please help grow this package by submitting a theme for a movie, show,
+video game or anything else in popular culture. The [guide to adding a
+theme](https://matthewbjane.com/ThemePark/articles/contributing.html)
+walks through the steps. You can open a [pull
+request](https://github.com/MatthewBJane/ThemePark/pulls), or edit the
+[theme
+template](https://github.com/MatthewBJane/ThemePark/blob/main/inst/theme_template.R)
+and send it to <matthewbjane@gmail.com>. I will review it and add it or
+respond with suggested edits. Have fun with it!
 
 ## Citation
 
-### BibTeX:
+If you use ThemePark in your work, please cite it:
 
-    @software{JaneBarbie2023,
-      author = {Jané, Matthew B. and Pilling, Luke C. and Kenny, Christopher T.},
-      month = {6},
-      title = {ThemePark: popular culture ggplot themes},
-      url = {https://github.com/MatthewBJane/ThemePark},
-      version = {0.0.1},
-      year = {2023}
-    }
+> Jané, M. B., Pilling, L. C., & Kenny, C. T. (2023). ThemePark: Themes
+> for ggplot2 from Popular Culture. R package.
+> <https://github.com/MatthewBJane/ThemePark>
 
-### APA:
-
-Jané, M.B., Pilling, Luke C., & Kenny, Christopher T. (2023).
-ThemePark: popular culture ggplot themes (Version 0.0.9) \[Source
-Code\]. <https://github.com/MatthewBJane/ThemePark>
+``` bibtex
+@Manual{ThemePark,
+  title = {{ThemePark}: Themes for ggplot2 from Popular Culture},
+  author = {Matthew B. Jané and Luke C. Pilling and Christopher T. Kenny},
+  year = {2023},
+  note = {R package},
+  url = {https://github.com/MatthewBJane/ThemePark},
+}
+```
