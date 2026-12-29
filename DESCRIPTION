@@ -2,24 +2,29 @@ Package: ThemePark
 Title: Themes for 'ggplot2' from Popular Culture
 Version: 0.0.1
 Authors@R: c(
-    person("Matthew B.", "Jané", , "matthew.jane@uconn.edu", role = c("aut", "cre")),
+    person("Matthew B.", "Jané", , "matthewbjane@gmail.com", role = c("aut", "cre", "cph")),
     person("Luke C.", "Pilling", email = "L.Pilling@exeter.ac.uk", role = c("aut"),
         comment = c(ORCID = "0000-0002-3332-8454")),
     person("Christopher T.", "Kenny", email = "christopherkenny@fas.harvard.edu", 
-        role = c("aut"), comment = c(ORCID = "0000-0002-9386-6860"))
+        role = c("aut"), comment = c(ORCID = "0000-0002-9386-6860")),
+    person("Fontswan", role = "cph",
+        comment = "Dune Rise font in inst/fonts, SIL Open Font License 1.1"),
+    person("Julieta", "Ulanovsky", role = "cph",
+        comment = "Montserrat Subrayada font in inst/fonts, SIL Open Font License 1.1")
     )
-Description: Provides 'ggplot2' themes that mirror works from popular culture, such 
-    as Barbie, Star Wars, Game of Thrones, and others. The package currently holds 
-    14 themes and a number of corresponding discrete color scales, palettes, and 
-    fonts. Each theme (e.g., 'theme_barbie') generates a unique color scheme and 
-    font for a 'ggplot2' object that matches the color scheme and font found in 
-    the movie, TV show, or video game.
+Description: Provides 'ggplot2' themes that mirror works from popular culture, such
+    as Barbie, Star Wars, Game of Thrones, and others. Each theme function, such as
+    theme_barbie(), applies colors and a font that match the look of the movie, TV
+    show, video game, or album it is named after. Matching color palettes and color
+    and fill scales are also included. Fonts are downloaded from Google Fonts
+    <https://fonts.google.com/> when a theme is first used, except for two
+    that are bundled with the package.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.1
+Config/roxygen2/version: 8.1.0
 Imports: 
-    ggplot2,
+    ggplot2 (>= 3.5.0),
     showtext,
     sysfonts
 Suggests: 
