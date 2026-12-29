@@ -1,87 +1,127 @@
-url: http://matthewbjane.com/ThemePark/
+url: https://matthewbjane.com/ThemePark/
+
 template:
   bootstrap: 5
   bootswatch: quartz
   bslib:
     pkgdown-nav-height: 100px
+    code-color: "#ffffff"
+
+navbar:
+  structure:
+    left: [intro, gallery, reference, contributing, news]
+    right: [search, github]
+  components:
+    gallery:
+      text: Theme gallery
+      href: articles/gallery.html
+    contributing:
+      text: Add a theme
+      href: articles/contributing.html
+
+articles:
+- title: Guides
+  navbar: ~
+  contents:
+  - articles/ThemePark
+  - articles/gallery
+  - articles/contributing
+
 reference:
-- title: "Alien"
-  desc: "Themes inspired by the movie Alien"
-- contents:
+- title: About the package
+  contents:
+  - ThemePark-package
+  - themepark_themes
+  - barbie_box_office
+
+- title: Movies
+- subtitle: "Alien"
+  desc: "Inspired by the movie Alien."
+  contents:
   - has_concept("alien")
-- title: "Avatar"
-  desc: "Themes inspired by the movie Avatar"
-- contents:
+- subtitle: "Avatar"
+  desc: "Inspired by the movie Avatar."
+  contents:
   - has_concept("avatar")
-- title: "Barbie"
-  desc: "Themes inspired by the movie Barbie"
-- contents:
+- subtitle: "Barbie"
+  desc: "Inspired by the movie Barbie."
+  contents:
   - has_concept("barbie")
-- title: "Elf"
-  desc: "Themes inspired by the movie Elf"
-- contents:
+- subtitle: "Dune"
+  desc: "Inspired by the movie Dune."
+  contents:
+  - has_concept("dune")
+- subtitle: "Elf"
+  desc: "Inspired by the movie Elf."
+  contents:
   - has_concept("elf")
-- title: "Friends"
-  desc: "Themes inspired by the TV series Friends"
-- contents:
-  - has_concept("friends")
-- title: "Futurama"
-  desc: "Themes inspired by the TV series Futurama"
-- contents:
-  - has_concept("futurama")
-- title: "Gameofthrones"
-  desc: "Themes inspired by the TV series Game of Thrones"
-- contents:
-  - has_concept("gameofthrones")
-- title: "Godfather"
-  desc: "Themes inspired by the Godfather movie"
-- contents:
-  - has_concept("godfather")
-- title: "Harry Potter (Hogwarts)"
-  desc: "Themes inspired by the Harry Potter movies"
-- contents:
-  - has_concept("hogwarts")
-- title: "Lordoftherings"
-  desc: "Themes inspired by the Lord of the Rings movies"
-- contents:
-  - has_concept("lordoftherings")
-- title: "Nemo"
-  desc: "Themes inspired by the movie Finding Nemo"
-- contents:
+- subtitle: "Finding Nemo"
+  desc: "Inspired by the movie Finding Nemo."
+  contents:
   - has_concept("nemo")
-- title: "Oppenheimer"
-  desc: "Themes inspired by the movie Oppenheimer"
-- contents:
+- subtitle: "The Godfather"
+  desc: "Inspired by the Godfather movies."
+  contents:
+  - has_concept("godfather")
+- subtitle: "Harry Potter"
+  desc: "Inspired by the four Hogwarts houses: Gryffindor, Hufflepuff, Ravenclaw and Slytherin."
+  contents:
+  - has_concept("hogwarts")
+- subtitle: "The Lord of the Rings"
+  desc: "Inspired by the Lord of the Rings movies."
+  contents:
+  - has_concept("lordoftherings")
+- subtitle: "Oppenheimer"
+  desc: "Inspired by the movie Oppenheimer."
+  contents:
   - has_concept("oppenheimer")
-- title: "Simpsons"
-  desc: "Themes inspired by the TV series The Simpsons"
-- contents:
-  - has_concept("simpsons")
-- title: "Spider-Man"
-  desc: "Themes inspired by the Spider-Man movies"
-- contents:
+- subtitle: "Spider-Man"
+  desc: "Inspired by the Spider-Man movies."
+  contents:
   - has_concept("spiderman")
-- title: "Starwars"
-  desc: "Themes inspired by the Star Wars movies"
-- contents:
+- subtitle: "Star Wars"
+  desc: "Inspired by the Star Wars movies."
+  contents:
   - has_concept("starwars")
-- title: "Super Nintendo"
-  desc: "Themes inspired by the Super Nintendo Entertainment System"
-- contents:
-  - has_concept("snes")
-- title: "Terminator"
-  desc: "Themes inspired by the Terminator movies"
-- contents:
+- subtitle: "Terminator"
+  desc: "Inspired by the Terminator movies."
+  contents:
   - has_concept("terminator")
-- title: "Wes Anderson"
-  desc: "Themes inspired by the Wes Anderson"
-- contents:
+- subtitle: "Wes Anderson"
+  desc: "Inspired by Wes Anderson's movies: Asteroid City, The French Dispatch, The Grand Budapest Hotel and Moonrise Kingdom."
+  contents:
   - has_concept("wes_anderson")
-- title: "Zelda"
-  desc: "Themes inspired by the Legend of Zelda games"
-- contents:
+
+- title: TV shows
+- subtitle: "Friends"
+  desc: "Inspired by the TV series Friends."
+  contents:
+  - has_concept("friends")
+- subtitle: "Futurama"
+  desc: "Inspired by the TV series Futurama."
+  contents:
+  - has_concept("futurama")
+- subtitle: "Game of Thrones"
+  desc: "Inspired by the TV series Game of Thrones."
+  contents:
+  - has_concept("gameofthrones")
+- subtitle: "The Simpsons"
+  desc: "Inspired by the TV series The Simpsons."
+  contents:
+  - has_concept("simpsons")
+
+- title: Video games
+- subtitle: "Super Nintendo"
+  desc: "Inspired by the Super Nintendo Entertainment System."
+  contents:
+  - has_concept("snes")
+- subtitle: "The Legend of Zelda"
+  desc: "Inspired by the Legend of Zelda games."
+  contents:
   - has_concept("zelda")
-- title: "Utility Functions"
-  desc: "Other exported functions to support themes"
-- contents:
-  - lacks_concepts(c("alien", "avatar", "barbie", "elf", "friends", "futurama", "gameofthrones", "godfather", "hogwarts", "lordoftherings", "nemo", "oppenheimer", "simpsons", "spiderman", "starwars", "terminator", "wes_anderson", "zelda"))
+
+- title: Music
+- subtitle: "The Tortured Poets Department"
+  desc: "Inspired by the Taylor Swift album The Tortured Poets Department."
+  contents:
+  - has_concept("ttpd")

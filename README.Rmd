@@ -9,159 +9,109 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
   fig.path = "man/figures/README-",
-  out.width = "100%",
-  fig.width = 6, height = 4, dpi = 150
+  out.width = "80%",
+  fig.width = 7, fig.height = 4.5, dpi = 150
 )
-set.seed(1234)
+library(ThemePark)
+showtext::showtext_opts(dpi = 150)
+source("data-raw/theme_gallery.R")
 ```
 
-![theme_park_banner](https://github.com/MatthewBJane/ThemePark/assets/52077481/91916a23-e466-4dcb-b5c2-cb2c4fe55f04)
-
-# ThemePark: popular culture ggplot themes
+# ThemePark <img src="man/figures/logo.png" align="right" height="139" alt="ThemePark hex logo" />
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/MatthewBJane/ThemePark/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MatthewBJane/ThemePark/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-# Welcome to the Theme Park
-Theme Park is a package for fun ggplot themes related to popular culture (movies, TV shows, video-games, etc.). I don't have much time to expand this further so please consider submitting a theme!
-
-## Submit a Theme
-Please help grow this package by submitting your own custom ggplot theme for a movie, show, or videogame. To submit, edit the [`theme_template.R`](inst/theme_template.R) script file or run `ThemePark:::new_theme_park_theme()` and send the edited script to matthew.jane@uconn.edu or submit a pull request. I will review it and add it or respond with suggested edits. Have fun with it!
-
-## Themes contributed
-
-Name | Theme | Creator(s) |
----- | ----- | ---------- |
-**Barbie** | `theme_barbie()` | Matthew B. Jané |
-**Oppenheimer** | `theme_oppenheimer()` | Matthew B. Jané & Toki Liam |
-**Star Wars** | `theme_starwars()` | Matthew B. Jané |
-**Zelda** | `theme_zelda()` | Alex Slavenko |
-**Terminator** | `theme_terminator()` | Alex Slavenko |
-**Spiderman** | `theme_spiderman()` | Velu P.K. Immonen |
-**Avatar** | `theme_avatar()` | Velu P.K. Immonen |
-**Gryffindor** | `theme_gryffindor()` | Begum Ozemek |
-**Hufflepuff** | `theme_hufflepuff()` | Begum Ozemek |
-**Ravenclaw** | `theme_ravenclaw()` | Begum Ozemek |
-**Slytherin** | `theme_slytherin()` | Begum Ozemek |
-**Futurama** | `theme_futurama()` | Tylor J. Harlow |
-**Simpsons** | `theme_simpsons()` | Tylor J. Harlow |
-**Lord of the Rings** | `theme_lordoftherings()` | Ethan Milne |
-**Game of Thrones** | `theme_gameofthrones()` | Brennan Antone |
-**Godfather** | `theme_godfather()` | Francisco Garre-Frutos |
-**Finding Nemo** | `theme_nemo()` | Christopher T. Kenny |
-**Friends** | `theme_friends()` | Alexis van STRAATEN |
-**Alien** | `theme_alien()` | Luke Pilling |
-**Grand Budapest Hotel**| `theme_grand_budapest()` | Katya Kustova |
-**Asteroid City** | `theme_asteroid_city()` | Katya Kustova |
-**French Dispatch** | `theme_french_dispatch()`  | Katya Kustova |
-**Moonrise Kingdom** | `theme_moonrise_kingdom()` | Katya Kustova |
-**Elf** | `theme_elf()` | Christopher T. Kenny |
-
+Welcome to the Theme Park! ThemePark is an R package of fun [ggplot2](https://ggplot2.tidyverse.org) themes from popular culture. It has `r nrow(gallery)` themes from movies, TV shows, video games and music, each with its own colors and font.
 
 ## Installation
 
-You can install the development version of `ThemePark` from [GitHub](https://github.com/) with:
+You can install the development version of ThemePark from [GitHub](https://github.com/MatthewBJane/ThemePark) with:
 
 ``` r
 # install.packages("remotes")
 remotes::install_github("MatthewBJane/ThemePark")
 ```
 
-## Example
+## Usage
 
-There are many theme options, listed above. You can see the list within your R session using:
-``` {r}
-library(ThemePark)
-head(themepark_themes)
-```
+Add a theme to any ggplot. Each theme comes with a set of named colors, such as `barbie_theme_colors`, that you can use for points, lines and fills. This example uses the `barbie_box_office` data that is included in the package.
 
-The Barbie theme (`theme_barbie()`) has been one of the most popular themes from `ThemePark`. Use it with the included dataset `barbie_box_office` like below:
-
-```{r}
+```{r barbie, fig.alt = "Scatter plot of Barbie's daily box office takings with a smoothed trend line, drawn in pinks with the Barbie theme."}
 library(ggplot2)
+library(ThemePark)
 
-# see suggested colours in the palette
-barbie_theme_colors
-
-# plot Box Office Takings (in million USD) over Days Since Release
-ggplot(barbie_box_office |> dplyr::mutate(daily=daily/1000000), 
-       aes(x = day, y = daily)) +
-	geom_smooth(method = 'loess', 
-	            color  = barbie_theme_colors["dark"],
-	            fill   = barbie_theme_colors["light"]) +
-	geom_point(color = barbie_theme_colors["medium"]) +
-	labs(title = "Barbie Scatter Plot",
-	     subtitle = "Daily box office takings",
-	     caption  = "Source: www.boxofficemojo.com",
-	     x = "Days since release",
-	     y = "Box office takings (million USD)") +
-	theme_barbie()
+ggplot(barbie_box_office, aes(x = day, y = daily / 1e6)) +
+  geom_smooth(
+    method = "loess", formula = y ~ x,
+    color = barbie_theme_colors["dark"],
+    fill = barbie_theme_colors["light"]
+  ) +
+  geom_point(color = barbie_theme_colors["medium"]) +
+  labs(
+    title = "Barbie at the box office",
+    x = "Days since release",
+    y = "Daily takings (million USD)",
+    caption = "Source: www.boxofficemojo.com"
+  ) +
+  theme_barbie()
 ```
 
+Most themes also have matching color and fill scales.
 
-Below is an example of using the Game of Thrones theme.
-
-```{r example}
-# see suggested colours in the palette
-gameofthrones_theme_colors
-
-`X variable` <- rnorm(50, 0, 1)
-`Y variable` <- rnorm(50, 0, 1)
-
-ggplot(data = NULL, aes(x = `X variable`, y = `Y variable`)) +
-  theme_gameofthrones(gameofthrones_font = TRUE) +
-  geom_smooth(method = "lm",
-              color = gameofthrones_theme_colors["dark"],
-              fill = gameofthrones_theme_colors["light"]) +
-  geom_point(color = gameofthrones_theme_colors["medium"]) +
-  ggtitle("Game of Thrones Scatter Plot")
+```{r nemo, fig.alt = "Overlapping density plots of city fuel economy, filled by number of cylinders with the Finding Nemo theme and scale."}
+ggplot(mpg, aes(x = cty, fill = factor(cyl))) +
+  geom_density(alpha = 0.8) +
+  labs(
+    title = "Fuel economy under the sea",
+    x = "City miles per gallon",
+    y = "Density",
+    fill = "Cylinders"
+  ) +
+  scale_fill_nemo_d() +
+  theme_nemo()
 ```
 
-We can mix this with colors from the Barbie theme.
+Most fonts are downloaded from Google Fonts the first time you use a theme in an R session, so you need to be online. To use a standard font instead, turn the custom font off, for example with `theme_barbie(barbie_font = FALSE)`.
 
-```{r cars}
-g <- ggplot(mpg, aes(cty))
-g + geom_density(fill = barbie_theme_colors["medium"]) +
-    labs(
-        title = "Density plot",
-        subtitle = "City Mileage",
-        caption = "Source: mpg",
-        x = "City Mileage"
-    ) +
-    theme_gameofthrones()
+The [getting started guide](https://matthewbjane.com/ThemePark/articles/ThemePark.html) covers scales, fonts and saving plots.
+
+## Themes
+
+`themepark_themes` lists the themes from within R. The [theme gallery](https://matthewbjane.com/ThemePark/articles/gallery.html) shows larger previews and the colors in each theme.
+
+```{r, echo = FALSE, results = "asis"}
+cell <- sprintf(
+  '<td align="center" width="33%%"><img src="man/figures/gallery/%s.png" alt="Example plot with the %s theme" width="100%%"><br><strong>%s</strong><br><code>theme_%s()</code><br>by %s</td>',
+  gallery$theme, gallery$title, gallery$title, gallery$theme,
+  sub("&", "&amp;", gallery$creator, fixed = TRUE)
+)
+rows <- split(cell, (seq_along(cell) - 1) %/% 3)
+cat(
+  "<table>",
+  unlist(lapply(rows, function(row) c("<tr>", row, "</tr>"))),
+  "</table>",
+  sep = "\n"
+)
 ```
 
-```{r}
-ggplot(data = NULL, aes(x = `X variable`, y = `Y variable`)) +
-  theme_avatar(avatar_font = TRUE) +
-  geom_smooth(method = "lm", color = avatar_theme_colors["dark"], fill = avatar_theme_colors["light"]) +
-  geom_point(color = avatar_theme_colors["medium"]) +
-  ggtitle("Avatar Scatter Plot")
-```
+## Submit a theme
 
-
-```{r}
-ggplot(data.frame(x = rnorm(100), y = rnorm(100)), aes(x, y)) +
-  geom_smooth(method = "lm", color = godfather_theme_colors["dark"], fill = godfather_theme_colors["light"]) +
-  geom_point(color = godfather_theme_colors["medium"]) +
-  labs(title = "The Godfather theme", x = "Variable x", y = "Variable y") +
-  theme_godfather(godfather_font = TRUE)
-```
-
+Please help grow this package by submitting a theme for a movie, show, video game or anything else in popular culture. The [guide to adding a theme](https://matthewbjane.com/ThemePark/articles/contributing.html) walks through the steps. You can open a [pull request](https://github.com/MatthewBJane/ThemePark/pulls), or edit the [theme template](https://github.com/MatthewBJane/ThemePark/blob/main/inst/theme_template.R) and send it to matthew.jane@uconn.edu. I will review it and add it or respond with suggested edits. Have fun with it!
 
 ## Citation
 
-### BibTeX:
-```
-@software{Jane2023,
-  author = {Jané, Matthew B. and Pilling, Luke C. and Kenny, Christopher T.},
-  month = {6},
-  title = {ThemePark: popular culture ggplot themes},
+If you use ThemePark in your work, please cite it:
+
+> Jané, M. B., Pilling, L. C., & Kenny, C. T. (2023). ThemePark: Themes for ggplot2 from Popular Culture. R package. https://github.com/MatthewBJane/ThemePark
+
+``` bibtex
+@Manual{ThemePark,
+  title = {{ThemePark}: Themes for ggplot2 from Popular Culture},
+  author = {Matthew B. Jané and Luke C. Pilling and Christopher T. Kenny},
+  year = {2023},
+  note = {R package},
   url = {https://github.com/MatthewBJane/ThemePark},
-  version = {0.0.1},
-  year = {2023}
 }
 ```
-### APA:
-Jané, M.B., Pilling, Luke C., & Kenny, Christopher T. (2023). ThemePark: popular culture ggplot themes (Version 0.0.9) [Source Code]. https://github.com/MatthewBJane/ThemePark

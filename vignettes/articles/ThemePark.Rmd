@@ -1,0 +1,143 @@
+---
+title: "Get started with ThemePark"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7, fig.height = 4.5, dpi = 150,
+  out.width = "100%"
+)
+showtext::showtext_opts(dpi = 150)
+```
+
+## Pick a theme
+
+ThemePark themes work like any other ggplot2 theme: add one to the end of a plot. `themepark_themes` lists every theme and who made it, and the [theme gallery](gallery.html) shows what each one looks like.
+
+```{r setup}
+library(ggplot2)
+library(ThemePark)
+
+head(themepark_themes)
+```
+
+The theme function is `theme_` followed by the name in that list.
+
+```{r starwars, fig.alt = "Density plot of highway fuel economy with the Star Wars theme."}
+ggplot(mpg, aes(x = hwy)) +
+  geom_density(
+    fill = starwars_theme_colors["medium"],
+    color = starwars_theme_colors["light"]
+  ) +
+  labs(title = "Star Wars", x = "Highway miles per gallon", y = "Density") +
+  theme_starwars()
+```
+
+## Use the theme's colors
+
+A theme changes the background, text and lines around your data. It doesn't color the data itself. For that, each theme has a set of named colors that ends in `_theme_colors`.
+
+```{r colors}
+gameofthrones_theme_colors
+```
+
+Nearly every set has `light`, `medium` and `dark`, which are meant for your data.
+
+```{r gameofthrones, fig.alt = "Scatter plot of engine size against highway fuel economy with a linear trend, with the Game of Thrones theme."}
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_smooth(
+    method = "lm", formula = y ~ x,
+    color = gameofthrones_theme_colors["dark"],
+    fill = gameofthrones_theme_colors["light"]
+  ) +
+  geom_point(color = gameofthrones_theme_colors["medium"]) +
+  labs(
+    title = "Game of Thrones",
+    x = "Engine size (liters)",
+    y = "Highway miles per gallon"
+  ) +
+  theme_gameofthrones()
+```
+
+You can also mix colors from one theme with the look of another.
+
+```{r mix, fig.alt = "Density plot filled with Barbie pink on a Game of Thrones background."}
+ggplot(mpg, aes(x = cty)) +
+  geom_density(fill = barbie_theme_colors["medium"]) +
+  labs(title = "Barbie visits Westeros", x = "City miles per gallon", y = "Density") +
+  theme_gameofthrones()
+```
+
+## Use the color scales
+
+When color or fill shows a variable, use a scale. Most themes have a continuous scale named after the theme, such as `scale_color_barbie()` and `scale_fill_barbie()`.
+
+```{r continuous, fig.alt = "Scatter plot of engine size against highway fuel economy, colored by number of cylinders with the Barbie scale."}
+ggplot(mpg, aes(x = displ, y = hwy, color = cyl)) +
+  geom_point(size = 2) +
+  labs(
+    title = "A continuous scale",
+    x = "Engine size (liters)", y = "Highway miles per gallon", color = "Cylinders"
+  ) +
+  scale_color_barbie() +
+  theme_barbie()
+```
+
+The Elf, Finding Nemo, Friends and Super Nintendo themes have three versions of each scale. The ending tells you which kind of data it is for:
+
+- `_c` for continuous data, such as `scale_fill_nemo_c()`
+- `_b` for continuous data grouped into bins, such as `scale_fill_nemo_b()`
+- `_d` for categories, such as `scale_fill_nemo_d()`
+
+```{r discrete, fig.alt = "Overlapping density plots of city fuel economy, filled by number of cylinders with the Friends discrete scale."}
+ggplot(mpg, aes(x = cty, fill = factor(cyl))) +
+  geom_density(alpha = 0.8) +
+  labs(
+    title = "A discrete scale",
+    x = "City miles per gallon", y = "Density", fill = "Cylinders"
+  ) +
+  scale_fill_friends_d() +
+  theme_friends()
+```
+
+Dune also has a scale for categories, `scale_fill_dune_discrete()`.
+
+## Adjust a theme
+
+Add `theme()` after a ThemePark theme to change any part of it.
+
+```{r adjust, fig.alt = "Scatter plot with the Alien theme and the legend moved to the bottom."}
+ggplot(mpg, aes(x = displ, y = hwy, color = cyl)) +
+  geom_point(size = 2) +
+  labs(
+    title = "Legend at the bottom",
+    x = "Engine size (liters)", y = "Highway miles per gallon", color = "Cylinders"
+  ) +
+  scale_color_alien() +
+  theme_alien() +
+  theme(legend.position = "bottom")
+```
+
+## Fonts
+
+Most themes use a font from [Google Fonts](https://fonts.google.com). It is downloaded the first time you use the theme in an R session, so you need an internet connection. The Dune font is included in the package.
+
+To use a standard font instead, set the theme's `_font` argument to `FALSE`. This also works offline.
+
+```{r nofont, fig.alt = "Scatter plot with the Barbie theme and a standard font."}
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(color = barbie_theme_colors["medium"]) +
+  labs(title = "Barbie without the font", x = "Engine size (liters)", y = "Highway miles per gallon") +
+  theme_barbie(barbie_font = FALSE)
+```
+
+## Save a plot
+
+ThemePark draws text with the [showtext](https://cran.r-project.org/package=showtext) package. showtext assumes 96 dots per inch, so text looks too small in an image saved at a higher resolution. Set the resolution in showtext to match before you save:
+
+```{r save, eval = FALSE}
+showtext::showtext_opts(dpi = 300)
+ggsave("plot.png", width = 7, height = 4.5, dpi = 300)
+```
