@@ -64,6 +64,9 @@ theme_oppenheimer <- function(oppenheimer_font = TRUE, ...) {
     family = font_family,
     axis_text_size = 15,
     border_width = 1.4,
+    # the text color is too dark for the legend background
+    legend.text = element_text(color = oppenheimer_theme_colors["coolflame"]),
+    legend.title = element_text(color = oppenheimer_theme_colors["coolflame"]),
     strip.background = element_rect(fill = oppenheimer_theme_colors["light"], color = oppenheimer_theme_colors["light"]),
     strip.text = element_text(color = oppenheimer_theme_colors["text"])
   ) + ggplot2::theme(...)
