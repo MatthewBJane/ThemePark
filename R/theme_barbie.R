@@ -76,14 +76,14 @@ theme_barbie <- function(barbie_font = TRUE, ...) {
 #'   scale_color_barbie()
 #'
 scale_fill_barbie <- function(...) {
-  ggplot2::scale_fill_gradient(low = barbie_theme_colors["light"], high = barbie_theme_colors["dark"], ...)
+  park_gradient("fill", barbie_theme_colors["light"], barbie_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_barbie
 #' @export
 #' @concept barbie
 scale_color_barbie <- function(...) {
-  ggplot2::scale_color_gradient(low = barbie_theme_colors["light"], high = barbie_theme_colors["dark"], ...)
+  park_gradient("color", barbie_theme_colors["light"], barbie_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_barbie

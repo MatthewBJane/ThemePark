@@ -41,6 +41,8 @@ ggplot(mpg, aes(x = hwy)) +
   theme_starwars()
 ```
 
+`theme_park()` picks a theme by name, which is handy for trying out several. `theme_park("Star Wars")` is the same as `theme_starwars()`, and `theme_park("random")` surprises you.
+
 ## Use the theme's colors
 
 A theme changes the background, text and lines around your data. It doesn't color the data itself. For that, each theme has a set of named colors that ends in `_theme_colors`.
@@ -78,7 +80,7 @@ ggplot(mpg, aes(x = cty)) +
 
 ## Use the color scales
 
-When color or fill shows a variable, use a scale. Most themes have a continuous scale named after the theme, such as `scale_color_barbie()` and `scale_fill_barbie()`.
+When color or fill shows a variable, use a scale. For numbers, most themes have a continuous scale named after the theme, such as `scale_color_barbie()` and `scale_fill_barbie()`.
 
 ```{r continuous, fig.alt = "Scatter plot of engine size against highway fuel economy, colored by number of cylinders with the Barbie scale."}
 ggplot(mpg, aes(x = displ, y = hwy, color = cyl)) +
@@ -90,6 +92,18 @@ ggplot(mpg, aes(x = displ, y = hwy, color = cyl)) +
   scale_color_barbie() +
   theme_barbie()
 ```
+
+For categories, `scale_color_park_d()` and `scale_fill_park_d()` work with every theme. Give them the theme's name.
+
+```{r park, fig.alt = "Bar chart of car classes in the colors of the Star Wars theme."}
+ggplot(mpg, aes(y = class, fill = class)) +
+  geom_bar(show.legend = FALSE) +
+  labs(title = "Colors for categories", x = "Number of cars", y = NULL) +
+  scale_fill_park_d("starwars") +
+  theme_starwars()
+```
+
+`park_palette("starwars")` returns the same colors, to use anywhere else.
 
 The Elf, Finding Nemo, Friends and Super Nintendo themes have three versions of each scale. The ending tells you which kind of data it is for:
 
@@ -141,9 +155,12 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 
 ## Save a plot
 
-ThemePark draws text with the [showtext](https://cran.r-project.org/package=showtext) package. showtext assumes 96 dots per inch, so text looks too small in an image saved at a higher resolution. Set the resolution in showtext to match before you save:
+Use `ggsave_park()` instead of `ggsave()`. It takes the same arguments.
 
 ```{r save, eval = FALSE}
-showtext::showtext_opts(dpi = 300)
-ggsave("plot.png", width = 7, height = 4.5, dpi = 300)
+ggsave_park("plot.png", width = 7, height = 4.5)
 ```
+
+With `ggsave()`, the text comes out far too small. ThemePark draws text with the [showtext](https://cran.r-project.org/package=showtext) package, which assumes 96 dots per inch, while `ggsave()` saves at 300. `ggsave_park()` sets the resolution in showtext to match while it saves.
+
+In R Markdown and Quarto documents, set it yourself to the `dpi` of your figures, such as `showtext::showtext_opts(dpi = 150)`.

@@ -65,3 +65,43 @@ theme_simpsons <- function(simpsons_font = TRUE, ...) {
     strip.text = element_text(color = simpsons_theme_colors["text"])
   ) + ggplot2::theme(...)
 }
+
+#' Simpsons Inspired Color Scales
+#'
+#' The colors run from blue to almost black.
+#'
+#' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
+#'
+#' @return a `ggplot2` scale object, to add to a plot with `+`
+#'
+#' @rdname scale_simpsons
+#' @export
+#' @concept simpsons
+#'
+#' @examples
+#' library(ggplot2)
+#'
+#' ggplot(mpg) +
+#'   geom_point(aes(y = class, x = hwy, color = cyl)) +
+#'   labs(title="MPG by Vehicle Type",
+#'        caption="Source: mpg",
+#'        x = "Highway Mileage",
+#'        color ="# Cylinders") +
+#'   theme_simpsons() +
+#'   scale_color_simpsons()
+#'
+scale_fill_simpsons <- function(...) {
+  park_gradient("fill", simpsons_theme_colors["text"], simpsons_theme_colors["dark"], ...)
+}
+
+#' @rdname scale_simpsons
+#' @export
+#' @concept simpsons
+scale_color_simpsons <- function(...) {
+  park_gradient("color", simpsons_theme_colors["text"], simpsons_theme_colors["dark"], ...)
+}
+
+#' @rdname scale_simpsons
+#' @export
+#' @concept simpsons
+scale_colour_simpsons <- scale_color_simpsons

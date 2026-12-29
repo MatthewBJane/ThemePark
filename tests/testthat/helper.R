@@ -1,6 +1,7 @@
 # every exported theme gets tested, so new themes need no test file of their own
 theme_names <- function() {
-  sub("^theme_", "", grep("^theme_", getNamespaceExports("ThemePark"), value = TRUE))
+  names <- sub("^theme_", "", grep("^theme_", getNamespaceExports("ThemePark"), value = TRUE))
+  setdiff(names, "park") # theme_park() picks one of the other themes
 }
 
 theme_fun <- function(name) {

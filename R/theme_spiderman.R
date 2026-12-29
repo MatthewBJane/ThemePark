@@ -88,14 +88,14 @@ theme_spiderman <- function(spiderman_font = TRUE, ...) {
 #'   scale_color_spiderman()
 #'
 scale_fill_spiderman <- function(...) {
-  ggplot2::scale_fill_gradient(low = spiderman_theme_colors["medium"], high = spiderman_theme_colors["blue"], ...)
+  park_gradient("fill", spiderman_theme_colors["medium"], spiderman_theme_colors["blue"], ...)
 }
 
 #' @rdname scale_spiderman
 #' @export
 #' @concept spiderman
 scale_color_spiderman <- function(...) {
-  ggplot2::scale_color_gradient(low = spiderman_theme_colors["medium"], high = spiderman_theme_colors["blue"], ...)
+  park_gradient("color", spiderman_theme_colors["medium"], spiderman_theme_colors["blue"], ...)
 }
 
 #' @rdname scale_spiderman

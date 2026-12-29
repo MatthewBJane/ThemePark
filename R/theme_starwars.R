@@ -92,14 +92,14 @@ theme_starwars <- function(starwars_font = TRUE, ...) {
 #'   theme_starwars(starwars_font = TRUE)
 #'
 scale_fill_starwars <- function(...) {
-  ggplot2::scale_fill_gradient(low = starwars_theme_colors["light"], high = starwars_theme_colors["dark"], ...)
+  park_gradient("fill", starwars_theme_colors["light"], starwars_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_starwars
 #' @export
 #' @concept starwars
 scale_color_starwars <- function(...) {
-  ggplot2::scale_color_gradient(low = starwars_theme_colors["light"], high = starwars_theme_colors["dark"], ...)
+  park_gradient("color", starwars_theme_colors["light"], starwars_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_starwars

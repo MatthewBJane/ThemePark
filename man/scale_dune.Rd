@@ -23,8 +23,8 @@ scale_colour_dune_discrete(...)
 }
 \arguments{
 \item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()},
-or to \verb{ggplot2::scale_[fill/color]_manual()} for the \verb{_discrete} scales, which
-have eight colors}
+or to \code{ggplot2::discrete_scale()} for the \verb{_discrete} scales, which have eight
+colors and reuse them when there are more levels}
 }
 \value{
 a \code{ggplot2} scale object, to add to a plot with \code{+}

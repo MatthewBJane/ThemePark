@@ -88,14 +88,14 @@ theme_godfather <- function(godfather_font = TRUE, ...) {
 #'   theme_godfather(godfather_font = TRUE)
 #'
 scale_fill_godfather <- function(...) {
-  ggplot2::scale_fill_gradient(low = godfather_theme_colors["lighter"], high = godfather_theme_colors["dark"], ...)
+  park_gradient("fill", godfather_theme_colors["lighter"], godfather_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_godfather
 #' @export
 #' @concept godfather
 scale_color_godfather <- function(...) {
-  ggplot2::scale_color_gradient(low = godfather_theme_colors["lighter"], high = godfather_theme_colors["dark"], ...)
+  park_gradient("color", godfather_theme_colors["lighter"], godfather_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_godfather

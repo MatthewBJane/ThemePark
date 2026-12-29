@@ -37,3 +37,9 @@ test_that("all Google Fonts load", {
     expect_false(identical(x$text$family, "sans"), label = name)
   }
 })
+
+test_that("a font argument that isn't TRUE or FALSE gives a clear error", {
+  for (font in list(NULL, NA, "Lobster", c(TRUE, FALSE))) {
+    expect_error(theme_barbie(font), "must be `TRUE` or `FALSE`")
+  }
+})

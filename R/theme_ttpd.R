@@ -77,14 +77,14 @@ theme_ttpd <- function(ttpd_font = TRUE, ...) {
 #'   scale_color_ttpd()
 #'
 scale_fill_ttpd <- function(...) {
-  ggplot2::scale_fill_gradient(low = ttpd_theme_colors["light"], high = ttpd_theme_colors["dark"], ...)
+  park_gradient("fill", ttpd_theme_colors["light"], ttpd_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_ttpd
 #' @export
 #' @concept ttpd
 scale_color_ttpd <- function(...) {
-  ggplot2::scale_color_gradient(low = ttpd_theme_colors["light"], high = ttpd_theme_colors["dark"], ...)
+  park_gradient("color", ttpd_theme_colors["light"], ttpd_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_ttpd

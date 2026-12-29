@@ -69,3 +69,43 @@ theme_futurama <- function(futurama_font = TRUE, ...) {
     strip.text = element_text(color = futurama_theme_colors["text"])
   ) + ggplot2::theme(...)
 }
+
+#' Futurama Inspired Color Scales
+#'
+#' The colors run from yellow to red.
+#'
+#' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
+#'
+#' @return a `ggplot2` scale object, to add to a plot with `+`
+#'
+#' @rdname scale_futurama
+#' @export
+#' @concept futurama
+#'
+#' @examples
+#' library(ggplot2)
+#'
+#' ggplot(mpg) +
+#'   geom_point(aes(y = class, x = hwy, color = cyl)) +
+#'   labs(title="MPG by Vehicle Type",
+#'        caption="Source: mpg",
+#'        x = "Highway Mileage",
+#'        color ="# Cylinders") +
+#'   theme_futurama() +
+#'   scale_color_futurama()
+#'
+scale_fill_futurama <- function(...) {
+  park_gradient("fill", futurama_theme_colors["lighter"], futurama_theme_colors["dark"], ...)
+}
+
+#' @rdname scale_futurama
+#' @export
+#' @concept futurama
+scale_color_futurama <- function(...) {
+  park_gradient("color", futurama_theme_colors["lighter"], futurama_theme_colors["dark"], ...)
+}
+
+#' @rdname scale_futurama
+#' @export
+#' @concept futurama
+scale_colour_futurama <- scale_color_futurama
