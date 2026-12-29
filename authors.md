@@ -53,14 +53,14 @@
 Source:
 [`inst/CITATION`](https://github.com/MatthewBJane/ThemePark/blob/main/inst/CITATION)
 
-Jané M, Pilling L, Kenny C (2023). *ThemePark: Themes for ggplot2 from
-Popular Culture*. R package,
+Jané M, Pilling L, Kenny C (2026). *ThemePark: Themes for ggplot2 from
+Popular Culture*. R package version 0.1.0,
 <https://github.com/MatthewBJane/ThemePark>.
 
     @Manual{ThemePark,
       title = {{ThemePark}: Themes for ggplot2 from Popular Culture},
       author = {Matthew B. Jané and Luke C. Pilling and Christopher T. Kenny},
-      year = {2023},
-      note = {R package},
+      year = {2026},
+      note = {R package version 0.1.0},
       url = {https://github.com/MatthewBJane/ThemePark},
     }
