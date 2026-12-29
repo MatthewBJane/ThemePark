@@ -9,6 +9,7 @@
 
 ## Bug fixes
 
+* The two Oppenheimer scales were swapped. `scale_color_oppenheimer_flame()` now runs from yellow to red and `scale_color_oppenheimer_smoke()` from grey to black, and the fill versions match. Existing plots that use them will change color.
 * Themes now warn and use a standard font when their font can't be downloaded, instead of stopping with an error.
 * Arguments passed to a theme, such as `theme_barbie(axis.text = element_blank())`, now override the theme's own settings instead of causing an error. `theme_snes()` no longer ignores them.
 * `theme_french_dispatch()` works again. Its font is no longer available from Google Fonts, so it is now included in the package.
