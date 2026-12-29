@@ -1,6 +1,6 @@
 Package: ThemePark
 Title: Themes for 'ggplot2' from Popular Culture
-Version: 0.0.1
+Version: 0.1.0
 Authors@R: c(
     person("Matthew B.", "Jané", , "matthewbjane@gmail.com", role = c("aut", "cre", "cph")),
     person("Luke C.", "Pilling", email = "L.Pilling@exeter.ac.uk", role = c("aut"),
@@ -50,3 +50,4 @@ LazyData: true
 URL: https://matthewbjane.com/ThemePark/, https://github.com/MatthewBJane/ThemePark
 BugReports: https://github.com/MatthewBJane/ThemePark/issues
 Config/testthat/edition: 3
+Language: en-US
