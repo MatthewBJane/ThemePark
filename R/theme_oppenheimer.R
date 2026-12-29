@@ -72,6 +72,9 @@ theme_oppenheimer <- function(oppenheimer_font = TRUE, ...) {
 
 #' Oppenheimer Inspired Color Scales
 #'
+#' The `_flame` scales run from yellow to red, and the `_smoke` scales from grey to
+#' black.
+#'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
 #' @return a `ggplot2` scale object, to add to a plot with `+`
@@ -99,28 +102,28 @@ theme_oppenheimer <- function(oppenheimer_font = TRUE, ...) {
 #'        color ="# Cylinders") +
 #'   scale_color_oppenheimer_smoke()
 #'
-scale_fill_oppenheimer_smoke <- function(...) {
+scale_fill_oppenheimer_flame <- function(...) {
   ggplot2::scale_fill_gradient(low = oppenheimer_theme_colors["coolflame"], high = oppenheimer_theme_colors["hotflame"], ...)
 }
 
 #' @rdname scale_oppenheimer
 #' @export
 #' @concept oppenheimer
-scale_color_oppenheimer_smoke <- function(...) {
+scale_color_oppenheimer_flame <- function(...) {
   ggplot2::scale_color_gradient(low = oppenheimer_theme_colors["coolflame"], high = oppenheimer_theme_colors["hotflame"], ...)
 }
 
 #' @rdname scale_oppenheimer
 #' @export
 #' @concept oppenheimer
-scale_fill_oppenheimer_flame  <- function(...) {
+scale_fill_oppenheimer_smoke <- function(...) {
   ggplot2::scale_fill_gradient(low = oppenheimer_theme_colors["light"], high = oppenheimer_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_oppenheimer
 #' @export
 #' @concept oppenheimer
-scale_color_oppenheimer_flame <- function(...) {
+scale_color_oppenheimer_smoke <- function(...) {
   ggplot2::scale_color_gradient(low = oppenheimer_theme_colors["light"], high = oppenheimer_theme_colors["dark"], ...)
 }
 

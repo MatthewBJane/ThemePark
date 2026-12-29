@@ -33,3 +33,14 @@ test_that("discrete palettes repeat when there are more levels than colors", {
   expect_identical(pal(1), "red")
   expect_identical(pal(5), c("red", "blue", "red", "blue", "red"))
 })
+
+test_that("the Oppenheimer flame scales are fiery and the smoke scales are grey", {
+  ends <- function(scale) {
+    scale$train(c(0, 1))
+    toupper(unname(scale$map(c(0, 1))))
+  }
+  expect_identical(ends(scale_color_oppenheimer_flame()), c("#FDC232", "#FD4B32"))
+  expect_identical(ends(scale_fill_oppenheimer_flame()), c("#FDC232", "#FD4B32"))
+  expect_identical(ends(scale_color_oppenheimer_smoke()), c("#6B6B6B", "#000000"))
+  expect_identical(ends(scale_fill_oppenheimer_smoke()), c("#6B6B6B", "#000000"))
+})
