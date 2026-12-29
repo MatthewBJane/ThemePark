@@ -21,6 +21,26 @@
   ([@ashleymullan](https://github.com/ashleymullan),
   [\#43](https://github.com/MatthewBJane/ThemePark/issues/43)).
 
+### New features
+
+- [`theme_park()`](https://matthewbjane.com/ThemePark/reference/theme_park.md)
+  picks a theme by name, such as `theme_park("Star Wars")`, or a
+  surprise with `theme_park("random")`.
+- [`scale_color_park_d()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+  and
+  [`scale_fill_park_d()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+  give every theme a color scale for categories, and
+  [`park_palette()`](https://matthewbjane.com/ThemePark/reference/park_palette.md)
+  returns the colors. The matching `_c` scales are for numbers.
+- [`scale_color_futurama()`](https://matthewbjane.com/ThemePark/reference/scale_futurama.md),
+  [`scale_color_simpsons()`](https://matthewbjane.com/ThemePark/reference/scale_simpsons.md)
+  and their fill versions are new, so every theme now has its own color
+  scales.
+- [`ggsave_park()`](https://matthewbjane.com/ThemePark/reference/ggsave_park.md)
+  saves a plot with text in the right size. With
+  [`ggsave()`](https://ggplot2.tidyverse.org/reference/ggsave.html), the
+  text comes out far too small.
+
 ### Bug fixes
 
 - The two Oppenheimer scales were swapped.
@@ -39,6 +59,16 @@
 - [`theme_french_dispatch()`](https://matthewbjane.com/ThemePark/reference/theme_wes_anderson.md)
   works again. Its font is no longer available from Google Fonts, so it
   is now included in the package.
+- The color scales accept your own `low` and `high` colors instead of
+  stopping with an error.
+- [`scale_color_dune_discrete()`](https://matthewbjane.com/ThemePark/reference/scale_dune.md)
+  and
+  [`scale_fill_dune_discrete()`](https://matthewbjane.com/ThemePark/reference/scale_dune.md)
+  work with more than eight categories.
+- The `_d` and `_b` scales now draw missing values in grey instead of
+  leaving them out, and accept a title as their first argument.
+- A font argument that isn’t `TRUE` or `FALSE`, such as
+  `theme_barbie("Lobster")`, now gives a clear error.
 - [`theme_dune()`](https://matthewbjane.com/ThemePark/reference/theme_dune.md)
   works without calling
   [`library(ThemePark)`](https://matthewbjane.com/ThemePark/) first.

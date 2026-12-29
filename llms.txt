@@ -84,6 +84,25 @@ walks you through it.
 - [`barbie_box_office`](https://matthewbjane.com/ThemePark/reference/barbie_box_office.md)
   : Barbie Box Office Data
 
+## Tools for every theme
+
+Pick a theme or its colors by name, and save plots with text in the
+right size.
+
+- [`ggsave_park()`](https://matthewbjane.com/ThemePark/reference/ggsave_park.md)
+  : Save a plot with text in the right size
+- [`park_palette()`](https://matthewbjane.com/ThemePark/reference/park_palette.md)
+  : Colors of a theme for categories
+- [`scale_color_park_d()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+  [`scale_fill_park_d()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+  [`scale_color_park_c()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+  [`scale_fill_park_c()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+  [`scale_colour_park_d()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+  [`scale_colour_park_c()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+  : Color scales for any theme
+- [`theme_park()`](https://matthewbjane.com/ThemePark/reference/theme_park.md)
+  : Pick a theme by name
+
 ## Movies
 
 ### Alien
@@ -359,6 +378,10 @@ Inspired by the TV series Futurama.
 
 - [`futurama_theme_colors`](https://matthewbjane.com/ThemePark/reference/futurama_theme_colors.md)
   : Futurama Theme Color Palette
+- [`scale_fill_futurama()`](https://matthewbjane.com/ThemePark/reference/scale_futurama.md)
+  [`scale_color_futurama()`](https://matthewbjane.com/ThemePark/reference/scale_futurama.md)
+  [`scale_colour_futurama()`](https://matthewbjane.com/ThemePark/reference/scale_futurama.md)
+  : Futurama Inspired Color Scales
 - [`theme_futurama()`](https://matthewbjane.com/ThemePark/reference/theme_futurama.md)
   : Futurama Inspired Theme
 
@@ -379,6 +402,10 @@ Inspired by the TV series Game of Thrones.
 
 Inspired by the TV series The Simpsons.
 
+- [`scale_fill_simpsons()`](https://matthewbjane.com/ThemePark/reference/scale_simpsons.md)
+  [`scale_color_simpsons()`](https://matthewbjane.com/ThemePark/reference/scale_simpsons.md)
+  [`scale_colour_simpsons()`](https://matthewbjane.com/ThemePark/reference/scale_simpsons.md)
+  : Simpsons Inspired Color Scales
 - [`simpsons_theme_colors`](https://matthewbjane.com/ThemePark/reference/simpsons_theme_colors.md)
   : Simpsons Theme Color Palette
 - [`theme_simpsons()`](https://matthewbjane.com/ThemePark/reference/theme_simpsons.md)

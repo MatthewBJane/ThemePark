@@ -38,6 +38,12 @@ ggplot(mpg, aes(x = hwy)) +
 ![Density plot of highway fuel economy with the Star Wars
 theme.](ThemePark_files/figure-html/starwars-1.png)
 
+[`theme_park()`](https://matthewbjane.com/ThemePark/reference/theme_park.md)
+picks a theme by name, which is handy for trying out several.
+`theme_park("Star Wars")` is the same as
+[`theme_starwars()`](https://matthewbjane.com/ThemePark/reference/theme_starwars.md),
+and `theme_park("random")` surprises you.
+
 ## Use the theme’s colors
 
 A theme changes the background, text and lines around your data. It
@@ -92,8 +98,8 @@ background.](ThemePark_files/figure-html/mix-1.png)
 
 ## Use the color scales
 
-When color or fill shows a variable, use a scale. Most themes have a
-continuous scale named after the theme, such as
+When color or fill shows a variable, use a scale. For numbers, most
+themes have a continuous scale named after the theme, such as
 [`scale_color_barbie()`](https://matthewbjane.com/ThemePark/reference/scale_barbie.md)
 and
 [`scale_fill_barbie()`](https://matthewbjane.com/ThemePark/reference/scale_barbie.md).
@@ -113,6 +119,27 @@ ggplot(mpg, aes(x = displ, y = hwy, color = cyl)) +
 ![Scatter plot of engine size against highway fuel economy, colored by
 number of cylinders with the Barbie
 scale.](ThemePark_files/figure-html/continuous-1.png)
+
+For categories,
+[`scale_color_park_d()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+and
+[`scale_fill_park_d()`](https://matthewbjane.com/ThemePark/reference/scale_park.md)
+work with every theme. Give them the theme’s name.
+
+``` r
+
+ggplot(mpg, aes(y = class, fill = class)) +
+  geom_bar(show.legend = FALSE) +
+  labs(title = "Colors for categories", x = "Number of cars", y = NULL) +
+  scale_fill_park_d("starwars") +
+  theme_starwars()
+```
+
+![Bar chart of car classes in the colors of the Star Wars
+theme.](ThemePark_files/figure-html/park-1.png)
+
+`park_palette("starwars")` returns the same colors, to use anywhere
+else.
 
 The Elf, Finding Nemo, Friends and Super Nintendo themes have three
 versions of each scale. The ending tells you which kind of data it is
@@ -191,14 +218,25 @@ font.](ThemePark_files/figure-html/nofont-1.png)
 
 ## Save a plot
 
-ThemePark draws text with the
-[showtext](https://cran.r-project.org/package=showtext) package.
-showtext assumes 96 dots per inch, so text looks too small in an image
-saved at a higher resolution. Set the resolution in showtext to match
-before you save:
+Use
+[`ggsave_park()`](https://matthewbjane.com/ThemePark/reference/ggsave_park.md)
+instead of
+[`ggsave()`](https://ggplot2.tidyverse.org/reference/ggsave.html). It
+takes the same arguments.
 
 ``` r
 
-showtext::showtext_opts(dpi = 300)
-ggsave("plot.png", width = 7, height = 4.5, dpi = 300)
+ggsave_park("plot.png", width = 7, height = 4.5)
 ```
+
+With [`ggsave()`](https://ggplot2.tidyverse.org/reference/ggsave.html),
+the text comes out far too small. ThemePark draws text with the
+[showtext](https://cran.r-project.org/package=showtext) package, which
+assumes 96 dots per inch, while
+[`ggsave()`](https://ggplot2.tidyverse.org/reference/ggsave.html) saves
+at 300.
+[`ggsave_park()`](https://matthewbjane.com/ThemePark/reference/ggsave_park.md)
+sets the resolution in showtext to match while it saves.
+
+In R Markdown and Quarto documents, set it yourself to the `dpi` of your
+figures, such as `showtext::showtext_opts(dpi = 150)`.

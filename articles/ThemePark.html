@@ -98,6 +98,10 @@ that list.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Star Wars"</span>, x <span class="op">=</span> <span class="st">"Highway miles per gallon"</span>, y <span class="op">=</span> <span class="st">"Density"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_starwars.html">theme_starwars</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ThemePark_files/figure-html/starwars-1.png" class="r-plt" alt="Density plot of highway fuel economy with the Star Wars theme." width="100%"></p>
+<p><code><a href="../reference/theme_park.html">theme_park()</a></code> picks a theme by name, which is handy for
+trying out several. <code>theme_park("Star Wars")</code> is the same as
+<code><a href="../reference/theme_starwars.html">theme_starwars()</a></code>, and <code>theme_park("random")</code>
+surprises you.</p>
 </div>
 <div class="section level2">
 <h2 id="use-the-themes-colors">Use the theme’s colors<a class="anchor" aria-label="anchor" href="#use-the-themes-colors"></a>
@@ -139,8 +143,8 @@ colors that ends in <code>_theme_colors</code>.</p>
 <div class="section level2">
 <h2 id="use-the-color-scales">Use the color scales<a class="anchor" aria-label="anchor" href="#use-the-color-scales"></a>
 </h2>
-<p>When color or fill shows a variable, use a scale. Most themes have a
-continuous scale named after the theme, such as
+<p>When color or fill shows a variable, use a scale. For numbers, most
+themes have a continuous scale named after the theme, such as
 <code><a href="../reference/scale_barbie.html">scale_color_barbie()</a></code> and
 <code><a href="../reference/scale_barbie.html">scale_fill_barbie()</a></code>.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -153,6 +157,18 @@ continuous scale named after the theme, such as
 <span>  <span class="fu"><a href="../reference/scale_barbie.html">scale_color_barbie</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_barbie.html">theme_barbie</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="ThemePark_files/figure-html/continuous-1.png" class="r-plt" alt="Scatter plot of engine size against highway fuel economy, colored by number of cylinders with the Barbie scale." width="100%"></p>
+<p>For categories, <code><a href="../reference/scale_park.html">scale_color_park_d()</a></code> and
+<code><a href="../reference/scale_park.html">scale_fill_park_d()</a></code> work with every theme. Give them the
+theme’s name.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">class</span>, fill <span class="op">=</span> <span class="va">class</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span>show.legend <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Colors for categories"</span>, x <span class="op">=</span> <span class="st">"Number of cars"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/scale_park.html">scale_fill_park_d</a></span><span class="op">(</span><span class="st">"starwars"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/theme_starwars.html">theme_starwars</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="ThemePark_files/figure-html/park-1.png" class="r-plt" alt="Bar chart of car classes in the colors of the Star Wars theme." width="100%"></p>
+<p><code>park_palette("starwars")</code> returns the same colors, to use
+anywhere else.</p>
 <p>The Elf, Finding Nemo, Friends and Super Nintendo themes have three
 versions of each scale. The ending tells you which kind of data it is
 for:</p>
@@ -170,7 +186,7 @@ for:</p>
 <code><a href="../reference/scale_nemo.html">scale_fill_nemo_d()</a></code>
 </li>
 </ul>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cty</span>, fill <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_density.html" class="external-link">geom_density</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
@@ -189,7 +205,7 @@ for:</p>
 <p>Add <code><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme()</a></code> after a ThemePark theme to change any part
 of it. You can also pass the same settings to the theme function, such
 as <code>theme_alien(legend.position = "bottom")</code>.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">displ</span>, y <span class="op">=</span> <span class="va">hwy</span>, color <span class="op">=</span> <span class="va">cyl</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
@@ -211,7 +227,7 @@ theme gives a warning and uses a standard font. The fonts for Dune and
 The French Dispatch are included in the package.</p>
 <p>To always use a standard font, set the theme’s <code>_font</code>
 argument to <code>FALSE</code>.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">displ</span>, y <span class="op">=</span> <span class="va">hwy</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">barbie_theme_colors</span><span class="op">[</span><span class="st">"medium"</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Barbie without the font"</span>, x <span class="op">=</span> <span class="st">"Engine size (liters)"</span>, y <span class="op">=</span> <span class="st">"Highway miles per gallon"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -221,13 +237,18 @@ argument to <code>FALSE</code>.</p>
 <div class="section level2">
 <h2 id="save-a-plot">Save a plot<a class="anchor" aria-label="anchor" href="#save-a-plot"></a>
 </h2>
-<p>ThemePark draws text with the <a href="https://cran.r-project.org/package=showtext" class="external-link">showtext</a> package.
-showtext assumes 96 dots per inch, so text looks too small in an image
-saved at a higher resolution. Set the resolution in showtext to match
-before you save:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">showtext</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/showtext/man/showtext_opts.html" class="external-link">showtext_opts</a></span><span class="op">(</span>dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"plot.png"</span>, width <span class="op">=</span> <span class="fl">7</span>, height <span class="op">=</span> <span class="fl">4.5</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span></code></pre></div>
+<p>Use <code><a href="../reference/ggsave_park.html">ggsave_park()</a></code> instead of <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave()</a></code>. It
+takes the same arguments.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/ggsave_park.html">ggsave_park</a></span><span class="op">(</span><span class="st">"plot.png"</span>, width <span class="op">=</span> <span class="fl">7</span>, height <span class="op">=</span> <span class="fl">4.5</span><span class="op">)</span></span></code></pre></div>
+<p>With <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave()</a></code>, the text comes out far too small.
+ThemePark draws text with the <a href="https://cran.r-project.org/package=showtext" class="external-link">showtext</a> package,
+which assumes 96 dots per inch, while <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave()</a></code> saves at
+300. <code><a href="../reference/ggsave_park.html">ggsave_park()</a></code> sets the resolution in showtext to match
+while it saves.</p>
+<p>In R Markdown and Quarto documents, set it yourself to the
+<code>dpi</code> of your figures, such as
+<code>showtext::showtext_opts(dpi = 150)</code>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

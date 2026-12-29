@@ -24,8 +24,9 @@ scale_colour_dune_discrete(...)
 
   Additional arguments to pass to
   `ggplot2::scale_[fill/color]_gradient()`, or to
-  `ggplot2::scale_[fill/color]_manual()` for the `_discrete` scales,
-  which have eight colors
+  [`ggplot2::discrete_scale()`](https://ggplot2.tidyverse.org/reference/discrete_scale.html)
+  for the `_discrete` scales, which have eight colors and reuse them
+  when there are more levels
 
 ## Value
 

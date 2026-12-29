@@ -48,12 +48,28 @@
 <code><a href="../reference/theme_ttpd.html">theme_ttpd()</a></code>, from the album The Tortured Poets Department, with matching scales (<a href="https://github.com/ashleymullan" class="external-link">@ashleymullan</a>, <a href="https://github.com/MatthewBJane/ThemePark/issues/43" class="external-link">#43</a>).</li>
 </ul></div>
 <div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/theme_park.html">theme_park()</a></code> picks a theme by name, such as <code>theme_park("Star Wars")</code>, or a surprise with <code>theme_park("random")</code>.</li>
+<li>
+<code><a href="../reference/scale_park.html">scale_color_park_d()</a></code> and <code><a href="../reference/scale_park.html">scale_fill_park_d()</a></code> give every theme a color scale for categories, and <code><a href="../reference/park_palette.html">park_palette()</a></code> returns the colors. The matching <code>_c</code> scales are for numbers.</li>
+<li>
+<code><a href="../reference/scale_futurama.html">scale_color_futurama()</a></code>, <code><a href="../reference/scale_simpsons.html">scale_color_simpsons()</a></code> and their fill versions are new, so every theme now has its own color scales.</li>
+<li>
+<code><a href="../reference/ggsave_park.html">ggsave_park()</a></code> saves a plot with text in the right size. With <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave()</a></code>, the text comes out far too small.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li>The two Oppenheimer scales were swapped. <code><a href="../reference/scale_oppenheimer.html">scale_color_oppenheimer_flame()</a></code> now runs from yellow to red and <code><a href="../reference/scale_oppenheimer.html">scale_color_oppenheimer_smoke()</a></code> from grey to black, and the fill versions match. Existing plots that use them will change color.</li>
 <li>Themes now warn and use a standard font when their font can’t be downloaded, instead of stopping with an error.</li>
 <li>Arguments passed to a theme, such as <code>theme_barbie(axis.text = element_blank())</code>, now override the theme’s own settings instead of causing an error. <code><a href="../reference/theme_snes.html">theme_snes()</a></code> no longer ignores them.</li>
 <li>
 <code><a href="../reference/theme_wes_anderson.html">theme_french_dispatch()</a></code> works again. Its font is no longer available from Google Fonts, so it is now included in the package.</li>
+<li>The color scales accept your own <code>low</code> and <code>high</code> colors instead of stopping with an error.</li>
+<li>
+<code><a href="../reference/scale_dune.html">scale_color_dune_discrete()</a></code> and <code><a href="../reference/scale_dune.html">scale_fill_dune_discrete()</a></code> work with more than eight categories.</li>
+<li>The <code>_d</code> and <code>_b</code> scales now draw missing values in grey instead of leaving them out, and accept a title as their first argument.</li>
+<li>A font argument that isn’t <code>TRUE</code> or <code>FALSE</code>, such as <code>theme_barbie("Lobster")</code>, now gives a clear error.</li>
 <li>
 <code><a href="../reference/theme_dune.html">theme_dune()</a></code> works without calling <code><a href="https://matthewbjane.com/ThemePark/">library(ThemePark)</a></code> first.</li>
 <li>
