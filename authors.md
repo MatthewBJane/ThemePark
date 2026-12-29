@@ -2,12 +2,18 @@
 
 ## Authors
 
-- **Matthew B. Jané**. Author, maintainer.
+- **Matthew B. Jané**. Author, maintainer, copyright holder.
 
 - **Luke C. Pilling**. Author. [](https://orcid.org/0000-0002-3332-8454)
 
 - **Christopher T. Kenny**. Author.
   [](https://orcid.org/0000-0002-9386-6860)
+
+- **Fontswan**. Copyright holder.  
+  Dune Rise font in inst/fonts, SIL Open Font License 1.1
+
+- **Julieta Ulanovsky**. Copyright holder.  
+  Montserrat Subrayada font in inst/fonts, SIL Open Font License 1.1
 
 ## Citation
 
