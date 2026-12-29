@@ -2,7 +2,6 @@
 ## theme_zelda
 ## 25/07/2023
 
-# COLOR: add, remove, or edit the colors to fit your scheme (hex code preferred, but you can use any type). Names should be
 #' Legend of Zelda Theme Color Palette
 #'
 #' @format character vector of hex code strings
@@ -34,14 +33,14 @@ zelda_theme_colors <- c(
 zelda_palette <- c('#494b4b', '#0e5135','#0d9263','#4aba91','#d4ce46')
 
 
-# THEME: rename function and theme() arguments according to your theme design, feel free to edit this how you would like
-
 #' Legend of Zelda Inspired Theme
 #'
-#' @param zelda_font should `theme_zelda` use Google Font's IM Fell English? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param zelda_font should `theme_zelda` use the Google Font "Spectral SC"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept zelda
 #'
@@ -63,39 +62,25 @@ zelda_palette <- c('#494b4b', '#0e5135','#0d9263','#4aba91','#d4ce46')
 #'        fill="# Cylinders") +
 #'   theme_zelda()
 #'
-theme_zelda <- function(zelda_font = TRUE, ...){
+theme_zelda <- function(zelda_font = TRUE, ...) {
+  font_family <- park_font(zelda_font, "Spectral SC", family = "zelda")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(zelda_font,"zelda","sans") # use this line if you have a custom font
-  if (zelda_font) {
-    initialize_font(name = "Spectral SC", family = "zelda")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = zelda_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = zelda_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = zelda_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13),
-    axis.ticks = element_line(color = zelda_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = zelda_theme_colors["panel"], color = NA),
-    strip.background = element_rect(fill = zelda_theme_colors["lighter"], colour = zelda_theme_colors["border"]),
-    strip.text = element_text(colour = zelda_theme_colors["text"]),
-    ...
-  )
+  park_theme(
+    text = zelda_theme_colors["text"],
+    panel = zelda_theme_colors["panel"],
+    border = zelda_theme_colors["border"],
+    family = font_family,
+    axis_text = NULL,
+    strip.background = element_rect(fill = zelda_theme_colors["lighter"], color = zelda_theme_colors["border"]),
+    strip.text = element_text(color = zelda_theme_colors["text"])
+  ) + ggplot2::theme(...)
 }
-
-# COLOR SCALES: Make pretty color scales
 
 #' Legend of Zelda Inspired Color Scales
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_zelda
 #' @export
@@ -108,7 +93,7 @@ theme_zelda <- function(zelda_font = TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_zelda() +
 #'   theme_zelda(zelda_font = TRUE)
@@ -123,3 +108,7 @@ scale_fill_zelda <- function(...) {
 scale_color_zelda <- function(...) {
   ggplot2::scale_color_gradient(low = zelda_theme_colors["lighter"], high = zelda_theme_colors["dark"], ...)
 }
+
+#' @rdname scale_zelda
+#' @export
+scale_colour_zelda <- scale_color_zelda

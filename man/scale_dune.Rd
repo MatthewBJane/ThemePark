@@ -5,6 +5,8 @@
 \alias{scale_color_dune}
 \alias{scale_fill_dune_discrete}
 \alias{scale_color_dune_discrete}
+\alias{scale_colour_dune}
+\alias{scale_colour_dune_discrete}
 \title{DUNE Inspired Color Scales}
 \usage{
 scale_fill_dune(...)
@@ -14,12 +16,18 @@ scale_color_dune(...)
 scale_fill_dune_discrete(...)
 
 scale_color_dune_discrete(...)
+
+scale_colour_dune(...)
+
+scale_colour_dune_discrete(...)
 }
 \arguments{
-\item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()}}
+\item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()},
+or to \verb{ggplot2::scale_[fill/color]_manual()} for the \verb{_discrete} scales, which
+have eight colors}
 }
 \value{
-a \code{ggplot} scale object
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
 DUNE Inspired Color Scales
@@ -31,7 +39,7 @@ ggplot(mpg) +
   geom_point(aes(y = class, x = hwy, color = cyl)) +
   labs(title="MPG by Vehicle Type",
        caption="Source: mpg",
-       x = "City Mileage",
+       x = "Highway Mileage",
        color ="# Cylinders") +
   theme_dune() +
   scale_color_dune()

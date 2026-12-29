@@ -2,7 +2,6 @@
 ## theme_terminator
 ## 26/07/2023
 
-# COLOR: add, remove, or edit the colors to fit your scheme (hex code preferred, but you can use any type). Names should be
 #' Terminator Theme Color Palette
 #'
 #' @format character vector of hex code strings
@@ -25,14 +24,14 @@ terminator_theme_colors <- c(
 )
 
 
-# THEME: rename function and theme() arguments according to your theme design, feel free to edit this how you would like
-
 #' Terminator Inspired Theme
 #'
-#' @param terminator_font should `theme_terminator` use Google Font's IM Fell English? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param terminator_font should `theme_terminator` use the Google Font "Orbitron"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept terminator
 #'
@@ -54,40 +53,27 @@ terminator_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_terminator()
 #'
-theme_terminator <- function(terminator_font = TRUE, ...){
+theme_terminator <- function(terminator_font = TRUE, ...) {
+  font_family <- park_font(terminator_font, "Orbitron", family = "terminator")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(terminator_font,"terminator","sans") # use this line if you have a custom font
-  if (terminator_font) {
-    initialize_font(name = "Orbitron", family = "terminator")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = terminator_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = terminator_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = terminator_theme_colors["border"],linewidth=1.4),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=15,color = terminator_theme_colors["text"]),
-    axis.ticks = element_line(color = terminator_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = terminator_theme_colors["panel"], color = NA),
-    plot.background = element_rect(fill = terminator_theme_colors["panel"]),
-    strip.background = element_rect(fill = terminator_theme_colors["strip"], colour = terminator_theme_colors["border"]),
-    strip.text = element_text(colour = terminator_theme_colors["text"]),
-    ...
-  )
+  park_theme(
+    text = terminator_theme_colors["text"],
+    panel = terminator_theme_colors["panel"],
+    border = terminator_theme_colors["border"],
+    family = font_family,
+    background = terminator_theme_colors["panel"],
+    axis_text_size = 15,
+    border_width = 1.4,
+    strip.background = element_rect(fill = terminator_theme_colors["strip"], color = terminator_theme_colors["border"]),
+    strip.text = element_text(color = terminator_theme_colors["text"])
+  ) + ggplot2::theme(...)
 }
-
-# COLOR SCALES: Make pretty color scales
 
 #' Terminator Inspired Color Scales
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_terminator
 #' @export
@@ -100,7 +86,7 @@ theme_terminator <- function(terminator_font = TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_terminator() +
 #'   theme_terminator(terminator_font = TRUE)
@@ -115,3 +101,7 @@ scale_fill_terminator <- function(...) {
 scale_color_terminator <- function(...) {
   ggplot2::scale_color_gradient(low = terminator_theme_colors["lighter"], high = terminator_theme_colors["dark"], ...)
 }
+
+#' @rdname scale_terminator
+#' @export
+scale_colour_terminator <- scale_color_terminator

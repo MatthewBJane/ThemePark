@@ -7,12 +7,14 @@
 theme_dune(dune_font = TRUE, ...)
 }
 \arguments{
-\item{dune_font}{should \code{theme_dune} use https://www.dafont.com/dune-rise.font? Default is \code{TRUE}.}
+\item{dune_font}{should \code{theme_dune} use the bundled "Dune Rise" font? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{...}{additional parameters to pass to \code{ggplot2::theme()}}
+\item{...}{additional arguments to pass to \code{ggplot2::theme()}. These take
+priority over the settings of the theme.}
 }
 \value{
-a \code{ggplot2} \code{theme} element
+a \code{ggplot2} theme object, to add to a plot with \code{+}
 }
 \description{
 DUNE Inspired Theme

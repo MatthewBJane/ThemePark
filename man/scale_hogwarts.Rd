@@ -10,6 +10,10 @@
 \alias{scale_color_hufflepuff}
 \alias{scale_fill_slytherin}
 \alias{scale_color_slytherin}
+\alias{scale_colour_gryffindor}
+\alias{scale_colour_ravenclaw}
+\alias{scale_colour_hufflepuff}
+\alias{scale_colour_slytherin}
 \title{Harry Potter Inspired Color Scales}
 \usage{
 scale_fill_gryffindor(...)
@@ -27,12 +31,20 @@ scale_color_hufflepuff(...)
 scale_fill_slytherin(...)
 
 scale_color_slytherin(...)
+
+scale_colour_gryffindor(...)
+
+scale_colour_ravenclaw(...)
+
+scale_colour_hufflepuff(...)
+
+scale_colour_slytherin(...)
 }
 \arguments{
 \item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()}}
 }
 \value{
-a \code{ggplot} scale object
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
 Harry Potter Inspired Color Scales
@@ -44,7 +56,7 @@ ggplot(mpg) +
   geom_point(aes(y = class, x = hwy, color = cyl)) +
   labs(title="MPG by Vehicle Type",
        caption="Source: mpg",
-       x = "City Mileage",
+       x = "Highway Mileage",
        color ="# Cylinders") +
   scale_color_gryffindor()
 

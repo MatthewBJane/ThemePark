@@ -2,7 +2,6 @@
 ## theme_lordoftherings
 ## 24/07/2023
 
-# COLOR: add, remove, or edit the colors to fit your scheme (hex code preferred, but you can use any type). Names should be
 #' Lord of the Rings Theme Color Palette
 #'
 #' @format character vector of hex code strings
@@ -33,14 +32,14 @@ lordoftherings_theme_colors <- c(
 #'
 sauron_palette <- c('#fcd882', '#e8a578','#df7b75','#4e2828','#180109')
 
-# THEME: rename function and theme() arguments according to your theme design, feel free to edit this how you would like
-
 #' Lord of the Rings Inspired Theme
 #'
-#' @param lordoftherings_font should `theme_lordoftherings` use Google Font's Lugrasimo? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param lordoftherings_font should `theme_lordoftherings` use the Google Font "MedievalSharp"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept lordoftherings
 #'
@@ -62,37 +61,25 @@ sauron_palette <- c('#fcd882', '#e8a578','#df7b75','#4e2828','#180109')
 #'        fill="# Cylinders") +
 #'   theme_lordoftherings()
 #'
-theme_lordoftherings <- function(lordoftherings_font = TRUE, ...){
+theme_lordoftherings <- function(lordoftherings_font = TRUE, ...) {
+  font_family <- park_font(lordoftherings_font, "MedievalSharp", family = "lordoftherings")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(lordoftherings_font,"lordoftherings","sans") # use this line if you have a custom font
-  if (lordoftherings_font) {
-    initialize_font(name = "MedievalSharp", family = "lordoftherings")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = lordoftherings_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = lordoftherings_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = lordoftherings_theme_colors["border"], linewidth = 2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13),
-    axis.ticks = element_line(color = lordoftherings_theme_colors["border"], linewidth = 1.2),
-    legend.background = element_rect(fill = lordoftherings_theme_colors["panel"], color = NA),
-    ...
-  )
+  park_theme(
+    text = lordoftherings_theme_colors["text"],
+    panel = lordoftherings_theme_colors["panel"],
+    border = lordoftherings_theme_colors["border"],
+    family = font_family,
+    axis_text = NULL,
+    border_width = 2,
+    tick_width = 1.2
+  ) + ggplot2::theme(...)
 }
-
-# COLOR SCALES: Make pretty color scales
 
 #' Lord of the Rings Inspired Color Scales
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_lordoftherings
 #' @export
@@ -105,7 +92,7 @@ theme_lordoftherings <- function(lordoftherings_font = TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_lordoftherings()
 #'
@@ -120,3 +107,6 @@ scale_color_lordoftherings <- function(...) {
   ggplot2::scale_color_gradient(low = lordoftherings_theme_colors["lighter"], high = lordoftherings_theme_colors["dark"], ...)
 }
 
+#' @rdname scale_lordoftherings
+#' @export
+scale_colour_lordoftherings <- scale_color_lordoftherings

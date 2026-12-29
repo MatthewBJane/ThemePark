@@ -16,18 +16,23 @@ theme_french_dispatch(french_dispatch_font = TRUE, ...)
 theme_moonrise_kingdom(moonrise_kingdom_font = TRUE, ...)
 }
 \arguments{
-\item{grand_budapest_font}{should \code{theme_grand_budapest} use Google Font's Limelight? Default is \code{TRUE}.}
+\item{grand_budapest_font}{should \code{theme_grand_budapest} use the Google Font "Limelight"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{...}{additional parameters to pass to \code{ggplot2::theme()}}
+\item{...}{additional arguments to pass to \code{ggplot2::theme()}. These take
+priority over the settings of the theme.}
 
-\item{asteroid_city_font}{should \code{theme_asteroid_city} use Google Font's Bungee Shade? Default is \code{TRUE}.}
+\item{asteroid_city_font}{should \code{theme_asteroid_city} use the Google Font "Bungee Shade"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{french_dispatch_font}{should \code{theme_french_dispatch} use Google Font's Montserrat Subrayada? Default is \code{TRUE}.}
+\item{french_dispatch_font}{should \code{theme_french_dispatch} use the bundled "Montserrat Subrayada" font? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{moonrise_kingdom_font}{should \code{theme_moonrise_kingdom} use Google Font's Lobster? Default is \code{TRUE}.}
+\item{moonrise_kingdom_font}{should \code{theme_moonrise_kingdom} use the Google Font "Lobster"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 }
 \value{
-a \code{ggplot2} \code{theme} element
+a \code{ggplot2} theme object, to add to a plot with \code{+}
 }
 \description{
 Wes Anderson Movies Inspired Themes
