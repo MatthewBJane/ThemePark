@@ -11,13 +11,34 @@ rot_pal <- function(pal) {
   }
 }
 
-# binned color scale running from `low` to `high`
+# discrete color scale that repeats the colors of `pal` when it runs out.
+# Missing values are grey, as in ggplot2's own scales, and not invisible.
+park_discrete_scale <- function(aesthetics, pal, name = ggplot2::waiver(), ..., na.value = "grey50") {
+  ggplot2::discrete_scale(aesthetics, palette = rot_pal(pal), name = name, ..., na.value = na.value)
+}
+
+# continuous color scale running between two colors of the theme, which
+# users can replace with their own `low` and `high`
 # `aesthetics` is "color" or "fill"
-park_binned_scale <- function(aesthetics, low, high, ...) {
+park_gradient <- function(aesthetics, from, to, ..., low = from, high = to) {
+  scale <- switch(aesthetics,
+    color = ggplot2::scale_color_gradient,
+    fill = ggplot2::scale_fill_gradient
+  )
+  scale(..., low = low, high = high)
+}
+
+# the same, for a binned color scale
+# `aesthetics` is "color" or "fill"
+park_binned_scale <- function(aesthetics, from, to, name = ggplot2::waiver(), ...,
+                              low = from, high = to, na.value = "grey50") {
   if (!requireNamespace("scales", quietly = TRUE)) {
     stop("This function requires the `scales` R package.", call. = FALSE)
   }
-  ggplot2::binned_scale(aesthetics, palette = scales::colour_ramp(c(low, high)), ...)
+  ggplot2::binned_scale(
+    aesthetics,
+    palette = scales::colour_ramp(c(low, high)), name = name, ..., na.value = na.value
+  )
 }
 
 #' Load a theme's font and get the font family to use
@@ -35,6 +56,9 @@ park_binned_scale <- function(aesthetics, low, high, ...) {
 #' @return the font family, as a string
 #' @noRd
 park_font <- function(use_font, name, family = name, local = NULL) {
+  if (!is.logical(use_font) || length(use_font) != 1 || is.na(use_font)) {
+    stop("The font argument of a theme must be `TRUE` or `FALSE`.", call. = FALSE)
+  }
   if (!use_font) {
     return("sans")
   }

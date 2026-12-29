@@ -103,28 +103,28 @@ theme_oppenheimer <- function(oppenheimer_font = TRUE, ...) {
 #'   scale_color_oppenheimer_smoke()
 #'
 scale_fill_oppenheimer_flame <- function(...) {
-  ggplot2::scale_fill_gradient(low = oppenheimer_theme_colors["coolflame"], high = oppenheimer_theme_colors["hotflame"], ...)
+  park_gradient("fill", oppenheimer_theme_colors["coolflame"], oppenheimer_theme_colors["hotflame"], ...)
 }
 
 #' @rdname scale_oppenheimer
 #' @export
 #' @concept oppenheimer
 scale_color_oppenheimer_flame <- function(...) {
-  ggplot2::scale_color_gradient(low = oppenheimer_theme_colors["coolflame"], high = oppenheimer_theme_colors["hotflame"], ...)
+  park_gradient("color", oppenheimer_theme_colors["coolflame"], oppenheimer_theme_colors["hotflame"], ...)
 }
 
 #' @rdname scale_oppenheimer
 #' @export
 #' @concept oppenheimer
 scale_fill_oppenheimer_smoke <- function(...) {
-  ggplot2::scale_fill_gradient(low = oppenheimer_theme_colors["light"], high = oppenheimer_theme_colors["dark"], ...)
+  park_gradient("fill", oppenheimer_theme_colors["light"], oppenheimer_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_oppenheimer
 #' @export
 #' @concept oppenheimer
 scale_color_oppenheimer_smoke <- function(...) {
-  ggplot2::scale_color_gradient(low = oppenheimer_theme_colors["light"], high = oppenheimer_theme_colors["dark"], ...)
+  park_gradient("color", oppenheimer_theme_colors["light"], oppenheimer_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_oppenheimer

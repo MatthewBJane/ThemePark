@@ -116,44 +116,42 @@ theme_nemo <- function(nemo_font = TRUE, ...) {
 #'   scale_fill_nemo_d()
 #'
 scale_color_nemo_c <- function(...) {
-  ggplot2::scale_color_gradient(..., low = nemo_theme_colors["light"], high = nemo_theme_colors["dark"])
+  park_gradient("color", nemo_theme_colors["light"], nemo_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_nemo
 #' @export
 #' @concept nemo
 scale_fill_nemo_c <- function(...) {
-  ggplot2::scale_fill_gradient(..., low = nemo_theme_colors["light"], high = nemo_theme_colors["dark"])
+  park_gradient("fill", nemo_theme_colors["light"], nemo_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_nemo
 #' @export
 #' @concept nemo
 scale_color_nemo_b <- function(...) {
-  park_binned_scale("color", low = nemo_theme_colors["light"], high = nemo_theme_colors["dark"], ...)
+  park_binned_scale("color", nemo_theme_colors["light"], nemo_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_nemo
 #' @export
 #' @concept nemo
 scale_fill_nemo_b <- function(...) {
-  park_binned_scale("fill", low = nemo_theme_colors["light"], high = nemo_theme_colors["dark"], ...)
+  park_binned_scale("fill", nemo_theme_colors["light"], nemo_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_nemo
 #' @export
 #' @concept nemo
 scale_color_nemo_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'color',
-                          palette = rot_pal(nemo_palette), ...)
+  park_discrete_scale("color", nemo_palette, ...)
 }
 
 #' @rdname scale_nemo
 #' @export
 #' @concept nemo
 scale_fill_nemo_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'fill', ...,
-                          palette = rot_pal(nemo_palette))
+  park_discrete_scale("fill", nemo_palette, ...)
 }
 
 #' @rdname scale_nemo

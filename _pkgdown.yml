@@ -34,6 +34,11 @@ reference:
   - themepark_themes
   - barbie_box_office
 
+- title: Tools for every theme
+  desc: "Pick a theme or its colors by name, and save plots with text in the right size."
+  contents:
+  - has_concept("park")
+
 - title: Movies
 - subtitle: "Alien"
   desc: "Inspired by the movie Alien."

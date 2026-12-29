@@ -96,14 +96,14 @@ NULL
 #' @export
 #' @concept hogwarts
 scale_fill_gryffindor <- function(...) {
-  ggplot2::scale_fill_gradient(low = gryffindor_theme_colors["light"], high = gryffindor_theme_colors["dark"], ...)
+  park_gradient("fill", gryffindor_theme_colors["light"], gryffindor_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_hogwarts
 #' @export
 #' @concept hogwarts
 scale_color_gryffindor <- function(...) {
-  ggplot2::scale_color_gradient(low = gryffindor_theme_colors["light"], high = gryffindor_theme_colors["dark"], ...)
+  park_gradient("color", gryffindor_theme_colors["light"], gryffindor_theme_colors["dark"], ...)
 }
 
 ## RAVENCLAW ######
@@ -147,14 +147,14 @@ theme_ravenclaw <- function(ravenclaw_font = TRUE, ...) {
 #' @export
 #' @concept hogwarts
 scale_fill_ravenclaw <- function(...) {
-  ggplot2::scale_fill_gradient(low = ravenclaw_theme_colors["lighter"], high = ravenclaw_theme_colors["dark"], ...)
+  park_gradient("fill", ravenclaw_theme_colors["lighter"], ravenclaw_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_hogwarts
 #' @export
 #' @concept hogwarts
 scale_color_ravenclaw <- function(...) {
-  ggplot2::scale_color_gradient(low = ravenclaw_theme_colors["lighter"], high = ravenclaw_theme_colors["dark"], ...)
+  park_gradient("color", ravenclaw_theme_colors["lighter"], ravenclaw_theme_colors["dark"], ...)
 }
 
 ## hufflepuff #########
@@ -197,14 +197,14 @@ theme_hufflepuff <- function(hufflepuff_font = TRUE, ...) {
 #' @export
 #' @concept hogwarts
 scale_fill_hufflepuff <- function(...) {
-  ggplot2::scale_fill_gradient(low = hufflepuff_theme_colors["light"], high = hufflepuff_theme_colors["dark"], ...)
+  park_gradient("fill", hufflepuff_theme_colors["light"], hufflepuff_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_hogwarts
 #' @export
 #' @concept hogwarts
 scale_color_hufflepuff <- function(...) {
-  ggplot2::scale_color_gradient(low = hufflepuff_theme_colors["light"], high = hufflepuff_theme_colors["dark"], ...)
+  park_gradient("color", hufflepuff_theme_colors["light"], hufflepuff_theme_colors["dark"], ...)
 }
 
 ### slytherin ######
@@ -249,14 +249,14 @@ theme_slytherin <- function(slytherin_font = TRUE, ...) {
 #' @export
 #' @concept hogwarts
 scale_fill_slytherin<- function(...) {
-  ggplot2::scale_fill_gradient(low = slytherin_theme_colors["light"], high = slytherin_theme_colors["dark"], ...)
+  park_gradient("fill", slytherin_theme_colors["light"], slytherin_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_hogwarts
 #' @export
 #' @concept hogwarts
 scale_color_slytherin <- function(...) {
-  ggplot2::scale_color_gradient(low = slytherin_theme_colors["light"], high = slytherin_theme_colors["dark"], ...)
+  park_gradient("color", slytherin_theme_colors["light"], slytherin_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_hogwarts

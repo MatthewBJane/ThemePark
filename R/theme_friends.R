@@ -132,44 +132,42 @@ theme_friends <- function(friends_font = TRUE, ...) {
 #'   scale_fill_friends_d()
 #'
 scale_color_friends_c <- function(...) {
-  ggplot2::scale_color_gradient(..., low = friends_theme_colors$light, high = friends_theme_colors$dark)
+  park_gradient("color", friends_theme_colors$light, friends_theme_colors$dark, ...)
 }
 
 #' @rdname scale_friends
 #' @export
 #' @concept friends
 scale_fill_friends_c <- function(...) {
-  ggplot2::scale_fill_gradient(..., low = friends_theme_colors$light, high = friends_theme_colors$dark)
+  park_gradient("fill", friends_theme_colors$light, friends_theme_colors$dark, ...)
 }
 
 #' @rdname scale_friends
 #' @export
 #' @concept friends
 scale_color_friends_b <- function(...) {
-  park_binned_scale("color", low = friends_theme_colors$light, high = friends_theme_colors$dark, ...)
+  park_binned_scale("color", friends_theme_colors$light, friends_theme_colors$dark, ...)
 }
 
 #' @rdname scale_friends
 #' @export
 #' @concept friends
 scale_fill_friends_b <- function(...) {
-  park_binned_scale("fill", low = friends_theme_colors$light, high = friends_theme_colors$dark, ...)
+  park_binned_scale("fill", friends_theme_colors$light, friends_theme_colors$dark, ...)
 }
 
 #' @rdname scale_friends
 #' @export
 #' @concept friends
 scale_color_friends_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'color',
-                          palette = rot_pal(friends_palette), ...)
+  park_discrete_scale("color", friends_palette, ...)
 }
 
 #' @rdname scale_friends
 #' @export
 #' @concept friends
 scale_fill_friends_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'fill', ...,
-                          palette = rot_pal(friends_palette))
+  park_discrete_scale("fill", friends_palette, ...)
 }
 
 #' @rdname scale_friends

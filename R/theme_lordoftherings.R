@@ -97,14 +97,14 @@ theme_lordoftherings <- function(lordoftherings_font = TRUE, ...) {
 #'   scale_color_lordoftherings()
 #'
 scale_fill_lordoftherings <- function(...) {
-  ggplot2::scale_fill_gradient(low = lordoftherings_theme_colors["lighter"], high = lordoftherings_theme_colors["dark"], ...)
+  park_gradient("fill", lordoftherings_theme_colors["lighter"], lordoftherings_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_lordoftherings
 #' @export
 #' @concept lordoftherings
 scale_color_lordoftherings <- function(...) {
-  ggplot2::scale_color_gradient(low = lordoftherings_theme_colors["lighter"], high = lordoftherings_theme_colors["dark"], ...)
+  park_gradient("color", lordoftherings_theme_colors["lighter"], lordoftherings_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_lordoftherings
