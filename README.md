@@ -52,7 +52,7 @@ ggplot(barbie_box_office, aes(x = day, y = daily / 1e6)) +
 
 <img src="man/figures/README-barbie-1.png" alt="Scatter plot of Barbie's daily box office takings with a smoothed trend line, drawn in pinks with the Barbie theme." width="80%" />
 
-Most themes also have matching color and fill scales.
+Every theme also has matching color and fill scales.
 
 ``` r
 ggplot(mpg, aes(x = cty, fill = factor(cyl))) +
@@ -77,6 +77,21 @@ font off, for example with `theme_barbie(barbie_font = FALSE)`.
 The [getting started
 guide](https://matthewbjane.com/ThemePark/articles/ThemePark.html)
 covers scales, fonts and saving plots.
+
+## Tools for every theme
+
+`theme_park()` picks a theme by name, and `scale_fill_park_d()` and
+`scale_color_park_d()` color categories to match. `ggsave_park()` saves
+the plot with text in the right size, which `ggsave()` doesn’t.
+
+``` r
+ggplot(mpg, aes(y = drv, fill = drv)) +
+  geom_bar(show.legend = FALSE) +
+  scale_fill_park_d("starwars") +
+  theme_park("starwars")
+
+ggsave_park("cars.png", width = 7, height = 4.5)
+```
 
 ## Themes
 
@@ -209,7 +224,8 @@ Begum Ozemek
 <td align="center" width="33%">
 
 <img src="man/figures/gallery/asteroid_city.png" alt="Example plot with the Asteroid City theme" width="100%"><br><strong>Asteroid
-City</strong><br><code>theme_asteroid_city()</code><br>by Ekaterina Kustova
+City</strong><br><code>theme_asteroid_city()</code><br>by Ekaterina
+Kustova
 </td>
 
 <td align="center" width="33%">
@@ -234,8 +250,8 @@ Kustova
 <td align="center" width="33%">
 
 <img src="man/figures/gallery/moonrise_kingdom.png" alt="Example plot with the Moonrise Kingdom theme" width="100%"><br><strong>Moonrise
-Kingdom</strong><br><code>theme_moonrise_kingdom()</code><br>by Ekaterina
-Kustova
+Kingdom</strong><br><code>theme_moonrise_kingdom()</code><br>by
+Ekaterina Kustova
 </td>
 
 <td align="center" width="33%">

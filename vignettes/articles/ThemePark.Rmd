@@ -95,15 +95,15 @@ ggplot(mpg, aes(x = displ, y = hwy, color = cyl)) +
 
 For categories, `scale_color_park_d()` and `scale_fill_park_d()` work with every theme. Give them the theme's name.
 
-```{r park, fig.alt = "Bar chart of car classes in the colors of the Star Wars theme."}
-ggplot(mpg, aes(y = class, fill = class)) +
+```{r park, fig.alt = "Bar chart of drive types in the colors of the Star Wars theme."}
+ggplot(mpg, aes(y = drv, fill = drv)) +
   geom_bar(show.legend = FALSE) +
-  labs(title = "Colors for categories", x = "Number of cars", y = NULL) +
+  labs(title = "Colors for categories", x = "Number of cars", y = "Drive") +
   scale_fill_park_d("starwars") +
   theme_starwars()
 ```
 
-`park_palette("starwars")` returns the same colors, to use anywhere else.
+`park_palette("starwars")` returns the same colors, to use anywhere else. Most themes have six. With more categories than that, the colors repeat.
 
 The Elf, Finding Nemo, Friends and Super Nintendo themes have three versions of each scale. The ending tells you which kind of data it is for:
 
