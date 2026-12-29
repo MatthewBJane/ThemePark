@@ -328,7 +328,7 @@ respond with suggested edits. Have fun with it!
 
 If you use ThemePark in your work, please cite it:
 
-> Jané, M. B., Pilling, L. C., & Kenny, C. T. (2023). ThemePark: Themes
+> Jané, M. B., Pilling, L. C., & Kenny, C. T. (2026). ThemePark: Themes
 > for ggplot2 from Popular Culture. R package.
 > <https://github.com/MatthewBJane/ThemePark>
 
@@ -336,7 +336,7 @@ If you use ThemePark in your work, please cite it:
 @Manual{ThemePark,
   title = {{ThemePark}: Themes for ggplot2 from Popular Culture},
   author = {Matthew B. Jané and Luke C. Pilling and Christopher T. Kenny},
-  year = {2023},
+  year = {2026},
   note = {R package},
   url = {https://github.com/MatthewBJane/ThemePark},
 }

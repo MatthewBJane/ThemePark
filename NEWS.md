@@ -1,4 +1,6 @@
-# ThemePark (development version)
+# ThemePark 0.1.0
+
+First version prepared for CRAN.
 
 ## New themes
 

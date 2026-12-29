@@ -8,8 +8,8 @@ bibentry(
         person("Luke C.", "Pilling", email = "L.Pilling@exeter.ac.uk", role = c("aut")),
         person("Christopher T.", "Kenny", email = "christopherkenny@fas.harvard.edu", role = c("aut"))
         ),
-  year = "2023",
-  note = "R package",
+  year = "2026",
+  note = "R package version 0.1.0",
   key = "ThemePark",
   url = "https://github.com/MatthewBJane/ThemePark"
 )
