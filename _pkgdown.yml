@@ -2,10 +2,22 @@ url: https://matthewbjane.com/ThemePark/
 
 template:
   bootstrap: 5
-  bootswatch: quartz
+  theme: a11y-light
   bslib:
-    pkgdown-nav-height: 100px
-    code-color: "#ffffff"
+    bg: "#ffffff"
+    fg: "#2b2440"
+    primary: "#b8307f"
+    secondary: "#6b6480"
+    border-radius: 0.6rem
+    base_font: {google: {family: "DM Sans", wght: [400, 500, 700]}}
+    heading_font: {google: "Caprasimo"}
+    code_font: {google: "DM Mono"}
+    headings-font-weight: 400
+    pkgdown-nav-height: 84px
+
+# The pkgdown/pre-reference.R script also sets up the plots in the examples
+figures:
+  bg: transparent
 
 navbar:
   structure:
