@@ -6,7 +6,7 @@
 \alias{ThemePark-package}
 \title{ThemePark: Themes for 'ggplot2' from Popular Culture}
 \description{
-Provides 'ggplot2' themes that mirror works from popular culture, such as Barbie, Star Wars, Game of Thrones, and others. The package currently holds 14 themes and a number of corresponding discrete color scales, palettes, and fonts. Each theme (e.g., 'theme_barbie') generates a unique color scheme and font for a 'ggplot2' object that matches the color scheme and font found in the movie, TV show, or video game.
+Provides 'ggplot2' themes that mirror works from popular culture, such as Barbie, Star Wars, Game of Thrones, and others. Each theme function, such as theme_barbie(), applies colors and a font that match the look of the movie, TV show, video game, or album it is named after. Matching color palettes and color and fill scales are also included. Fonts are downloaded from Google Fonts \url{https://fonts.google.com/} when a theme is first used, except for two that are bundled with the package.
 }
 \seealso{
 Useful links:
@@ -18,12 +18,19 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Matthew B. Jané \email{matthew.jane@uconn.edu}
+\strong{Maintainer}: Matthew B. Jané \email{matthewbjane@gmail.com} [copyright holder]
 
 Authors:
 \itemize{
+  \item Matthew B. Jané \email{matthewbjane@gmail.com} [copyright holder]
   \item Luke C. Pilling \email{L.Pilling@exeter.ac.uk} (\href{https://orcid.org/0000-0002-3332-8454}{ORCID})
   \item Christopher T. Kenny \email{christopherkenny@fas.harvard.edu} (\href{https://orcid.org/0000-0002-9386-6860}{ORCID})
+}
+
+Other contributors:
+\itemize{
+  \item Fontswan (Dune Rise font in inst/fonts, SIL Open Font License 1.1) [copyright holder]
+  \item Julieta Ulanovsky (Montserrat Subrayada font in inst/fonts, SIL Open Font License 1.1) [copyright holder]
 }
 
 }

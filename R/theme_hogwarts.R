@@ -24,13 +24,18 @@ gryffindor_theme_colors <- c(
 
 #' Harry Potter Inspired Themes
 #'
-#' @param gryffindor_font should `theme_gryffindor` use Google Font's Henny Penny? Default is `TRUE`.
-#' @param ravenclaw_font should `theme_gryffindor` use Google Font's Henny Penny? Default is `TRUE`.
-#' @param hufflepuff_font should `theme_gryffindor` use Google Font's Henny Penny? Default is `TRUE`.
-#' @param slytherin_font should `theme_gryffindor` use Google Font's Henny Penny? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param gryffindor_font should `theme_gryffindor` use the Google Font "Henny Penny"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ravenclaw_font should `theme_ravenclaw` use the Google Font "Henny Penny"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param hufflepuff_font should `theme_hufflepuff` use the Google Font "Henny Penny"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param slytherin_font should `theme_slytherin` use the Google Font "Henny Penny"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #'
 #' @rdname theme_hogwarts
 #' @export
@@ -54,27 +59,15 @@ gryffindor_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_ravenclaw()
 #'
-theme_gryffindor <- function(gryffindor_font = TRUE, ...){
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(gryffindor_font,"harrypotter","sans") # use this line if you have a custom font
-  if (gryffindor_font) {
-    initialize_font(name = "Henny Penny", family = "harrypotter")
-  }
+theme_gryffindor <- function(gryffindor_font = TRUE, ...) {
+  font_family <- park_font(gryffindor_font, "Henny Penny", family = "harrypotter")
 
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = gryffindor_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = gryffindor_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = gryffindor_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = gryffindor_theme_colors["text"]),
-    axis.ticks = element_line(color = gryffindor_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = gryffindor_theme_colors["panel"], color = NA),
-    ...
-  )
+  park_theme(
+    text = gryffindor_theme_colors["text"],
+    panel = gryffindor_theme_colors["panel"],
+    border = gryffindor_theme_colors["border"],
+    family = font_family
+  ) + ggplot2::theme(...)
 }
 
 
@@ -82,7 +75,7 @@ theme_gryffindor <- function(gryffindor_font = TRUE, ...){
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @name scale_hogwarts
 #'
@@ -93,7 +86,7 @@ theme_gryffindor <- function(gryffindor_font = TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_gryffindor()
 #'
@@ -137,29 +130,17 @@ ravenclaw_theme_colors <- c(
 #' @rdname theme_hogwarts
 #' @export
 #' @concept hogwarts
-theme_ravenclaw <- function(ravenclaw_font = TRUE, ...){
+theme_ravenclaw <- function(ravenclaw_font = TRUE, ...) {
+  font_family <- park_font(ravenclaw_font, "Henny Penny", family = "harrypotter")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(ravenclaw_font,"harrypotter","sans") # use this line if you have a custom font
-  if (ravenclaw_font) {
-    initialize_font(name = "Henny Penny", family = "harrypotter")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = ravenclaw_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = ravenclaw_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = ravenclaw_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = ravenclaw_theme_colors["text"]),
-    axis.ticks = element_line(color = ravenclaw_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = ravenclaw_theme_colors["panel"], color = NA),
-    legend.text=element_text(color=ravenclaw_theme_colors["dark"]), legend.title = element_text(color=ravenclaw_theme_colors["dark"]),
-    ...
-  )
+  park_theme(
+    text = ravenclaw_theme_colors["text"],
+    panel = ravenclaw_theme_colors["panel"],
+    border = ravenclaw_theme_colors["border"],
+    family = font_family,
+    legend.text = element_text(color = ravenclaw_theme_colors["dark"]),
+    legend.title = element_text(color = ravenclaw_theme_colors["dark"])
+  ) + ggplot2::theme(...)
 }
 
 #' @rdname scale_hogwarts
@@ -199,29 +180,17 @@ hufflepuff_theme_colors <- c(
 #' @rdname theme_hogwarts
 #' @export
 #' @concept hogwarts
-theme_hufflepuff <- function(hufflepuff_font = TRUE, ...){
- # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(hufflepuff_font,"harrypotter","sans") # use this line if you have a custom font
-  if (hufflepuff_font) {
-    initialize_font(name = "Henny Penny", family = "harrypotter")
-  }
+theme_hufflepuff <- function(hufflepuff_font = TRUE, ...) {
+  font_family <- park_font(hufflepuff_font, "Henny Penny", family = "harrypotter")
 
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = hufflepuff_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = hufflepuff_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = hufflepuff_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = hufflepuff_theme_colors["text"]),
-    axis.ticks = element_line(color = hufflepuff_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = hufflepuff_theme_colors["panel"], color = NA),
-    legend.text=element_text(color=hufflepuff_theme_colors["dark"]),
-    legend.title = element_text(color=hufflepuff_theme_colors["dark"]),
-    ...
-  )
+  park_theme(
+    text = hufflepuff_theme_colors["text"],
+    panel = hufflepuff_theme_colors["panel"],
+    border = hufflepuff_theme_colors["border"],
+    family = font_family,
+    legend.text = element_text(color = hufflepuff_theme_colors["dark"]),
+    legend.title = element_text(color = hufflepuff_theme_colors["dark"])
+  ) + ggplot2::theme(...)
 }
 
 #' @rdname scale_hogwarts
@@ -261,28 +230,19 @@ slytherin_theme_colors <- c(
 #' @rdname theme_hogwarts
 #' @export
 #' @concept hogwarts
-theme_slytherin <- function(slytherin_font = TRUE, ...){
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(slytherin_font,"harrypotter","sans") # use this line if you have a custom font
-  if (slytherin_font) {
-    initialize_font(name = "Henny Penny", family = "harrypotter")
-  }
+theme_slytherin <- function(slytherin_font = TRUE, ...) {
+  font_family <- park_font(slytherin_font, "Henny Penny", family = "harrypotter")
 
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = slytherin_theme_colors["text"], family = font_family),
-    title = element_text(size=16),
-    panel.background = element_rect(fill = slytherin_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = slytherin_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = slytherin_theme_colors["text"]),
-    axis.ticks = element_line(color = slytherin_theme_colors["border"],linewidth=1),
+  park_theme(
+    text = slytherin_theme_colors["text"],
+    panel = slytherin_theme_colors["panel"],
+    border = slytherin_theme_colors["border"],
+    family = font_family,
+    title_size = 16,
     legend.background = element_rect(fill = slytherin_theme_colors["panel"], color = slytherin_theme_colors["border"]),
-    legend.text=element_text(color=slytherin_theme_colors["text"]), legend.title = element_text(color=slytherin_theme_colors["text"]),
-    ...
-  )
+    legend.text = element_text(color = slytherin_theme_colors["text"]),
+    legend.title = element_text(color = slytherin_theme_colors["text"])
+  ) + ggplot2::theme(...)
 }
 
 #' @rdname scale_hogwarts
@@ -298,3 +258,19 @@ scale_fill_slytherin<- function(...) {
 scale_color_slytherin <- function(...) {
   ggplot2::scale_color_gradient(low = slytherin_theme_colors["light"], high = slytherin_theme_colors["dark"], ...)
 }
+
+#' @rdname scale_hogwarts
+#' @export
+scale_colour_gryffindor <- scale_color_gryffindor
+
+#' @rdname scale_hogwarts
+#' @export
+scale_colour_ravenclaw <- scale_color_ravenclaw
+
+#' @rdname scale_hogwarts
+#' @export
+scale_colour_hufflepuff <- scale_color_hufflepuff
+
+#' @rdname scale_hogwarts
+#' @export
+scale_colour_slytherin <- scale_color_slytherin

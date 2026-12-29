@@ -2,8 +2,6 @@
 ## theme_avatar
 ## 07/26/2023
 
-# COLOR: add, remove, or edit the colors to fit your scheme (hex code preferred, but you can use any type). Names should be
-
 #' Avatar Theme Color Palette
 #'
 #' @format character vector of hex code strings
@@ -21,14 +19,14 @@ avatar_theme_colors <- c(
   point  = '#EFFC93'
 )
 
-# THEME: rename function and theme() arguments according to your theme design, feel free to edit this how you would like
-
 #' Avatar Inspired Theme
 #'
-#' @param avatar_font should `theme_avatar` use Google Font's IM Fell English? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param avatar_font should `theme_avatar` use the Google Font "IM Fell English"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept avatar
 #'
@@ -50,39 +48,24 @@ avatar_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_avatar()
 #'
-theme_avatar <- function(avatar_font = TRUE, ...){
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(avatar_font,"avatar","sans") # use this line if you have a custom font
-  if (avatar_font) {
-    initialize_font(name = "IM Fell English", family = "avatar")
-  }
+theme_avatar <- function(avatar_font = TRUE, ...) {
+  font_family <- park_font(avatar_font, "IM Fell English", family = "avatar")
 
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = avatar_theme_colors["border"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = avatar_theme_colors["dark"]),
-    panel.border = element_rect(fill = NA, color = avatar_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = avatar_theme_colors["border"]),
-    axis.ticks = element_line(color = avatar_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = avatar_theme_colors["dark"], color = NA),
-    strip.background = element_rect(fill = avatar_theme_colors["point"],
-                                    colour = avatar_theme_colors["border"]),
-    strip.text = element_text(colour = avatar_theme_colors["border"]),
-    ...
-  )
+  park_theme(
+    text = avatar_theme_colors["border"],
+    panel = avatar_theme_colors["dark"],
+    border = avatar_theme_colors["border"],
+    family = font_family,
+    strip.background = element_rect(fill = avatar_theme_colors["point"], color = avatar_theme_colors["border"]),
+    strip.text = element_text(color = avatar_theme_colors["border"])
+  ) + ggplot2::theme(...)
 }
-
-# COLOR SCALES: Make pretty color scales
 
 #' Avatar Inspired Color Scales
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_avatar
 #' @export
@@ -95,7 +78,7 @@ theme_avatar <- function(avatar_font = TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_avatar()
 #'
@@ -109,3 +92,7 @@ scale_fill_avatar <- function(...) {
 scale_color_avatar <- function(...) {
   ggplot2::scale_color_gradient(low = avatar_theme_colors["medium"], high = avatar_theme_colors["dark"], ...)
 }
+
+#' @rdname scale_avatar
+#' @export
+scale_colour_avatar <- scale_color_avatar

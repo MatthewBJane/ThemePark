@@ -24,13 +24,18 @@ grand_budapest_theme_colors <- c(
 
 #' Wes Anderson Movies Inspired Themes
 #'
-#' @param grand_budapest_font should `theme_grand_budapest` use Google Font's Limelight? Default is `TRUE`.
-#' @param asteroid_city_font should `theme_asteroid_city` use Google Font's Bungee Shade? Default is `TRUE`.
-#' @param french_dispatch_font should `theme_french_dispatch` use Google Font's Montserrat Subrayada? Default is `TRUE`.
-#' @param moonrise_kingdom_font should `theme_moonrise_kingdom` use Google Font's Lobster? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param grand_budapest_font should `theme_grand_budapest` use the Google Font "Limelight"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param asteroid_city_font should `theme_asteroid_city` use the Google Font "Bungee Shade"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param french_dispatch_font should `theme_french_dispatch` use the bundled "Montserrat Subrayada" font? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param moonrise_kingdom_font should `theme_moonrise_kingdom` use the Google Font "Lobster"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #'
 #' @rdname theme_wes_anderson
 #' @export
@@ -54,36 +59,22 @@ grand_budapest_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_asteroid_city()
 #'
-theme_grand_budapest <- function(grand_budapest_font = TRUE, ...){
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(grand_budapest_font,"grand_budapest","sans") # use this line if you have a custom font
-  if (grand_budapest_font) {
-    initialize_font(name = "Limelight", family = "grand_budapest")
-  }
+theme_grand_budapest <- function(grand_budapest_font = TRUE, ...) {
+  font_family <- park_font(grand_budapest_font, "Limelight", family = "grand_budapest")
 
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = grand_budapest_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = grand_budapest_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = grand_budapest_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = grand_budapest_theme_colors["text"]),
-    axis.ticks = element_line(color = grand_budapest_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = grand_budapest_theme_colors["panel"], color = NA),
-    ...
-  )
+  park_theme(
+    text = grand_budapest_theme_colors["text"],
+    panel = grand_budapest_theme_colors["panel"],
+    border = grand_budapest_theme_colors["border"],
+    family = font_family
+  ) + ggplot2::theme(...)
 }
-
-
 
 #' Wes Anderson Movies Inspired Color Scales
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @name scale_wes_anderson
 #'
@@ -94,7 +85,7 @@ theme_grand_budapest <- function(grand_budapest_font = TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_grand_budapest()
 #'
@@ -138,29 +129,17 @@ asteroid_city_theme_colors <- c(
 #' @rdname theme_wes_anderson
 #' @export
 #' @concept wes_anderson
-theme_asteroid_city <- function(asteroid_city_font = TRUE, ...){
+theme_asteroid_city <- function(asteroid_city_font = TRUE, ...) {
+  font_family <- park_font(asteroid_city_font, "Bungee Shade", family = "asteroid_city")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(asteroid_city_font,"asteroid_city","sans") # use this line if you have a custom font
-  if (asteroid_city_font) {
-    initialize_font(name = "Bungee Shade", family = "asteroid_city")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = asteroid_city_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = asteroid_city_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = asteroid_city_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = asteroid_city_theme_colors["text"]),
-    axis.ticks = element_line(color = asteroid_city_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = asteroid_city_theme_colors["panel"], color = NA),
-    legend.text=element_text(color=asteroid_city_theme_colors["dark"]), legend.title = element_text(color=asteroid_city_theme_colors["dark"]),
-    ...
-  )
+  park_theme(
+    text = asteroid_city_theme_colors["text"],
+    panel = asteroid_city_theme_colors["panel"],
+    border = asteroid_city_theme_colors["border"],
+    family = font_family,
+    legend.text = element_text(color = asteroid_city_theme_colors["dark"]),
+    legend.title = element_text(color = asteroid_city_theme_colors["dark"])
+  ) + ggplot2::theme(...)
 }
 
 
@@ -201,29 +180,22 @@ french_dispatch_theme_colors <- c(
 #' @rdname theme_wes_anderson
 #' @export
 #' @concept wes_anderson
-theme_french_dispatch <- function(french_dispatch_font = TRUE, ...){
- # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(french_dispatch_font,"french_dispatch","sans") # use this line if you have a custom font
-  if (french_dispatch_font) {
-    initialize_font(name = "Montserrat Subrayada", family = "french_dispatch")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = french_dispatch_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = french_dispatch_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = french_dispatch_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = french_dispatch_theme_colors["text"]),
-    axis.ticks = element_line(color = french_dispatch_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = french_dispatch_theme_colors["panel"], color = NA),
-    legend.text=element_text(color=french_dispatch_theme_colors["dark"]),
-    legend.title = element_text(color=french_dispatch_theme_colors["dark"]),
-    ...
+theme_french_dispatch <- function(french_dispatch_font = TRUE, ...) {
+  # bundled, because Google Fonts no longer lists this font
+  font_family <- park_font(
+    french_dispatch_font, "Montserrat Subrayada",
+    family = "french_dispatch",
+    local = c("MontserratSubrayada-Regular.ttf", "MontserratSubrayada-Bold.ttf")
   )
+
+  park_theme(
+    text = french_dispatch_theme_colors["text"],
+    panel = french_dispatch_theme_colors["panel"],
+    border = french_dispatch_theme_colors["border"],
+    family = font_family,
+    legend.text = element_text(color = french_dispatch_theme_colors["dark"]),
+    legend.title = element_text(color = french_dispatch_theme_colors["dark"])
+  ) + ggplot2::theme(...)
 }
 
 #' @rdname scale_wes_anderson
@@ -263,28 +235,19 @@ moonrise_kingdom_theme_colors <- c(
 #' @rdname theme_wes_anderson
 #' @export
 #' @concept wes_anderson
-theme_moonrise_kingdom <- function(moonrise_kingdom_font = TRUE, ...){
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(moonrise_kingdom_font,"moonrise_kingdom","sans") # use this line if you have a custom font
-  if (moonrise_kingdom_font) {
-    initialize_font(name = "Lobster", family = "moonrise_kingdom")
-  }
+theme_moonrise_kingdom <- function(moonrise_kingdom_font = TRUE, ...) {
+  font_family <- park_font(moonrise_kingdom_font, "Lobster", family = "moonrise_kingdom")
 
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = moonrise_kingdom_theme_colors["text"], family = font_family),
-    title = element_text(size=16),
-    panel.background = element_rect(fill = moonrise_kingdom_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = moonrise_kingdom_theme_colors["border"],linewidth=1.2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = moonrise_kingdom_theme_colors["text"]),
-    axis.ticks = element_line(color = moonrise_kingdom_theme_colors["border"],linewidth=1),
+  park_theme(
+    text = moonrise_kingdom_theme_colors["text"],
+    panel = moonrise_kingdom_theme_colors["panel"],
+    border = moonrise_kingdom_theme_colors["border"],
+    family = font_family,
+    title_size = 16,
     legend.background = element_rect(fill = moonrise_kingdom_theme_colors["panel"], color = moonrise_kingdom_theme_colors["border"]),
-    legend.text=element_text(color=moonrise_kingdom_theme_colors["text"]), legend.title = element_text(color=moonrise_kingdom_theme_colors["text"]),
-    ...
-  )
+    legend.text = element_text(color = moonrise_kingdom_theme_colors["text"]),
+    legend.title = element_text(color = moonrise_kingdom_theme_colors["text"])
+  ) + ggplot2::theme(...)
 }
 
 #' @rdname scale_wes_anderson
@@ -300,3 +263,19 @@ scale_fill_moonrise_kingdom<- function(...) {
 scale_color_moonrise_kingdom <- function(...) {
   ggplot2::scale_color_gradient(low = moonrise_kingdom_theme_colors["light"], high = moonrise_kingdom_theme_colors["dark"], ...)
 }
+
+#' @rdname scale_wes_anderson
+#' @export
+scale_colour_grand_budapest <- scale_color_grand_budapest
+
+#' @rdname scale_wes_anderson
+#' @export
+scale_colour_asteroid_city <- scale_color_asteroid_city
+
+#' @rdname scale_wes_anderson
+#' @export
+scale_colour_french_dispatch <- scale_color_french_dispatch
+
+#' @rdname scale_wes_anderson
+#' @export
+scale_colour_moonrise_kingdom <- scale_color_moonrise_kingdom

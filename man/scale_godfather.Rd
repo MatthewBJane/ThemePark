@@ -3,17 +3,20 @@
 \name{scale_fill_godfather}
 \alias{scale_fill_godfather}
 \alias{scale_color_godfather}
+\alias{scale_colour_godfather}
 \title{Godfather Inspired Color Scales}
 \usage{
 scale_fill_godfather(...)
 
 scale_color_godfather(...)
+
+scale_colour_godfather(...)
 }
 \arguments{
 \item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()}}
 }
 \value{
-a \code{ggplot} scale object
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
 Godfather Inspired Color Scales
@@ -25,7 +28,7 @@ ggplot(mpg) +
   geom_point(aes(y = class, x = hwy, color = cyl)) +
   labs(title="MPG by Vehicle Type",
        caption="Source: mpg",
-       x = "City Mileage",
+       x = "Highway Mileage",
        color ="# Cylinders") +
   scale_color_godfather() +
   theme_godfather(godfather_font = TRUE)

@@ -3,17 +3,20 @@
 \name{scale_fill_alien}
 \alias{scale_fill_alien}
 \alias{scale_color_alien}
+\alias{scale_colour_alien}
 \title{ALIEN Inspired Color Scales}
 \usage{
 scale_fill_alien(...)
 
 scale_color_alien(...)
+
+scale_colour_alien(...)
 }
 \arguments{
 \item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()}}
 }
 \value{
-a \code{ggplot} scale object
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
 ALIEN Inspired Color Scales
@@ -25,10 +28,11 @@ ggplot(mpg) +
   geom_point(aes(y = class, x = hwy, color = cyl)) +
   labs(title="MPG by Vehicle Type",
        caption="Source: mpg",
-       x = "City Mileage",
+       x = "Highway Mileage",
        color ="# Cylinders") +
   theme_alien() +
-  scale_color_alien() +facet_grid(.~class)
+  scale_color_alien() +
+  facet_grid(. ~ class)
 
 }
 \concept{alien}

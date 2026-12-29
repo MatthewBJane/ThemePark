@@ -10,6 +10,10 @@
 \alias{scale_color_french_dispatch}
 \alias{scale_fill_moonrise_kingdom}
 \alias{scale_color_moonrise_kingdom}
+\alias{scale_colour_grand_budapest}
+\alias{scale_colour_asteroid_city}
+\alias{scale_colour_french_dispatch}
+\alias{scale_colour_moonrise_kingdom}
 \title{Wes Anderson Movies Inspired Color Scales}
 \usage{
 scale_fill_grand_budapest(...)
@@ -27,12 +31,20 @@ scale_color_french_dispatch(...)
 scale_fill_moonrise_kingdom(...)
 
 scale_color_moonrise_kingdom(...)
+
+scale_colour_grand_budapest(...)
+
+scale_colour_asteroid_city(...)
+
+scale_colour_french_dispatch(...)
+
+scale_colour_moonrise_kingdom(...)
 }
 \arguments{
 \item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()}}
 }
 \value{
-a \code{ggplot} scale object
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
 Wes Anderson Movies Inspired Color Scales
@@ -44,7 +56,7 @@ ggplot(mpg) +
   geom_point(aes(y = class, x = hwy, color = cyl)) +
   labs(title="MPG by Vehicle Type",
        caption="Source: mpg",
-       x = "City Mileage",
+       x = "Highway Mileage",
        color ="# Cylinders") +
   scale_color_grand_budapest()
 

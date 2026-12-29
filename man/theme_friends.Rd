@@ -2,21 +2,23 @@
 % Please edit documentation in R/theme_friends.R
 \name{theme_friends}
 \alias{theme_friends}
-\title{Friends tv series Inspired Theme}
+\title{Friends Inspired Theme}
 \usage{
 theme_friends(friends_font = TRUE, ...)
 }
 \arguments{
-\item{friends_font}{should \code{theme_friends} use Google Font's Permanent
-Marker? Default is \code{TRUE}.}
+\item{friends_font}{should \code{theme_friends} use the Google Font "Permanent Marker"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{...}{additional parameters to pass to \code{ggplot2::theme()}}
+\item{...}{additional arguments to pass to \code{ggplot2::theme()}. These take
+priority over the settings of the theme.}
 }
 \value{
-a \code{ggplot2} \code{theme} element
+a \code{ggplot2} theme object, to add to a plot with \code{+}
 }
 \description{
-Friends tv series Inspired Theme
+The axis labels use the colors of the Friends logo in a random order, which
+changes each time. Call \code{set.seed()} first to get the same order again.
 }
 \examples{
 library(ggplot2)
@@ -24,7 +26,7 @@ library(ggplot2)
 ggplot(data = data.frame(x = rnorm(50, 0, 1), y = rnorm(50,0,1)), aes(x = x, y = y)) +
   geom_smooth(method = 'lm') +
   geom_point() +
-  labs(title = 'friends Scatter Plot') +
+  labs(title = 'Friends Scatter Plot') +
   theme_friends()
 
 ggplot(mpg, aes(cty)) +

@@ -10,7 +10,7 @@
 \alias{scale_colour_friends_d}
 \alias{scale_colour_friends_c}
 \alias{scale_colour_friends_b}
-\title{Finding friends Inspired Color Scales}
+\title{Friends Inspired Color Scales}
 \usage{
 scale_color_friends_c(...)
 
@@ -31,14 +31,20 @@ scale_colour_friends_c(...)
 scale_colour_friends_b(...)
 }
 \arguments{
-\item{...}{Additional arguments to pass to \code{ggplot2::binned_scale} for \verb{_b},
-\verb{ggplot2::scale_[fill/color]_gradient} for \verb{_c}, or \code{ggplot2::discrete_scale}}
+\item{...}{Additional arguments to pass to \code{ggplot2::binned_scale()} for \verb{_b},
+\verb{ggplot2::scale_[fill/color]_gradient()} for \verb{_c}, or
+\code{ggplot2::discrete_scale()} for \verb{_d}}
 }
 \value{
-description
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
-Finding friends Inspired Color Scales
+Friends Inspired Color Scales
+}
+\details{
+Scales ending in \verb{_b} are binned and those ending in \verb{_c} are continuous, both
+for numeric variables. Scales ending in \verb{_d} are discrete, for categorical
+variables, and reuse colors when there are more levels than colors.
 }
 \examples{
 library(ggplot2)

@@ -7,12 +7,14 @@
 theme_terminator(terminator_font = TRUE, ...)
 }
 \arguments{
-\item{terminator_font}{should \code{theme_terminator} use Google Font's IM Fell English? Default is \code{TRUE}.}
+\item{terminator_font}{should \code{theme_terminator} use the Google Font "Orbitron"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{...}{additional parameters to pass to \code{ggplot2::theme()}}
+\item{...}{additional arguments to pass to \code{ggplot2::theme()}. These take
+priority over the settings of the theme.}
 }
 \value{
-a \code{ggplot2} \code{theme} element
+a \code{ggplot2} theme object, to add to a plot with \code{+}
 }
 \description{
 Terminator Inspired Theme
