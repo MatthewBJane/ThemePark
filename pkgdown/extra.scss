@@ -1,0 +1,141 @@
+// Colors from the ThemePark logo
+$pink: #ea6bb7;
+$blue: #2d8ed6;
+$rainbow: #e8b0fb, #b0c1fc, #aefafc, #b6fbae, #fdf9ae, #fddcb0, #fbb0b0, #fbaed0;
+$line: #ebe6f0;
+$tint: #faf7fc;
+
+// Navbar: plain white under a thin stripe in the colors of the logo lettering
+.navbar {
+  background: linear-gradient(to right, $rainbow) top / 100% 5px no-repeat, #fff !important;
+  border-bottom: 1px solid $line;
+  padding-top: calc(0.5rem + 5px);
+}
+.navbar-brand {
+  font-family: $headings-font-family;
+  font-size: 1.35rem;
+  color: $primary !important;
+}
+.navbar .nav-link { color: $body-color; border-radius: 0.5rem; }
+.navbar .nav-link:hover { color: $primary; }
+.navbar .active > .nav-link, .navbar .nav-link.active {
+  background: rgba($pink, 0.14) !important;
+  color: $primary !important;
+}
+
+// Text
+h1, .h1 { font-size: 2.4rem; }
+h2, .h2 { font-size: 1.65rem; margin-top: 3rem; }
+h3, .h3 { font-size: 1.25rem; }
+.page-header { border-bottom: 0; }
+.template-reference-index h3, .template-news h3 { font-size: 1.15rem; }
+code { color: $primary; background: none; }
+pre, pre code { color: $body-color; }
+pre { background: $tint; border: 1px solid $line; border-radius: $border-radius; }
+aside #toc .nav-link.active, aside .nav-pills .nav-link.active { background: rgba($pink, 0.14); color: $primary; }
+
+// Plots sit directly on the page. Themes with their own background get the
+// same rounded corners as the cards.
+main img:not(.logo) { border-radius: $border-radius; }
+pre .img img, pre .r-plt img { background: none; } // pkgdown makes these white
+
+// Home page
+// The hero has its own large title, so the standard page header is only kept
+// for screen readers.
+.template-home .page-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+// The sidebar becomes a row of links under the page.
+.template-home {
+  main { flex: 0 0 100%; max-width: 100%; }
+  aside {
+    flex: 0 0 100%;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem 2rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid $line;
+    font-size: 0.9rem;
+    h2 { font-size: 1.05rem; margin-top: 0.75rem; }
+  }
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2rem 0 1rem;
+  p { font-size: 1.25rem; }
+  .hero-title { font: 400 4.5rem/1.05 $headings-font-family; color: $primary; margin: 0 0 1.25rem; }
+}
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.hero-plots {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  img {
+    position: absolute;
+    width: 62%;
+    background: #fff;
+    border: 6px solid #fff;
+    box-shadow: 0 6px 24px rgba($body-color, 0.18);
+  }
+  img:nth-child(1) { top: 0; right: 0; transform: rotate(4deg); }
+  img:nth-child(2) { top: 24%; left: 0; transform: rotate(-4deg); }
+  img:nth-child(3) { bottom: 0; right: 4%; transform: rotate(2deg); }
+}
+.example {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  > * { min-width: 0; }
+}
+
+// Theme cards, on the home page and in the gallery
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.5rem;
+  > p { display: contents; } // Markdown wraps the cards in a paragraph
+}
+.theme-card {
+  display: block;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 0.9rem;
+  text-decoration: none;
+  img { display: block; width: 100%; border-radius: 0 !important; }
+  p { margin: 0; }
+  > code { display: block; padding: 0.75rem 1rem; }
+}
+a.theme-card { transition: transform 0.15s, box-shadow 0.15s; }
+a.theme-card:hover, a.theme-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba($body-color, 0.12);
+}
+.theme-info {
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid $line;
+  h3 { margin: 0 0 0.25rem; }
+  p { font-size: 0.9rem; }
+  code { padding: 0; font-size: 0.95rem; }
+  > :last-child { margin-bottom: 0; }
+}
+.palette { display: flex; height: 1.1rem; margin: 0.8rem 0 0.5rem; border-radius: 0.55rem; overflow: hidden; border: 1px solid $line; }
+.palette span { flex: 1; }
+.theme-info details { font-size: 0.85rem; }
+.theme-info summary { color: $secondary; cursor: pointer; }
+.theme-info ul { columns: 2; list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.theme-info li { display: flex; gap: 0.4rem; align-items: center; break-inside: avoid; }
+.dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 1px solid $line; flex: none; }
+
+.more { margin-top: 1.5rem; font-weight: 500; }
+
+@media (max-width: 767px) {
+  .hero, .example { grid-template-columns: 1fr; }
+  .hero .hero-title { font-size: 3.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.theme-card { transition: none; }
+}

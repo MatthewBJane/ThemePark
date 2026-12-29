@@ -6,10 +6,16 @@ title: "Get started with ThemePark"
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  fig.width = 7, fig.height = 4.5, dpi = 150,
+  fig.width = 7, fig.height = 4.5, dpi = 200, fig.retina = 1,
+  dev.args = list(bg = "transparent"),
   out.width = "100%"
 )
-showtext::showtext_opts(dpi = 150)
+showtext::showtext_opts(dpi = 200)
+# Themes that don't set a plot background show the page behind them
+ggplot2::theme_update(
+  plot.background = ggplot2::element_rect(fill = NA, color = NA),
+  plot.margin = ggplot2::margin(12, 14, 10, 10)
+)
 ```
 
 ## Pick a theme
