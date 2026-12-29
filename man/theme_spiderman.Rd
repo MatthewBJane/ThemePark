@@ -7,12 +7,14 @@
 theme_spiderman(spiderman_font = TRUE, ...)
 }
 \arguments{
-\item{spiderman_font}{should \code{theme_spiderman} use Google Font's IM Fell English? Default is \code{TRUE}.}
+\item{spiderman_font}{should \code{theme_spiderman} use the Google Font "Bangers"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{...}{additional parameters to pass to \code{ggplot2::theme()}}
+\item{...}{additional arguments to pass to \code{ggplot2::theme()}. These take
+priority over the settings of the theme.}
 }
 \value{
-a \code{ggplot2} \code{theme} element
+a \code{ggplot2} theme object, to add to a plot with \code{+}
 }
 \description{
 Spiderman Inspired Theme

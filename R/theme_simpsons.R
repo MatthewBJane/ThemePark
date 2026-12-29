@@ -2,7 +2,6 @@
 ## theme_simpsons
 ## 06/25/2023
 
-# COLOR: add, remove, or edit the colors to fit your scheme. Names should be
 #' Simpsons Theme Color Palette
 #'
 #' @format character vector of hex code strings
@@ -23,14 +22,14 @@ simpsons_theme_colors <- c(
 )
 
 
-# THEME: rename function and theme() arguments according to your theme design, feel free to edit this how you would like
-
 #' Simpsons Inspired Theme
 #'
-#' @param simpsons_font should `theme_simpsons` use Google Font's IM Fell English? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param simpsons_font should `theme_simpsons` use the Google Font "Rock Salt"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept simpsons
 #'
@@ -52,63 +51,17 @@ simpsons_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_simpsons()
 #'
-theme_simpsons <- function(simpsons_font = TRUE, ...){
+theme_simpsons <- function(simpsons_font = TRUE, ...) {
+  font_family <- park_font(simpsons_font, "Rock Salt", family = "simpsons")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family = ifelse(simpsons_font,"simpsons","sans") # use this line if you have a custom font
-  if (simpsons_font) {
-    initialize_font(name = "Rock Salt", family = "simpsons")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = simpsons_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = simpsons_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = simpsons_theme_colors["border"],linewidth=2),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=13,color = simpsons_theme_colors["text"]),
-    axis.ticks = element_line(color = simpsons_theme_colors["border"],linewidth=1.7),
-    legend.background = element_rect(fill = simpsons_theme_colors["panel"], color = NA),
-    strip.background = element_rect(fill = simpsons_theme_colors["lighter"], colour = simpsons_theme_colors["border"]),
-    strip.text = element_text(colour = simpsons_theme_colors["text"]),
-    ...
-  )
+  park_theme(
+    text = simpsons_theme_colors["text"],
+    panel = simpsons_theme_colors["panel"],
+    border = simpsons_theme_colors["border"],
+    family = font_family,
+    border_width = 2,
+    tick_width = 1.7,
+    strip.background = element_rect(fill = simpsons_theme_colors["lighter"], color = simpsons_theme_colors["border"]),
+    strip.text = element_text(color = simpsons_theme_colors["text"])
+  ) + ggplot2::theme(...)
 }
-
-# COLOR SCALES: Make pretty color scales
-
-# CTK: these are identical to barbie's
-# #' Simpsons Inspired Color Scales
-# #'
-# #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
-# #'
-# #' @return a `ggplot` scale object
-# #'
-# #' @rdname scale_simpsons
-# #' @export
-#' @concept simpsons
-# #'
-# #' @examples
-# #' library(ggplot2)
-# #'
-# #' ggplot(mpg) +
-# #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
-# #'   labs(title="MPG by Vehicle Type",
-# #'        caption="Source: mpg",
-# #'        x = "City Mileage",
-# #'        color ="# Cylinders") +
-# #'   scale_color_simpsons()
-# #'
-# scale_fill_simpsons <- function(...) {
-#   ggplot2::scale_fill_gradient(low = '#eeb4d7ff', high = '#bf2986ff', ...)
-# }
-#
-# #' @rdname scale_simpsons
-# #' @export
-#' @concept simpsons
-# scale_color_simpsons <- function(...) {
-#   ggplot2::scale_color_gradient(low = '#eeb4d7ff', high = '#bf2986ff', ...)
-# }

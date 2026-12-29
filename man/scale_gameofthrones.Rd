@@ -3,17 +3,20 @@
 \name{scale_fill_gameofthrones}
 \alias{scale_fill_gameofthrones}
 \alias{scale_color_gameofthrones}
+\alias{scale_colour_gameofthrones}
 \title{Game of Thrones Inspired Color Scales}
 \usage{
 scale_fill_gameofthrones(...)
 
 scale_color_gameofthrones(...)
+
+scale_colour_gameofthrones(...)
 }
 \arguments{
 \item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()}}
 }
 \value{
-a \code{ggplot} scale object
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
 Game of Thrones Inspired Color Scales
@@ -25,7 +28,7 @@ ggplot(mpg) +
   geom_point(aes(y = class, x = hwy, color = cyl)) +
   labs(title="MPG by Vehicle Type",
        caption="Source: mpg",
-       x = "City Mileage",
+       x = "Highway Mileage",
        color ="# Cylinders") +
   scale_color_gameofthrones()
 

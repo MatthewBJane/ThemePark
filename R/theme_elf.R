@@ -42,10 +42,12 @@ elf_palette <- c(
 
 #' Elf Inspired Theme
 #'
-#' @param elf_font should `theme_elf` use custom font? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param elf_font should `theme_elf` use the Google Font "Rufina"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept elf
 #'
@@ -55,7 +57,7 @@ elf_palette <- c(
 #' ggplot(data = data.frame(x = rnorm(50, 0, 1), y = rnorm(50,0,1)), aes(x = x, y = y)) +
 #'   geom_smooth(method = 'lm') +
 #'   geom_point() +
-#'   labs(title = 'elf Scatter Plot') +
+#'   labs(title = 'Elf Scatter Plot') +
 #'   theme_elf()
 #'
 #' ggplot(mpg, aes(cty)) +
@@ -70,44 +72,36 @@ elf_palette <- c(
 #'
 #'
 theme_elf <- function(elf_font = TRUE, ...) {
+  font_family <- park_font(elf_font, "Rufina", family = "elf")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family <- ifelse(elf_font, 'elf', 'sans') # use this line if you have a custom font - change elf to match the font name used
-  if (elf_font) {
-    initialize_font(name = "Rufina", family = "elf")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    plot.background = element_rect(fill = elf_theme_colors["background"]),
-    text = element_text(color = elf_theme_colors["text"], family = font_family),
-    title = element_text(size = 20),
-    line = element_line(colour = 'white'),
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    panel.background = element_rect(fill = elf_theme_colors["fill"], color = elf_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = elf_theme_colors["border"], linewidth = 1.2),
-    axis.title = element_text(size = 17),
-    axis.text = element_text(size = 13, color = elf_theme_colors["text"]),
-    axis.ticks = element_line(color = elf_theme_colors["border"], linewidth = 1),
+  park_theme(
+    text = elf_theme_colors["text"],
+    panel = elf_theme_colors["fill"],
+    border = elf_theme_colors["border"],
+    family = font_family,
+    background = elf_theme_colors["background"],
+    panel_outline = elf_theme_colors["panel"],
+    line = element_line(color = 'white'),
     legend.background = element_rect(fill = elf_theme_colors["lighter"], color = NA),
     legend.text = element_text(size = 13, color = elf_theme_colors["leg_text"]),
     legend.title = element_text(size = 13, color = elf_theme_colors["leg_text"]),
-    strip.background = element_rect(fill = elf_theme_colors["lighter"], colour = elf_theme_colors["border"]),
-    strip.text = element_text(colour = elf_theme_colors["strip_text"], size = 10),
-    ...
-  )
+    strip.background = element_rect(fill = elf_theme_colors["lighter"], color = elf_theme_colors["border"]),
+    strip.text = element_text(color = elf_theme_colors["strip_text"], size = 10)
+  ) + ggplot2::theme(...)
 }
-
-# COLOR SCALES: Make pretty color scales
 
 #' Elf Inspired Color Scales
 #'
-#' @param ... Additional arguments to pass to `ggplot2::binned_scale` for `_b`,
-#' `ggplot2::scale_[fill/color]_gradient` for `_c`, or `ggplot2::discrete_scale`
-#' for `_d`
+#' @param ... Additional arguments to pass to `ggplot2::binned_scale()` for `_b`,
+#'   `ggplot2::scale_[fill/color]_gradient()` for `_c`, or
+#'   `ggplot2::discrete_scale()` for `_d`
 #'
-#' @return a `ggplot` scale object
+#' @details
+#' Scales ending in `_b` are binned and those ending in `_c` are continuous, both
+#' for numeric variables. Scales ending in `_d` are discrete, for categorical
+#' variables, and reuse colors when there are more levels than colors.
+#'
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_elf
 #' @export
@@ -140,21 +134,13 @@ scale_fill_elf_c <- function(...) {
 #' @rdname scale_elf
 #' @export
 scale_color_elf_b <- function(...) {
-  if (!requireNamespace('scales', quietly = TRUE)) {
-    stop('This function requires the `scales` R package.')
-  }
-  ramp <- scales::colour_ramp(c(elf_theme_colors["light"], elf_theme_colors["dark"]))
-  ggplot2::binned_scale('color', 'elf', palette = ramp, ...)
+  park_binned_scale("color", low = elf_theme_colors["light"], high = elf_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_elf
 #' @export
 scale_fill_elf_b <- function(...) {
-  if (!requireNamespace('scales', quietly = TRUE)) {
-    stop('This function requires the `scales` R package.')
-  }
-  ramp <- scales::colour_ramp(c(elf_theme_colors["light"], elf_theme_colors["dark"]))
-  ggplot2::binned_scale('fill', 'elf', palette = ramp, ...)
+  park_binned_scale("fill", low = elf_theme_colors["light"], high = elf_theme_colors["dark"], ...)
 }
 
 

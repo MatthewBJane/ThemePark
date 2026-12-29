@@ -26,10 +26,12 @@ starwars_theme_colors <- c(
 
 #' Star Wars Inspired Theme
 #'
-#' @param starwars_font should `theme_starwars` use Google Font's IM Fell English? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param starwars_font should `theme_starwars` use the Google Font "Russo One"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept starwars
 #'
@@ -51,38 +53,27 @@ starwars_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_starwars()
 #'
-theme_starwars <- function(starwars_font=TRUE, ...){
+theme_starwars <- function(starwars_font = TRUE, ...) {
+  font_family <- park_font(starwars_font, "Russo One", family = "starwars")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family <- ifelse(starwars_font,"starwars", "sans") # use this line if you have a custom font
-  if (starwars_font) {
-    initialize_font(name = "Russo One", family = "starwars")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-        panel.grid.minor = element_blank(),
-        panel.grid.major = element_blank(),
-        text = element_text(color = starwars_theme_colors["goldtext"], family = font_family),
-        title = element_text(size=20),
-        panel.background = element_rect(fill = starwars_theme_colors["panel"]),
-        panel.border = element_rect(fill = NA, color = starwars_theme_colors["border"],linewidth=1.4),
-        axis.title = element_text(size=17),
-        axis.text = element_text(size=15,color = starwars_theme_colors["goldtext"]),
-        axis.ticks = element_line(color = starwars_theme_colors["border"],linewidth=1),
-        legend.background = element_rect(fill = starwars_theme_colors["panel"], color = NA),
-         plot.background = element_rect(fill = starwars_theme_colors["panel"]),
-        strip.background = element_rect(fill = starwars_theme_colors["darktext"], colour = starwars_theme_colors["border"]),
-        strip.text = element_text(colour = starwars_theme_colors["text"]),
-        ...
-       )
+  park_theme(
+    text = starwars_theme_colors["goldtext"],
+    panel = starwars_theme_colors["panel"],
+    border = starwars_theme_colors["border"],
+    family = font_family,
+    background = starwars_theme_colors["panel"],
+    axis_text_size = 15,
+    border_width = 1.4,
+    strip.background = element_rect(fill = starwars_theme_colors["darktext"], color = starwars_theme_colors["border"]),
+    strip.text = element_text(color = starwars_theme_colors["text"])
+  ) + ggplot2::theme(...)
 }
 
 #' Star Wars Inspired Color Scales
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_starwars
 #' @export
@@ -95,7 +86,7 @@ theme_starwars <- function(starwars_font=TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_starwars()+
 #'   theme_starwars(starwars_font = TRUE)
@@ -110,3 +101,7 @@ scale_fill_starwars <- function(...) {
 scale_color_starwars <- function(...) {
   ggplot2::scale_color_gradient(low = starwars_theme_colors["light"], high = starwars_theme_colors["dark"], ...)
 }
+
+#' @rdname scale_starwars
+#' @export
+scale_colour_starwars <- scale_color_starwars

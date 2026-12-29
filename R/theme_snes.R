@@ -23,7 +23,6 @@ snes_theme_colors <- c(
   dark       = '#8C78C7'
 )
 
-# DISCRETE PALETTE COLORS: Please update to some colors that work with your theme
 #' Super Nintendo Inspired Color Palette
 #'
 #' @format character vector of hex code strings
@@ -42,10 +41,12 @@ snes_palette <- c(
 
 #' Super Nintendo Inspired Theme
 #'
-#' @param snes_font should `theme_snes` use custom font? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param snes_font should `theme_snes` use the Google Font "League Gothic"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept snes
 #'
@@ -55,7 +56,7 @@ snes_palette <- c(
 #' ggplot(data = data.frame(x = rnorm(50, 0, 1), y = rnorm(50,0,1)), aes(x = x, y = y)) +
 #'   geom_smooth(method = 'lm') +
 #'   geom_point() +
-#'   labs(title = 'snes Scatter Plot') +
+#'   labs(title = 'SNES Scatter Plot') +
 #'   theme_snes()
 #'
 #' ggplot(mpg, aes(cty)) +
@@ -70,44 +71,39 @@ snes_palette <- c(
 #'
 #'
 theme_snes <- function(snes_font = TRUE, ...) {
+  font_family <- park_font(snes_font, "League Gothic", family = "snes")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family <- ifelse(snes_font, 'snes', 'sans') # use this line if you have a custom font - change snes to match the font name used
-  if (snes_font) {
-    initialize_font(name = "League Gothic", family = "snes")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    plot.background = element_rect(fill = snes_theme_colors["background"]),
-    text = element_text(color = snes_theme_colors["text"], family = font_family),
-    title = element_text(size = 20),
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    panel.background = element_rect(fill = snes_theme_colors["panel"], color = snes_theme_colors["medium"]),
-    panel.border = element_rect(fill = NA, color = snes_theme_colors["border"], linewidth = 1.2),
-    axis.title = element_text(size = 22),
-    axis.text = element_text(size = 18, color = snes_theme_colors["text"]),
-    axis.ticks = element_line(color = snes_theme_colors["border"], linewidth = 1),
-    legend.background = element_rect(fill = snes_theme_colors["panel"], color = NA),
+  park_theme(
+    text = snes_theme_colors["text"],
+    panel = snes_theme_colors["panel"],
+    border = snes_theme_colors["border"],
+    family = font_family,
+    background = snes_theme_colors["background"],
+    panel_outline = snes_theme_colors["medium"],
+    axis_title_size = 22,
+    axis_text_size = 18,
     legend.text = element_text(size = 16, color = snes_theme_colors["text"]),
-    strip.background = element_rect(fill = snes_theme_colors["lighter"], colour = snes_theme_colors["border"]),
-    strip.text = element_text(colour = snes_theme_colors["strip_text"], size = 14)
-  )
+    strip.background = element_rect(fill = snes_theme_colors["lighter"], color = snes_theme_colors["border"]),
+    strip.text = element_text(color = snes_theme_colors["strip_text"], size = 14)
+  ) + ggplot2::theme(...)
 }
-
-# COLOR SCALES: Make pretty color scales
 
 #' Super Nintendo Inspired Color Scales
 #'
-#' @param ... Additional arguments to pass to `ggplot2::binned_scale` for `_b`,
-#' `ggplot2::scale_[fill/color]_gradient` for `_c`, or `ggplot2::discrete_scale`
-#' for `_d`
+#' @param ... Additional arguments to pass to `ggplot2::binned_scale()` for `_b`,
+#'   `ggplot2::scale_[fill/color]_gradient()` for `_c`, or
+#'   `ggplot2::discrete_scale()` for `_d`
 #'
-#' @return a `ggplot` scale object
+#' @details
+#' Scales ending in `_b` are binned and those ending in `_c` are continuous, both
+#' for numeric variables. Scales ending in `_d` are discrete, for categorical
+#' variables, and reuse colors when there are more levels than colors.
+#'
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 #'
 #' @examples
 #' library(ggplot2)
@@ -136,32 +132,28 @@ scale_color_snes_c <- function(...) {
 
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 scale_fill_snes_c <- function(...) {
   ggplot2::scale_fill_gradient(..., low = snes_theme_colors["light"], high = snes_theme_colors["dark"])
 }
 
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 scale_color_snes_b <- function(...) {
-  if (!requireNamespace('scales', quietly = TRUE)) {
-    stop('This function requires the `scales` R package.')
-  }
-  ramp <- scales::colour_ramp(c(snes_theme_colors["light"], snes_theme_colors["dark"]))
-  ggplot2::binned_scale('color', 'snes', palette = ramp, ...)
+  park_binned_scale("color", low = snes_theme_colors["light"], high = snes_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 scale_fill_snes_b <- function(...) {
-  if (!requireNamespace('scales', quietly = TRUE)) {
-    stop('This function requires the `scales` R package.')
-  }
-  ramp <- scales::colour_ramp(c(snes_theme_colors["light"], snes_theme_colors["dark"]))
-  ggplot2::binned_scale('fill', 'snes', palette = ramp, ...)
+  park_binned_scale("fill", low = snes_theme_colors["light"], high = snes_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 scale_color_snes_d <- function(...) {
   ggplot2::discrete_scale(aesthetics = 'color',
                           palette = rot_pal(snes_palette), ...)
@@ -169,6 +161,7 @@ scale_color_snes_d <- function(...) {
 
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 scale_fill_snes_d <- function(...) {
   ggplot2::discrete_scale(aesthetics = 'fill', ...,
                           palette = rot_pal(snes_palette))
@@ -176,12 +169,15 @@ scale_fill_snes_d <- function(...) {
 
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 scale_colour_snes_d <- scale_color_snes_d
 
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 scale_colour_snes_c <- scale_color_snes_c
 
 #' @rdname scale_snes
 #' @export
+#' @concept snes
 scale_colour_snes_b <- scale_color_snes_b

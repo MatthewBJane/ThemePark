@@ -11,22 +11,94 @@ rot_pal <- function(pal) {
   }
 }
 
-#' @inheritParams sysfonts::font_add_google
-#' @param ... additional arguments to pass to `sysfonts::font_add_google`
-#' we don't want an R documentation file in `man/` for this, as it's internal
-#' @noRd
-initialize_font <- function(name, family = name, local=NULL, ...) {
-  if (missing(name)) stop('`name` must be specified.')
-  curr_families <- sysfonts::font_families()
-  if (!family %in% curr_families) {
-    if (is.null(local))  {
-      sysfonts::font_add_google(name = name, family = family, ...)
-    }  else  {
-      sysfonts::font_add(family = family, paste0(path.package("ThemePark"), "/fonts/", local))
-    }
-  } else {
-    invisible(curr_families)
+# binned color scale running from `low` to `high`
+# `aesthetics` is "color" or "fill"
+park_binned_scale <- function(aesthetics, low, high, ...) {
+  if (!requireNamespace("scales", quietly = TRUE)) {
+    stop("This function requires the `scales` R package.", call. = FALSE)
   }
+  ggplot2::binned_scale(aesthetics, palette = scales::colour_ramp(c(low, high)), ...)
+}
+
+#' Load a theme's font and get the font family to use
+#'
+#' Fonts come from Google Fonts, or from `inst/fonts/` when `local` is given.
+#' If the font can't be loaded, for example with no internet connection, this
+#' warns and falls back to "sans", so that the plot can still be drawn.
+#'
+#' @param use_font the theme's `XXXX_font` argument
+#' @param name name of the font on Google Fonts
+#' @param family family name to register the font under
+#' @param local file name of a font in `inst/fonts/`
+#'
+#' @return the font family, as a string
+#' @noRd
+park_font <- function(use_font, name, family = name, local = NULL) {
+  if (!use_font) {
+    return("sans")
+  }
+  if (family %in% sysfonts::font_families()) {
+    return(family)
+  }
+  tryCatch(
+    {
+      if (is.null(local)) {
+        sysfonts::font_add_google(name = name, family = family)
+      } else {
+        sysfonts::font_add(family, system.file("fonts", local, package = "ThemePark"))
+      }
+      family
+    },
+    error = function(e) {
+      warning(
+        "Could not load the font '", name, "', so the default sans font is used instead. ",
+        "Fonts from Google Fonts need an internet connection.\n",
+        "Reason: ", conditionMessage(e),
+        call. = FALSE
+      )
+      "sans"
+    }
+  )
+}
+
+#' The parts that all themes share
+#'
+#' Themes add their own elements through `...`. Add the user's own arguments
+#' with `+ ggplot2::theme(...)` afterwards, so that they can override anything
+#' set here.
+#'
+#' @param text,panel,border colors of the text, the panel and legend background,
+#'   and the panel border and axis ticks
+#' @param family font family from `park_font()`
+#' @param ... more elements for `ggplot2::theme()`
+#' @param background plot background color, or `NULL` to leave it unset
+#' @param panel_outline outline color of the panel background, or `NULL`
+#' @param axis_text axis text color, or `NULL` to leave it unset
+#' @param title_size,axis_title_size,axis_text_size,text_size text sizes
+#' @param border_width,tick_width line widths of the panel border and axis ticks
+#'
+#' @return a `ggplot2` `theme` object
+#' @noRd
+park_theme <- function(text, panel, border, family, ...,
+                       background = NULL, panel_outline = NULL, axis_text = text,
+                       title_size = 20, axis_title_size = 17, axis_text_size = 13,
+                       text_size = NULL, border_width = 1.2, tick_width = 1) {
+  base <- ggplot2::theme(
+    text = element_text(color = text, family = family, size = text_size),
+    title = element_text(size = title_size),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_blank(),
+    panel.background = element_rect(fill = panel, color = panel_outline),
+    panel.border = element_rect(fill = NA, color = border, linewidth = border_width),
+    axis.title = element_text(size = axis_title_size),
+    axis.text = element_text(size = axis_text_size, color = axis_text),
+    axis.ticks = element_line(color = border, linewidth = tick_width),
+    legend.background = element_rect(fill = panel, color = NA)
+  )
+  if (!is.null(background)) {
+    base <- base + ggplot2::theme(plot.background = element_rect(fill = background))
+  }
+  base + ggplot2::theme(...)
 }
 
 #' (Internal) Add a new theme to `theme_park`
@@ -56,37 +128,45 @@ new_theme_park_theme <- function(theme_name, inspiration_name, your_name,
 
 #' Index of themes in ThemePark
 #'
-#' @format data.frame of themes with creator
+#' @format A data frame with one row per theme and two columns:
+#' \describe{
+#'   \item{`theme`}{name of the theme, the `XXXX` part of `theme_XXXX()`}
+#'   \item{`creator`}{who created the theme}
+#' }
 #' @export
 #'
 #' @examples
 #' themepark_themes
 #'
-themepark_themes <- as.data.frame(t(data.frame(
-	c("barbie", "Matthew B. Jan\u00E9"),
-	c("oppenheimer", "Matthew B. Jan\u00E9 & Toki Liam"),
-	c("starwars", "Matthew B. Jan\u00E9"),
-	c("zelda", "Alex Slavenko"),
-	c("terminator", "Alex Slavenko"),
-	c("spiderman", "Velu P.K. Immonen"),
-	c("avatar", "Velu P.K. Immonen"),
-	c("gryffindor", "Begum Ozemek"),
-	c("hufflepuff", "Begum Ozemek"),
-	c("ravenclaw", "Begum Ozemek"),
-	c("slytherin", "Begum Ozemek"),
-	c("futurama", "Tylor J. Harlow"),
-	c("simpsons", "Tylor J. Harlow"),
-	c("lordoftherings", "Ethan Milne"),
-	c("gameofthrones", "Brennan Antone"),
-	c("godfather", "Francisco Garre-Frutos"),
-	c("nemo", "Christopher T. Kenny"),
-	c("friends", "Alexis van STRAATEN"),
-	c("alien", "Luke Pilling"),
-	c("grand_budapest","Katya Kustova"),
-	c("asteroid_city","Katya Kustova"),
-	c("french_dispatch","Katya Kustova"),
-	c("moonrise_kingdom","Katya Kustova"),
-	c("elf", "Christopher T. Kenny")
-)))
-colnames(themepark_themes) = c("theme","creator")
-rownames(themepark_themes) = 1:nrow(themepark_themes)
+themepark_themes <- as.data.frame(matrix(
+  c(
+    "barbie", "Matthew B. Jan\u00E9",
+    "oppenheimer", "Matthew B. Jan\u00E9 & Toki Liam",
+    "starwars", "Matthew B. Jan\u00E9",
+    "zelda", "Alex Slavenko",
+    "terminator", "Alex Slavenko",
+    "spiderman", "Velu P.K. Immonen",
+    "avatar", "Velu P.K. Immonen",
+    "gryffindor", "Begum Ozemek",
+    "hufflepuff", "Begum Ozemek",
+    "ravenclaw", "Begum Ozemek",
+    "slytherin", "Begum Ozemek",
+    "futurama", "Tylor J. Harlow",
+    "simpsons", "Tylor J. Harlow",
+    "lordoftherings", "Ethan Milne",
+    "gameofthrones", "Brennan Antone",
+    "godfather", "Francisco Garre-Frutos",
+    "nemo", "Christopher T. Kenny",
+    "friends", "Alexis van STRAATEN",
+    "alien", "Luke Pilling",
+    "grand_budapest", "Katya Kustova",
+    "asteroid_city", "Katya Kustova",
+    "french_dispatch", "Katya Kustova",
+    "moonrise_kingdom", "Katya Kustova",
+    "elf", "Christopher T. Kenny",
+    "snes", "Christopher T. Kenny",
+    "dune", "Luke Pilling",
+    "ttpd", "Ashley E. Mullan"
+  ),
+  ncol = 2, byrow = TRUE, dimnames = list(NULL, c("theme", "creator"))
+))

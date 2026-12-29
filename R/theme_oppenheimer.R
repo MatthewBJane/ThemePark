@@ -1,5 +1,5 @@
 ## Matthew B Jané
-## theme_barbie
+## theme_oppenheimer
 ## 07/24/2023
 
 #' Oppenheimer Theme Color Palette
@@ -27,10 +27,12 @@ oppenheimer_theme_colors <- c(
 
 #' Oppenheimer Inspired Theme
 #'
-#' @param oppenheimer_font should `theme_oppenheimer` use Google Font's IM Fell English? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param oppenheimer_font should `theme_oppenheimer` use the Google Font "IM Fell English"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept oppenheimer
 #'
@@ -52,30 +54,19 @@ oppenheimer_theme_colors <- c(
 #'        fill="# Cylinders") +
 #'   theme_oppenheimer()
 #'
-theme_oppenheimer <- function(oppenheimer_font=TRUE, ...){
+theme_oppenheimer <- function(oppenheimer_font = TRUE, ...) {
+  font_family <- park_font(oppenheimer_font, "IM Fell English", family = "Oppenheimer")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family <- ifelse(oppenheimer_font,"Oppenheimer", "sans") # use this line if you have a custom font
-  if (oppenheimer_font) {
-    initialize_font(name = "IM Fell English", family = "Oppenheimer")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    text = element_text(color = oppenheimer_theme_colors["text"], family = font_family),
-    title = element_text(size=20),
-    panel.background = element_rect(fill = oppenheimer_theme_colors["panel"]),
-    panel.border = element_rect(fill = NA, color = oppenheimer_theme_colors["border"],linewidth=1.4),
-    axis.title = element_text(size=17),
-    axis.text = element_text(size=15,color = oppenheimer_theme_colors["text"]),
-    axis.ticks = element_line(color = oppenheimer_theme_colors["border"],linewidth=1),
-    legend.background = element_rect(fill = oppenheimer_theme_colors["panel"], color = NA),
-    strip.background = element_rect(fill = oppenheimer_theme_colors["light"], colour = oppenheimer_theme_colors["light"]),
-    strip.text = element_text(colour = oppenheimer_theme_colors["text"]),
-    ...
-  )
+  park_theme(
+    text = oppenheimer_theme_colors["text"],
+    panel = oppenheimer_theme_colors["panel"],
+    border = oppenheimer_theme_colors["border"],
+    family = font_family,
+    axis_text_size = 15,
+    border_width = 1.4,
+    strip.background = element_rect(fill = oppenheimer_theme_colors["light"], color = oppenheimer_theme_colors["light"]),
+    strip.text = element_text(color = oppenheimer_theme_colors["text"])
+  ) + ggplot2::theme(...)
 }
 
 
@@ -83,7 +74,7 @@ theme_oppenheimer <- function(oppenheimer_font=TRUE, ...){
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`
 #'
-#' @return a `ggplot` scale object
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_oppenheimer
 #' @export
@@ -96,7 +87,7 @@ theme_oppenheimer <- function(oppenheimer_font=TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
 #'   scale_color_oppenheimer_flame()
 #'
@@ -104,9 +95,9 @@ theme_oppenheimer <- function(oppenheimer_font=TRUE, ...){
 #'   geom_point(aes(y = class, x = hwy, color = cyl)) +
 #'   labs(title="MPG by Vehicle Type",
 #'        caption="Source: mpg",
-#'        x = "City Mileage",
+#'        x = "Highway Mileage",
 #'        color ="# Cylinders") +
-#'   scale_color_oppenheimer_flame()
+#'   scale_color_oppenheimer_smoke()
 #'
 scale_fill_oppenheimer_smoke <- function(...) {
   ggplot2::scale_fill_gradient(low = oppenheimer_theme_colors["coolflame"], high = oppenheimer_theme_colors["hotflame"], ...)
@@ -132,3 +123,11 @@ scale_fill_oppenheimer_flame  <- function(...) {
 scale_color_oppenheimer_flame <- function(...) {
   ggplot2::scale_color_gradient(low = oppenheimer_theme_colors["light"], high = oppenheimer_theme_colors["dark"], ...)
 }
+
+#' @rdname scale_oppenheimer
+#' @export
+scale_colour_oppenheimer_smoke <- scale_color_oppenheimer_smoke
+
+#' @rdname scale_oppenheimer
+#' @export
+scale_colour_oppenheimer_flame <- scale_color_oppenheimer_flame

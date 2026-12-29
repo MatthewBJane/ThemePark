@@ -5,6 +5,8 @@
 \alias{scale_color_oppenheimer_smoke}
 \alias{scale_fill_oppenheimer_flame}
 \alias{scale_color_oppenheimer_flame}
+\alias{scale_colour_oppenheimer_smoke}
+\alias{scale_colour_oppenheimer_flame}
 \title{Oppenheimer Inspired Color Scales}
 \usage{
 scale_fill_oppenheimer_smoke(...)
@@ -14,12 +16,16 @@ scale_color_oppenheimer_smoke(...)
 scale_fill_oppenheimer_flame(...)
 
 scale_color_oppenheimer_flame(...)
+
+scale_colour_oppenheimer_smoke(...)
+
+scale_colour_oppenheimer_flame(...)
 }
 \arguments{
 \item{...}{Additional arguments to pass to \verb{ggplot2::scale_[fill/color]_gradient()}}
 }
 \value{
-a \code{ggplot} scale object
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
 Oppenheimer Inspired Color Scales
@@ -31,7 +37,7 @@ ggplot(mpg) +
   geom_point(aes(y = class, x = hwy, color = cyl)) +
   labs(title="MPG by Vehicle Type",
        caption="Source: mpg",
-       x = "City Mileage",
+       x = "Highway Mileage",
        color ="# Cylinders") +
   scale_color_oppenheimer_flame()
 
@@ -39,9 +45,9 @@ ggplot(mpg) +
   geom_point(aes(y = class, x = hwy, color = cyl)) +
   labs(title="MPG by Vehicle Type",
        caption="Source: mpg",
-       x = "City Mileage",
+       x = "Highway Mileage",
        color ="# Cylinders") +
-  scale_color_oppenheimer_flame()
+  scale_color_oppenheimer_smoke()
 
 }
 \concept{oppenheimer}

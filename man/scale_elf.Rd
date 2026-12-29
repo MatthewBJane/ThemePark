@@ -31,15 +31,20 @@ scale_colour_elf_c(...)
 scale_colour_elf_b(...)
 }
 \arguments{
-\item{...}{Additional arguments to pass to \code{ggplot2::binned_scale} for \verb{_b},
-\verb{ggplot2::scale_[fill/color]_gradient} for \verb{_c}, or \code{ggplot2::discrete_scale}
-for \verb{_d}}
+\item{...}{Additional arguments to pass to \code{ggplot2::binned_scale()} for \verb{_b},
+\verb{ggplot2::scale_[fill/color]_gradient()} for \verb{_c}, or
+\code{ggplot2::discrete_scale()} for \verb{_d}}
 }
 \value{
-a \code{ggplot} scale object
+a \code{ggplot2} scale object, to add to a plot with \code{+}
 }
 \description{
 Elf Inspired Color Scales
+}
+\details{
+Scales ending in \verb{_b} are binned and those ending in \verb{_c} are continuous, both
+for numeric variables. Scales ending in \verb{_d} are discrete, for categorical
+variables, and reuse colors when there are more levels than colors.
 }
 \examples{
 library(ggplot2)

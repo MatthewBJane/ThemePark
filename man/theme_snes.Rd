@@ -7,12 +7,14 @@
 theme_snes(snes_font = TRUE, ...)
 }
 \arguments{
-\item{snes_font}{should \code{theme_snes} use custom font? Default is \code{TRUE}.}
+\item{snes_font}{should \code{theme_snes} use the Google Font "League Gothic"? Default is \code{TRUE}.
+If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{...}{additional parameters to pass to \code{ggplot2::theme()}}
+\item{...}{additional arguments to pass to \code{ggplot2::theme()}. These take
+priority over the settings of the theme.}
 }
 \value{
-a \code{ggplot2} \code{theme} element
+a \code{ggplot2} theme object, to add to a plot with \code{+}
 }
 \description{
 Super Nintendo Inspired Theme
@@ -23,7 +25,7 @@ library(ggplot2)
 ggplot(data = data.frame(x = rnorm(50, 0, 1), y = rnorm(50,0,1)), aes(x = x, y = y)) +
   geom_smooth(method = 'lm') +
   geom_point() +
-  labs(title = 'snes Scatter Plot') +
+  labs(title = 'SNES Scatter Plot') +
   theme_snes()
 
 ggplot(mpg, aes(cty)) +

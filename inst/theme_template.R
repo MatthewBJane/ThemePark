@@ -5,7 +5,7 @@
 ## Date Created
 
 
-# COLOR: add, remove, or edit the colors to fit your scheme (hex code preferred, but you can use any type). Names should be
+# COLOR: add, remove, or edit the colors to fit your scheme (hex code preferred, but you can use any type). Keep the names
 #' XXXX Inspired Theme Color Palette
 #'
 #' @format character vector of hex code strings
@@ -44,10 +44,12 @@ XXXX_palette <- c(
 
 #' XXXX Inspired Theme
 #'
-#' @param XXXX_font should `theme_XXXX` use custom font? Default is `TRUE`.
-#' @param ... additional parameters to pass to `ggplot2::theme()`
+#' @param XXXX_font should `theme_XXXX` use the Google Font "GOOGLE FONT NAME"? Default is `TRUE`.
+#'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
+#' @param ... additional arguments to pass to `ggplot2::theme()`. These take
+#'   priority over the settings of the theme.
 #'
-#' @return a `ggplot2` `theme` element
+#' @return a `ggplot2` theme object, to add to a plot with `+`
 #' @export
 #' @concept XXXX
 #'
@@ -72,43 +74,38 @@ XXXX_palette <- c(
 #'
 #'
 theme_XXXX <- function(XXXX_font = TRUE, ...) {
+  font_family <- park_font(XXXX_font, "GOOGLE FONT NAME", family = "XXXX")
 
-  # CUSTOM FONT: add a custom font from google fonts
-  font_family <- ifelse(XXXX_font, 'XXXX', 'sans') # use this line if you have a custom font - change XXXX to match the font name used
-  if (XXXX_font) {
-    initialize_font(name = "GOOGLE FONT NAME", family = "XXXX")
-  }
-
-  # CUSTOM THEME:
-  ggplot2::theme(
-    plot.background = element_rect(fill = XXXX_theme_colors["background"]),
-    text = element_text(color = XXXX_theme_colors["text"], family = font_family),
-    title = element_text(size = 20),
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_blank(),
-    panel.background = element_rect(fill = XXXX_theme_colors["panel"], color = XXXX_theme_colors["medium"]),
-    panel.border = element_rect(fill = NA, color = XXXX_theme_colors["border"], linewidth = 1.2),
-    axis.title = element_text(size = 17),
-    axis.text = element_text(size = 13, color = XXXX_theme_colors["text"]),
-    axis.ticks = element_line(color = XXXX_theme_colors["border"], linewidth = 1),
-    legend.background = element_rect(fill = XXXX_theme_colors["panel"], color = NA),
-    strip.background = element_rect(fill = XXXX_theme_colors["lighter"], colour = XXXX_theme_colors["border"]),
-    strip.text = element_text(colour = XXXX_theme_colors["strip_text"], size = 10)
-  )
+  park_theme(
+    text = XXXX_theme_colors["text"],
+    panel = XXXX_theme_colors["panel"],
+    border = XXXX_theme_colors["border"],
+    family = font_family,
+    background = XXXX_theme_colors["background"],
+    panel_outline = XXXX_theme_colors["medium"],
+    strip.background = element_rect(fill = XXXX_theme_colors["lighter"], color = XXXX_theme_colors["border"]),
+    strip.text = element_text(color = XXXX_theme_colors["strip_text"], size = 10)
+  ) + ggplot2::theme(...)
 }
 
 # COLOR SCALES: Make pretty color scales
 
 #' XXXX Inspired Color Scales
 #'
-#' @param ... Additional arguments to pass to `ggplot2::binned_scale` for `_b`,
-#' `ggplot2::scale_[fill/color]_gradient` for `_c`, or `ggplot2::discrete_scale`
-#' for `_d`
+#' @param ... Additional arguments to pass to `ggplot2::binned_scale()` for `_b`,
+#'   `ggplot2::scale_[fill/color]_gradient()` for `_c`, or
+#'   `ggplot2::discrete_scale()` for `_d`
 #'
-#' @return a `ggplot` scale object
+#' @details
+#' Scales ending in `_b` are binned and those ending in `_c` are continuous, both
+#' for numeric variables. Scales ending in `_d` are discrete, for categorical
+#' variables, and reuse colors when there are more levels than colors.
+#'
+#' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 #'
 #' @examples
 #' library(ggplot2)
@@ -130,31 +127,27 @@ scale_color_XXXX_c <- function(...) {
 
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 scale_fill_XXXX_c <- function(...) {
   ggplot2::scale_fill_gradient(..., low = XXXX_theme_colors["light"], high = XXXX_theme_colors["dark"])
 }
 
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 scale_color_XXXX_b <- function(...) {
-  if (!requireNamespace('scales', quietly = TRUE)) {
-    stop('This function requires the `scales` R package.')
-  }
-  ramp <- scales::colour_ramp(c(XXXX_theme_colors["light"], XXXX_theme_colors["dark"]))
-  ggplot2::binned_scale('color', 'XXXX', palette = ramp, ...)
+  park_binned_scale("color", low = XXXX_theme_colors["light"], high = XXXX_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 scale_fill_XXXX_b <- function(...) {
-  if (!requireNamespace('scales', quietly = TRUE)) {
-    stop('This function requires the `scales` R package.')
-  }
-  ramp <- scales::colour_ramp(c(XXXX_theme_colors["light"], XXXX_theme_colors["dark"]))
-  ggplot2::binned_scale('fill', 'XXXX', palette = ramp, ...)
+  park_binned_scale("fill", low = XXXX_theme_colors["light"], high = XXXX_theme_colors["dark"], ...)
 }
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 scale_color_XXXX_d <- function(...) {
   ggplot2::discrete_scale(aesthetics = 'color',
                           palette = rot_pal(XXXX_palette), ...)
@@ -162,6 +155,7 @@ scale_color_XXXX_d <- function(...) {
 
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 scale_fill_XXXX_d <- function(...) {
   ggplot2::discrete_scale(aesthetics = 'fill', ...,
                           palette = rot_pal(XXXX_palette))
@@ -169,12 +163,15 @@ scale_fill_XXXX_d <- function(...) {
 
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 scale_colour_XXXX_d <- scale_color_XXXX_d
 
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 scale_colour_XXXX_c <- scale_color_XXXX_c
 
 #' @rdname scale_XXXX
 #' @export
+#' @concept XXXX
 scale_colour_XXXX_b <- scale_color_XXXX_b
