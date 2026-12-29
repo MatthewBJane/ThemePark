@@ -56,6 +56,9 @@ theme_avatar <- function(avatar_font = TRUE, ...) {
     panel = avatar_theme_colors["dark"],
     border = avatar_theme_colors["border"],
     family = font_family,
+    # the text color is too dark for the legend background
+    legend.text = element_text(color = avatar_theme_colors["point"]),
+    legend.title = element_text(color = avatar_theme_colors["point"]),
     strip.background = element_rect(fill = avatar_theme_colors["point"], color = avatar_theme_colors["border"]),
     strip.text = element_text(color = avatar_theme_colors["border"])
   ) + ggplot2::theme(...)
