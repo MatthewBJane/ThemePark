@@ -2,7 +2,7 @@ Package: ThemePark
 Title: Themes for 'ggplot2' from Popular Culture
 Version: 0.0.1
 Authors@R: c(
-    person("Matthew B.", "Jané", , "matthew.jane@uconn.edu", role = c("aut", "cre", "cph")),
+    person("Matthew B.", "Jané", , "matthewbjane@gmail.com", role = c("aut", "cre", "cph")),
     person("Luke C.", "Pilling", email = "L.Pilling@exeter.ac.uk", role = c("aut"),
         comment = c(ORCID = "0000-0002-3332-8454")),
     person("Christopher T.", "Kenny", email = "christopherkenny@fas.harvard.edu", 

@@ -4,7 +4,7 @@ bibentry(
   bibtype = "Manual",
   title = "{ThemePark}: Themes for ggplot2 from Popular Culture",
   author  = c(
-        person("Matthew B.", "Jané", email = "matthew.jane@uconn.edu", role = c("aut", "cre")),
+        person("Matthew B.", "Jané", email = "matthewbjane@gmail.com", role = c("aut", "cre")),
         person("Luke C.", "Pilling", email = "L.Pilling@exeter.ac.uk", role = c("aut")),
         person("Christopher T.", "Kenny", email = "christopherkenny@fas.harvard.edu", role = c("aut"))
         ),
