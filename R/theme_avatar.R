@@ -83,14 +83,14 @@ theme_avatar <- function(avatar_font = TRUE, ...) {
 #'   scale_color_avatar()
 #'
 scale_fill_avatar <- function(...) {
-  ggplot2::scale_fill_gradient(low = avatar_theme_colors["medium"], high = avatar_theme_colors["dark"], ...)
+  park_gradient("fill", avatar_theme_colors["medium"], avatar_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_avatar
 #' @export
 #' @concept avatar
 scale_color_avatar <- function(...) {
-  ggplot2::scale_color_gradient(low = avatar_theme_colors["medium"], high = avatar_theme_colors["dark"], ...)
+  park_gradient("color", avatar_theme_colors["medium"], avatar_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_avatar

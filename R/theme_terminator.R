@@ -92,14 +92,14 @@ theme_terminator <- function(terminator_font = TRUE, ...) {
 #'   theme_terminator(terminator_font = TRUE)
 #'
 scale_fill_terminator <- function(...) {
-  ggplot2::scale_fill_gradient(low = terminator_theme_colors["lighter"], high = terminator_theme_colors["dark"], ...)
+  park_gradient("fill", terminator_theme_colors["lighter"], terminator_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_terminator
 #' @export
 #' @concept terminator
 scale_color_terminator <- function(...) {
-  ggplot2::scale_color_gradient(low = terminator_theme_colors["lighter"], high = terminator_theme_colors["dark"], ...)
+  park_gradient("color", terminator_theme_colors["lighter"], terminator_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_terminator

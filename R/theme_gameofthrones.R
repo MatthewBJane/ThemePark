@@ -86,14 +86,14 @@ theme_gameofthrones <- function(gameofthrones_font = TRUE, ...) {
 #'   scale_color_gameofthrones()
 #'
 scale_fill_gameofthrones <- function(...) {
-  ggplot2::scale_fill_gradient(low = gameofthrones_theme_colors["lighter"], high = gameofthrones_theme_colors["dark"], ...)
+  park_gradient("fill", gameofthrones_theme_colors["lighter"], gameofthrones_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_gameofthrones
 #' @export
 #' @concept gameofthrones
 scale_color_gameofthrones <- function(...) {
-  ggplot2::scale_color_gradient(low = gameofthrones_theme_colors["lighter"], high = gameofthrones_theme_colors["dark"], ...)
+  park_gradient("color", gameofthrones_theme_colors["lighter"], gameofthrones_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_gameofthrones

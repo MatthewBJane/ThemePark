@@ -91,14 +91,14 @@ theme_alien <- function(alien_font = TRUE, ...) {
 #'   facet_grid(. ~ class)
 #'
 scale_fill_alien <- function(...) {
-  ggplot2::scale_fill_gradient(low = alien_theme_colors["dark"], high = alien_theme_colors["lighter"], ...)
+  park_gradient("fill", alien_theme_colors["dark"], alien_theme_colors["lighter"], ...)
 }
 
 #' @rdname scale_alien
 #' @export
 #' @concept alien
 scale_color_alien <- function(...) {
-  ggplot2::scale_color_gradient(low = alien_theme_colors["dark"], high = alien_theme_colors["lighter"], ...)
+  park_gradient("color", alien_theme_colors["dark"], alien_theme_colors["lighter"], ...)
 }
 
 #' @rdname scale_alien

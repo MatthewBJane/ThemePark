@@ -122,40 +122,38 @@ theme_elf <- function(elf_font = TRUE, ...) {
 #'   scale_fill_elf_d()
 #'
 scale_color_elf_c <- function(...) {
-  ggplot2::scale_color_gradient(..., low = elf_theme_colors["light"], high = elf_theme_colors["dark"])
+  park_gradient("color", elf_theme_colors["light"], elf_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_elf
 #' @export
 scale_fill_elf_c <- function(...) {
-  ggplot2::scale_fill_gradient(..., low = elf_theme_colors["light"], high = elf_theme_colors["dark"])
+  park_gradient("fill", elf_theme_colors["light"], elf_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_elf
 #' @export
 scale_color_elf_b <- function(...) {
-  park_binned_scale("color", low = elf_theme_colors["light"], high = elf_theme_colors["dark"], ...)
+  park_binned_scale("color", elf_theme_colors["light"], elf_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_elf
 #' @export
 scale_fill_elf_b <- function(...) {
-  park_binned_scale("fill", low = elf_theme_colors["light"], high = elf_theme_colors["dark"], ...)
+  park_binned_scale("fill", elf_theme_colors["light"], elf_theme_colors["dark"], ...)
 }
 
 
 #' @rdname scale_elf
 #' @export
 scale_color_elf_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'color',
-                          palette = rot_pal(elf_palette), ...)
+  park_discrete_scale("color", elf_palette, ...)
 }
 
 #' @rdname scale_elf
 #' @export
 scale_fill_elf_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'fill', ...,
-                          palette = rot_pal(elf_palette))
+  park_discrete_scale("fill", elf_palette, ...)
 }
 
 #' @rdname scale_elf

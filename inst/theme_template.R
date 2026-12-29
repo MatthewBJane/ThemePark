@@ -122,43 +122,41 @@ theme_XXXX <- function(XXXX_font = TRUE, ...) {
 #'   scale_fill_XXXX_d()
 #'
 scale_color_XXXX_c <- function(...) {
-  ggplot2::scale_color_gradient(..., low = XXXX_theme_colors["light"], high = XXXX_theme_colors["dark"])
+  park_gradient("color", XXXX_theme_colors["light"], XXXX_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_XXXX
 #' @export
 #' @concept XXXX
 scale_fill_XXXX_c <- function(...) {
-  ggplot2::scale_fill_gradient(..., low = XXXX_theme_colors["light"], high = XXXX_theme_colors["dark"])
+  park_gradient("fill", XXXX_theme_colors["light"], XXXX_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_XXXX
 #' @export
 #' @concept XXXX
 scale_color_XXXX_b <- function(...) {
-  park_binned_scale("color", low = XXXX_theme_colors["light"], high = XXXX_theme_colors["dark"], ...)
+  park_binned_scale("color", XXXX_theme_colors["light"], XXXX_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_XXXX
 #' @export
 #' @concept XXXX
 scale_fill_XXXX_b <- function(...) {
-  park_binned_scale("fill", low = XXXX_theme_colors["light"], high = XXXX_theme_colors["dark"], ...)
+  park_binned_scale("fill", XXXX_theme_colors["light"], XXXX_theme_colors["dark"], ...)
 }
 #' @rdname scale_XXXX
 #' @export
 #' @concept XXXX
 scale_color_XXXX_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'color',
-                          palette = rot_pal(XXXX_palette), ...)
+  park_discrete_scale("color", XXXX_palette, ...)
 }
 
 #' @rdname scale_XXXX
 #' @export
 #' @concept XXXX
 scale_fill_XXXX_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'fill', ...,
-                          palette = rot_pal(XXXX_palette))
+  park_discrete_scale("fill", XXXX_palette, ...)
 }
 
 #' @rdname scale_XXXX

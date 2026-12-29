@@ -127,44 +127,42 @@ theme_snes <- function(snes_font = TRUE, ...) {
 #'   scale_color_snes_c()
 #'
 scale_color_snes_c <- function(...) {
-  ggplot2::scale_color_gradient(..., low = snes_theme_colors["light"], high = snes_theme_colors["dark"])
+  park_gradient("color", snes_theme_colors["light"], snes_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_snes
 #' @export
 #' @concept snes
 scale_fill_snes_c <- function(...) {
-  ggplot2::scale_fill_gradient(..., low = snes_theme_colors["light"], high = snes_theme_colors["dark"])
+  park_gradient("fill", snes_theme_colors["light"], snes_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_snes
 #' @export
 #' @concept snes
 scale_color_snes_b <- function(...) {
-  park_binned_scale("color", low = snes_theme_colors["light"], high = snes_theme_colors["dark"], ...)
+  park_binned_scale("color", snes_theme_colors["light"], snes_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_snes
 #' @export
 #' @concept snes
 scale_fill_snes_b <- function(...) {
-  park_binned_scale("fill", low = snes_theme_colors["light"], high = snes_theme_colors["dark"], ...)
+  park_binned_scale("fill", snes_theme_colors["light"], snes_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_snes
 #' @export
 #' @concept snes
 scale_color_snes_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'color',
-                          palette = rot_pal(snes_palette), ...)
+  park_discrete_scale("color", snes_palette, ...)
 }
 
 #' @rdname scale_snes
 #' @export
 #' @concept snes
 scale_fill_snes_d <- function(...) {
-  ggplot2::discrete_scale(aesthetics = 'fill', ...,
-                          palette = rot_pal(snes_palette))
+  park_discrete_scale("fill", snes_palette, ...)
 }
 
 #' @rdname scale_snes

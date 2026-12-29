@@ -75,8 +75,8 @@ theme_dune <- function(dune_font = TRUE, ...) {
 #' DUNE Inspired Color Scales
 #'
 #' @param ... Additional arguments to pass to `ggplot2::scale_[fill/color]_gradient()`,
-#'   or to `ggplot2::scale_[fill/color]_manual()` for the `_discrete` scales, which
-#'   have eight colors
+#'   or to `ggplot2::discrete_scale()` for the `_discrete` scales, which have eight
+#'   colors and reuse them when there are more levels
 #'
 #' @return a `ggplot2` scale object, to add to a plot with `+`
 #'
@@ -107,28 +107,28 @@ theme_dune <- function(dune_font = TRUE, ...) {
 #'   scale_fill_dune_discrete()
 #'
 scale_fill_dune <- function(...) {
-  ggplot2::scale_fill_gradient(low = dune_theme_colors["dark"], high = dune_theme_colors["light"], ...)
+  park_gradient("fill", dune_theme_colors["dark"], dune_theme_colors["light"], ...)
 }
 
 #' @rdname scale_dune
 #' @export
 #' @concept dune
 scale_color_dune <- function(...) {
-  ggplot2::scale_color_gradient(low = dune_theme_colors["dark"], high = dune_theme_colors["light"], ...)
+  park_gradient("color", dune_theme_colors["dark"], dune_theme_colors["light"], ...)
 }
 
 #' @rdname scale_dune
 #' @export
 #' @concept dune
 scale_fill_dune_discrete <- function(...) {
-  ggplot2::scale_fill_manual(values = dune_theme_colors_discrete, ...)
+  park_discrete_scale("fill", dune_theme_colors_discrete, ...)
 }
 
 #' @rdname scale_dune
 #' @export
 #' @concept dune
 scale_color_dune_discrete <- function(...) {
-  ggplot2::scale_color_manual(values = dune_theme_colors_discrete, ...)
+  park_discrete_scale("color", dune_theme_colors_discrete, ...)
 }
 
 #' @rdname scale_dune

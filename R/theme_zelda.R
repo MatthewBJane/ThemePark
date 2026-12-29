@@ -99,14 +99,14 @@ theme_zelda <- function(zelda_font = TRUE, ...) {
 #'   theme_zelda(zelda_font = TRUE)
 #'
 scale_fill_zelda <- function(...) {
-  ggplot2::scale_fill_gradient(low = zelda_theme_colors["lighter"], high = zelda_theme_colors["dark"], ...)
+  park_gradient("fill", zelda_theme_colors["lighter"], zelda_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_zelda
 #' @export
 #' @concept zelda
 scale_color_zelda <- function(...) {
-  ggplot2::scale_color_gradient(low = zelda_theme_colors["lighter"], high = zelda_theme_colors["dark"], ...)
+  park_gradient("color", zelda_theme_colors["lighter"], zelda_theme_colors["dark"], ...)
 }
 
 #' @rdname scale_zelda

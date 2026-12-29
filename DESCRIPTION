@@ -37,7 +37,8 @@ Config/roxygen2/version: 8.1.0
 Imports: 
     ggplot2 (>= 3.5.0),
     showtext,
-    sysfonts
+    sysfonts,
+    utils
 Suggests: 
     curl,
     scales,
