@@ -161,14 +161,15 @@ themes have a continuous scale named after the theme, such as
 <code><a href="../reference/scale_park.html">scale_fill_park_d()</a></code> work with every theme. Give them the
 theme’s name.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">class</span>, fill <span class="op">=</span> <span class="va">class</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">drv</span>, fill <span class="op">=</span> <span class="va">drv</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span>show.legend <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Colors for categories"</span>, x <span class="op">=</span> <span class="st">"Number of cars"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Colors for categories"</span>, x <span class="op">=</span> <span class="st">"Number of cars"</span>, y <span class="op">=</span> <span class="st">"Drive"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_park.html">scale_fill_park_d</a></span><span class="op">(</span><span class="st">"starwars"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/theme_starwars.html">theme_starwars</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="ThemePark_files/figure-html/park-1.png" class="r-plt" alt="Bar chart of car classes in the colors of the Star Wars theme." width="100%"></p>
+<p><img src="ThemePark_files/figure-html/park-1.png" class="r-plt" alt="Bar chart of drive types in the colors of the Star Wars theme." width="100%"></p>
 <p><code>park_palette("starwars")</code> returns the same colors, to use
-anywhere else.</p>
+anywhere else. Most themes have six. With more categories than that, the
+colors repeat.</p>
 <p>The Elf, Finding Nemo, Friends and Super Nintendo themes have three
 versions of each scale. The ending tells you which kind of data it is
 for:</p>

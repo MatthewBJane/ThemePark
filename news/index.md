@@ -74,6 +74,10 @@
   [`library(ThemePark)`](https://matthewbjane.com/ThemePark/) first.
 - [`theme_godfather()`](https://matthewbjane.com/ThemePark/reference/theme_godfather.md)
   facet labels are now readable.
+- [`theme_avatar()`](https://matthewbjane.com/ThemePark/reference/theme_avatar.md)
+  and
+  [`theme_oppenheimer()`](https://matthewbjane.com/ThemePark/reference/theme_oppenheimer.md)
+  legend text is now readable.
 - `themepark_themes` lists every theme.
 
 ### Other changes
@@ -83,6 +87,7 @@
 ### Documentation
 
 - The README and website now show a preview of every theme.
+- ThemePark has a new logo.
 - The website has a new design, a getting started guide, a theme gallery
   and a guide to adding a theme.
 

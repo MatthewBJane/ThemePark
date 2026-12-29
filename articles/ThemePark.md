@@ -128,18 +128,19 @@ work with every theme. Give them the theme’s name.
 
 ``` r
 
-ggplot(mpg, aes(y = class, fill = class)) +
+ggplot(mpg, aes(y = drv, fill = drv)) +
   geom_bar(show.legend = FALSE) +
-  labs(title = "Colors for categories", x = "Number of cars", y = NULL) +
+  labs(title = "Colors for categories", x = "Number of cars", y = "Drive") +
   scale_fill_park_d("starwars") +
   theme_starwars()
 ```
 
-![Bar chart of car classes in the colors of the Star Wars
+![Bar chart of drive types in the colors of the Star Wars
 theme.](ThemePark_files/figure-html/park-1.png)
 
 `park_palette("starwars")` returns the same colors, to use anywhere
-else.
+else. Most themes have six. With more categories than that, the colors
+repeat.
 
 The Elf, Finding Nemo, Friends and Super Nintendo themes have three
 versions of each scale. The ending tells you which kind of data it is
