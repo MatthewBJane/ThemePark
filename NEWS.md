@@ -28,6 +28,7 @@ First version prepared for CRAN.
 * A font argument that isn't `TRUE` or `FALSE`, such as `theme_barbie("Lobster")`, now gives a clear error.
 * `theme_dune()` works without calling `library(ThemePark)` first.
 * `theme_godfather()` facet labels are now readable.
+* `theme_avatar()` and `theme_oppenheimer()` legend text is now readable.
 * `themepark_themes` lists every theme.
 
 ## Other changes
@@ -37,6 +38,7 @@ First version prepared for CRAN.
 ## Documentation
 
 * The README and website now show a preview of every theme.
+* ThemePark has a new logo.
 * The website has a new design, a getting started guide, a theme gallery and a guide to adding a theme.
 
 # ThemePark 0.0.1

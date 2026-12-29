@@ -58,7 +58,7 @@ ggplot(barbie_box_office, aes(x = day, y = daily / 1e6)) +
   theme_barbie()
 ```
 
-Most themes also have matching color and fill scales.
+Every theme also has matching color and fill scales.
 
 ```{r nemo, fig.alt = "Overlapping density plots of city fuel economy, filled by number of cylinders with the Finding Nemo theme and scale."}
 ggplot(mpg, aes(x = cty, fill = factor(cyl))) +
@@ -76,6 +76,19 @@ ggplot(mpg, aes(x = cty, fill = factor(cyl))) +
 Most fonts are downloaded from Google Fonts the first time you use a theme in an R session. If you are offline, the theme gives a warning and uses a standard font. To always use a standard font, turn the custom font off, for example with `theme_barbie(barbie_font = FALSE)`.
 
 The [getting started guide](https://matthewbjane.com/ThemePark/articles/ThemePark.html) covers scales, fonts and saving plots.
+
+## Tools for every theme
+
+`theme_park()` picks a theme by name, and `scale_fill_park_d()` and `scale_color_park_d()` color categories to match. `ggsave_park()` saves the plot with text in the right size, which `ggsave()` doesn't.
+
+```{r park, eval = FALSE}
+ggplot(mpg, aes(y = drv, fill = drv)) +
+  geom_bar(show.legend = FALSE) +
+  scale_fill_park_d("starwars") +
+  theme_park("starwars")
+
+ggsave_park("cars.png", width = 7, height = 4.5)
+```
 
 ## Themes
 
