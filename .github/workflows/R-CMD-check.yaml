@@ -10,6 +10,11 @@ name: R-CMD-check
 
 permissions: read-all
 
+# A new push to a pull request replaces the run for the previous push
+concurrency:
+  group: R-CMD-check-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
