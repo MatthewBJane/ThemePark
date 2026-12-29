@@ -29,7 +29,8 @@ park_binned_scale <- function(aesthetics, low, high, ...) {
 #' @param use_font the theme's `XXXX_font` argument
 #' @param name name of the font on Google Fonts
 #' @param family family name to register the font under
-#' @param local file name of a font in `inst/fonts/`
+#' @param local file name of a font in `inst/fonts/`, optionally followed by the
+#'   file name of its bold version
 #'
 #' @return the font family, as a string
 #' @noRd
@@ -45,7 +46,9 @@ park_font <- function(use_font, name, family = name, local = NULL) {
       if (is.null(local)) {
         sysfonts::font_add_google(name = name, family = family)
       } else {
-        sysfonts::font_add(family, system.file("fonts", local, package = "ThemePark"))
+        files <- system.file("fonts", local, package = "ThemePark", mustWork = TRUE)
+        # without a bold file, bold text uses the regular one
+        sysfonts::font_add(family, regular = files[1], bold = if (length(files) > 1) files[2])
       }
       family
     },

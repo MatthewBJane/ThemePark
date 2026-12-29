@@ -28,7 +28,7 @@ grand_budapest_theme_colors <- c(
 #'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
 #' @param asteroid_city_font should `theme_asteroid_city` use the Google Font "Bungee Shade"? Default is `TRUE`.
 #'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
-#' @param french_dispatch_font should `theme_french_dispatch` use the Google Font "Montserrat Subrayada"? Default is `TRUE`.
+#' @param french_dispatch_font should `theme_french_dispatch` use the bundled "Montserrat Subrayada" font? Default is `TRUE`.
 #'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
 #' @param moonrise_kingdom_font should `theme_moonrise_kingdom` use the Google Font "Lobster"? Default is `TRUE`.
 #'   If `FALSE`, or if the font can't be loaded, the default sans font is used.
@@ -181,7 +181,12 @@ french_dispatch_theme_colors <- c(
 #' @export
 #' @concept wes_anderson
 theme_french_dispatch <- function(french_dispatch_font = TRUE, ...) {
-  font_family <- park_font(french_dispatch_font, "Montserrat Subrayada", family = "french_dispatch")
+  # bundled, because Google Fonts no longer lists this font
+  font_family <- park_font(
+    french_dispatch_font, "Montserrat Subrayada",
+    family = "french_dispatch",
+    local = c("MontserratSubrayada-Regular.ttf", "MontserratSubrayada-Bold.ttf")
+  )
 
   park_theme(
     text = french_dispatch_theme_colors["text"],

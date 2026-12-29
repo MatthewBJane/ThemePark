@@ -25,7 +25,7 @@ priority over the settings of the theme.}
 \item{asteroid_city_font}{should \code{theme_asteroid_city} use the Google Font "Bungee Shade"? Default is \code{TRUE}.
 If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
-\item{french_dispatch_font}{should \code{theme_french_dispatch} use the Google Font "Montserrat Subrayada"? Default is \code{TRUE}.
+\item{french_dispatch_font}{should \code{theme_french_dispatch} use the bundled "Montserrat Subrayada" font? Default is \code{TRUE}.
 If \code{FALSE}, or if the font can't be loaded, the default sans font is used.}
 
 \item{moonrise_kingdom_font}{should \code{theme_moonrise_kingdom} use the Google Font "Lobster"? Default is \code{TRUE}.
