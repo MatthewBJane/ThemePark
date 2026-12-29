@@ -209,14 +209,14 @@ Begum Ozemek
 <td align="center" width="33%">
 
 <img src="man/figures/gallery/asteroid_city.png" alt="Example plot with the Asteroid City theme" width="100%"><br><strong>Asteroid
-City</strong><br><code>theme_asteroid_city()</code><br>by Katya Kustova
+City</strong><br><code>theme_asteroid_city()</code><br>by Ekaterina Kustova
 </td>
 
 <td align="center" width="33%">
 
 <img src="man/figures/gallery/french_dispatch.png" alt="Example plot with the The French Dispatch theme" width="100%"><br><strong>The
 French Dispatch</strong><br><code>theme_french_dispatch()</code><br>by
-Katya Kustova
+Ekaterina Kustova
 </td>
 
 </tr>
@@ -227,14 +227,14 @@ Katya Kustova
 
 <img src="man/figures/gallery/grand_budapest.png" alt="Example plot with the The Grand Budapest Hotel theme" width="100%"><br><strong>The
 Grand Budapest
-Hotel</strong><br><code>theme_grand_budapest()</code><br>by Katya
+Hotel</strong><br><code>theme_grand_budapest()</code><br>by Ekaterina
 Kustova
 </td>
 
 <td align="center" width="33%">
 
 <img src="man/figures/gallery/moonrise_kingdom.png" alt="Example plot with the Moonrise Kingdom theme" width="100%"><br><strong>Moonrise
-Kingdom</strong><br><code>theme_moonrise_kingdom()</code><br>by Katya
+Kingdom</strong><br><code>theme_moonrise_kingdom()</code><br>by Ekaterina
 Kustova
 </td>
 

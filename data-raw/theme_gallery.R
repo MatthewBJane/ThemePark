@@ -26,10 +26,10 @@ gryffindor,       Gryffindor,                     Harry Potter, Begum Ozemek
 hufflepuff,       Hufflepuff,                     Harry Potter, Begum Ozemek
 ravenclaw,        Ravenclaw,                      Harry Potter, Begum Ozemek
 slytherin,        Slytherin,                      Harry Potter, Begum Ozemek
-asteroid_city,    Asteroid City,                  Wes Anderson, Katya Kustova
-french_dispatch,  The French Dispatch,            Wes Anderson, Katya Kustova
-grand_budapest,   The Grand Budapest Hotel,       Wes Anderson, Katya Kustova
-moonrise_kingdom, Moonrise Kingdom,               Wes Anderson, Katya Kustova
+asteroid_city,    Asteroid City,                  Wes Anderson, Ekaterina Kustova
+french_dispatch,  The French Dispatch,            Wes Anderson, Ekaterina Kustova
+grand_budapest,   The Grand Budapest Hotel,       Wes Anderson, Ekaterina Kustova
+moonrise_kingdom, Moonrise Kingdom,               Wes Anderson, Ekaterina Kustova
 friends,          Friends,                        TV,          Alexis van Straaten
 futurama,         Futurama,                       TV,          Tylor J. Harlow
 gameofthrones,    Game of Thrones,                TV,          Brennan Antone
